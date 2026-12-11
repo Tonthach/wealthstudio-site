@@ -131,6 +131,7 @@ input,select,textarea{font:16px Sarabun,sans-serif;padding:11px 12px;border:1px 
 .mk.wide{margin-top:24px}
 .mkrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:18px}
 @media(max-width:700px){.mkrow{grid-template-columns:1fr}}
+.hero+.aud{border-top:1px solid rgba(212,175,106,.3);background:#001a42}
 /* testimonials */
 .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px}
 @media(max-width:1100px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -166,7 +167,7 @@ footer strong{color:#fff}
 <nav aria-label="เมนูหลัก">
   <div class="wrap">
     <a class="logo" href="#top"><img src="logo-sm.webp" alt="" width="40" height="40">Wealth <b>Studio</b></a>
-    <div class="links"><a href="#about">เกี่ยวกับ</a><a href="#services">บริการ</a><a href="#how">ขั้นตอน</a><a href="#sample">ตัวอย่างแผน</a><a href="#for-you">สำหรับคุณ</a><a href="#calc">คำนวณเงินเกษียณ</a><a href="#tax">คำนวณภาษี 2569</a><a href="#contact">ติดต่อ</a></div>
+    <div class="links"><a href="#for-you">สำหรับคุณ</a><a href="#services">บริการ</a><a href="#how">ขั้นตอน</a><a href="#sample">ตัวอย่างแผน</a><a href="#about">เกี่ยวกับ</a><a href="#calc">คำนวณเงินเกษียณ</a><a href="#tax">คำนวณภาษี 2569</a><a href="#contact">ติดต่อ</a></div>
     <a class="btn gold" href="#contact">นัดปรึกษาฟรี</a>
   </div>
 </nav>
@@ -195,19 +196,12 @@ footer strong{color:#fff}
   </div>
 </header>
 
-<section class="about band" id="about">
+<section class="aud band" id="for-you">
   <div class="wrap">
-    <img class="photo" src="photo.webp" alt="ต้น ธชธร ที่ปรึกษาการเงิน ผู้ก่อตั้ง Wealth Studio" width="640" height="800">
-    <div>
-      <h2>สวัสดีครับ ผม ต้น ธชธร</h2>
-      <p class="lead">ที่ปรึกษาการเงิน และผู้ก่อตั้ง Wealth Studio เชื่อว่าแผนการเงินที่ดีต้อง "อ่านแล้วเข้าใจ ทำแล้วไหว" จึงออกแบบแผนจากเป้าหมายและกระแสเงินสดจริงของคุณ ไม่ใช่จากสินค้าที่อยากขาย</p>
-      <div class="creds">
-        <div><strong>AFPT™</strong>Associate Financial Planner Thailand รับรองโดยสมาคมนักวางแผนการเงินไทย (TFPA)</div>
-        <div><strong>ผู้วางแผนการลงทุน (IP)</strong>Investment Planner เลขที่ 106494 (กลต.)</div>
-        <div><strong>ตัวแทนประกันชีวิต</strong>Life Insurance Agent เลขที่ 6101093546 (คปภ.)</div>
-        <div><strong>นายหน้าประกันวินาศภัย</strong>Non-life Insurance Broker เลขที่ 6504007093 (คปภ.)</div>
-      </div>
-    </div>
+    <h2>แผนที่ใช่ สำหรับอาชีพของคุณ</h2>
+    <p class="lead">แต่ละอาชีพมีความเสี่ยงและโอกาสไม่เหมือนกัน เลือกกลุ่มของคุณเพื่อดูปัญหาที่พบบ่อยและแนวทางที่เราช่วยได้</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="pane" id="pane" role="tabpanel"></div>
   </div>
 </section>
 
@@ -244,12 +238,19 @@ footer strong{color:#fff}
   </div>
 </section>
 
-<section class="aud band" id="for-you">
+<section class="about band" id="about">
   <div class="wrap">
-    <h2>แผนที่ใช่ สำหรับอาชีพของคุณ</h2>
-    <p class="lead">แต่ละอาชีพมีความเสี่ยงและโอกาสไม่เหมือนกัน เลือกกลุ่มของคุณเพื่อดูปัญหาที่พบบ่อยและแนวทางที่เราช่วยได้</p>
-    <div class="tabs" role="tablist" id="tabs"></div>
-    <div class="pane" id="pane" role="tabpanel"></div>
+    <img class="photo" src="photo.webp" alt="ต้น ธชธร ที่ปรึกษาการเงิน ผู้ก่อตั้ง Wealth Studio" width="640" height="800">
+    <div>
+      <h2>สวัสดีครับ ผม ต้น ธชธร</h2>
+      <p class="lead">ที่ปรึกษาการเงิน และผู้ก่อตั้ง Wealth Studio เชื่อว่าแผนการเงินที่ดีต้อง "อ่านแล้วเข้าใจ ทำแล้วไหว" จึงออกแบบแผนจากเป้าหมายและกระแสเงินสดจริงของคุณ ไม่ใช่จากสินค้าที่อยากขาย</p>
+      <div class="creds">
+        <div><strong>AFPT™</strong>Associate Financial Planner Thailand รับรองโดยสมาคมนักวางแผนการเงินไทย (TFPA)</div>
+        <div><strong>ผู้วางแผนการลงทุน (IP)</strong>Investment Planner เลขที่ 106494 (กลต.)</div>
+        <div><strong>ตัวแทนประกันชีวิต</strong>Life Insurance Agent เลขที่ 6101093546 (คปภ.)</div>
+        <div><strong>นายหน้าประกันวินาศภัย</strong>Non-life Insurance Broker เลขที่ 6504007093 (คปภ.)</div>
+      </div>
+    </div>
   </div>
 </section>
 
