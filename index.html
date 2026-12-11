@@ -51,6 +51,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
 .hero .lead{color:#c9d3e8}
+.nw{white-space:nowrap}
 .hero h1 em{font-style:normal;color:var(--gold2)}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
 .trust{display:flex;gap:22px;flex-wrap:wrap;font-size:15px;color:#c9d3e8}
@@ -158,8 +159,8 @@ footer strong{color:#fff}
 <header class="hero band" id="top">
   <div class="wrap">
     <div>
-      <h1>เราช่วยให้ เจ้าของธุรกิจ ฟรีแลนซ์ แพทย์ พ่อค้าแม่ค้าออนไลน์ และคนทำงาน <em>วางแผนการเงินอย่างเป็นระบบ</em></h1>
-      <p class="lead">ประกัน ลงทุน ภาษี การศึกษาบุตร เกษียณ และมรดก ครบในแผนเดียว โดยที่ปรึกษาที่มีใบอนุญาตทั้งด้านประกันและการลงทุน</p>
+      <h1><span class="nw">เราช่วยให้</span> <span class="nw">เจ้าของธุรกิจ</span> <span class="nw">ฟรีแลนซ์</span> <span class="nw">แพทย์</span> <span class="nw">แม่ค้าออนไลน์</span> <span class="nw">และคนทำงาน</span> <em><span class="nw">วางแผนการเงิน</span> <span class="nw">อย่างเป็นระบบ</span></em></h1>
+      <p class="lead"><span class="nw">ประกัน</span> <span class="nw">ลงทุน</span> <span class="nw">ภาษี</span> <span class="nw">การศึกษาบุตร</span> <span class="nw">เกษียณ</span> <span class="nw">และมรดก</span> <span class="nw">ครบในแผนเดียว</span> <span class="nw">โดยที่ปรึกษา</span> <span class="nw">ที่มีใบอนุญาต</span> <span class="nw">ทั้งด้านประกัน</span> <span class="nw">และการลงทุน</span></p>
       <div class="cta"><a class="btn gold" href="#contact">นัดปรึกษาฟรี</a><a class="btn ghost" href="#calc">ลองคำนวณเงินเกษียณ</a></div>
     </div>
     <svg class="stairs" viewBox="0 0 500 400" role="img" aria-label="บันไดหกขั้นของแผนการเงิน: ปกป้องความเสี่ยง ภาษี ลงทุน การศึกษาบุตร เกษียณ และมรดก">
@@ -295,7 +296,7 @@ footer strong{color:#fff}
       <h3 style="margin:0">ฝากข้อมูลให้ติดต่อกลับ</h3>
       <label for="n">ชื่อเล่น / ชื่อ *<input id="n" required autocomplete="name"></label>
       <label for="t">เบอร์โทร หรือ LINE ID *<input id="t" required></label>
-      <label for="g">อาชีพ<select id="g"><option>เจ้าของกิจการ</option><option>ฟรีแลนซ์</option><option>พ่อค้าแม่ค้าออนไลน์</option><option>แพทย์ / บุคลากรการแพทย์</option><option>พนักงานบริษัท / คนทำงาน</option></select></label>
+      <label for="g">อาชีพ<select id="g"><option>เจ้าของกิจการ</option><option>ฟรีแลนซ์</option><option>แม่ค้าออนไลน์</option><option>แพทย์ / บุคลากรการแพทย์</option><option>พนักงานบริษัท / คนทำงาน</option></select></label>
       <label for="i">สนใจเรื่อง<select id="i"><option>วางแผนการเงินแบบองค์รวม</option><option>วางแผนการประกันภัย</option><option>วางแผนการลงทุน</option><option>วางแผนภาษี</option><option>วางแผนการศึกษาบุตร</option><option>วางแผนเกษียณ</option><option>วางแผนมรดก</option><option>ยังไม่แน่ใจ อยากให้ช่วยดูภาพรวม</option></select></label>
       <label class="chk" for="pd"><input type="checkbox" id="pd" required>ยินยอมให้ Wealth Studio ใช้ข้อมูลนี้เพื่อติดต่อกลับเรื่องการวางแผนการเงิน ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA)</label>
       <button class="btn gold" type="submit">ส่งข้อมูล ขอนัดปรึกษาฟรี</button>
@@ -342,7 +343,7 @@ $('svcs').innerHTML=svcs.map(s=>`<div class="card"><svg viewBox="0 0 48 48" aria
 const aud=[
 ['owner','เจ้าของกิจการ',['เงินบริษัทกับเงินส่วนตัวปนกัน ไม่รู้ว่าตัวเองมีเงินเกษียณเท่าไร','ถ้าเจ้าของป่วยหรือจากไปกะทันหัน ธุรกิจและครอบครัวสะดุด','จ่ายภาษีสูงแต่ยังใช้สิทธิลดหย่อนไม่ครบ'],['แยกเป้าหมายเงินส่วนตัวกับธุรกิจให้ชัด','ประกันบุคคลสำคัญ (Key Person) และวางแผนส่งต่อกิจการ','จัดพอร์ตลดหย่อนภาษีให้เต็มสิทธิ']],
 ['free','ฟรีแลนซ์',['รายได้ไม่แน่นอน ไม่มีสวัสดิการหรือกองทุนสำรองเลี้ยงชีพ','หยุดงานเมื่อไรก็ไม่มีรายได้','ไม่มีประกันกลุ่มจากบริษัท'],['สร้างเงินสำรองฉุกเฉิน 6 เดือนก่อน','ประกันสุขภาพและชดเชยรายได้เมื่อหยุดงาน','ออมเพื่อเกษียณแบบยืดหยุ่นตามเดือนที่รายได้ดี']],
-['online','พ่อค้าแม่ค้าออนไลน์',['รายได้ดีแต่เงินหมุนในสต็อก ไม่เหลือเก็บจริง','ยังไม่เคยวางแผนภาษีจากรายได้ขายของ','ทำงานหนัก เสี่ยงสุขภาพ'],['แบ่งเงินออมอัตโนมัติจากยอดขาย','ใช้สิทธิลดหย่อนจากประกันและกองทุน','ประกันสุขภาพที่จ่ายไหวทุกปี']],
+['online','แม่ค้าออนไลน์',['รายได้ดีแต่เงินหมุนในสต็อก ไม่เหลือเก็บจริง','ยังไม่เคยวางแผนภาษีจากรายได้ขายของ','ทำงานหนัก เสี่ยงสุขภาพ'],['แบ่งเงินออมอัตโนมัติจากยอดขาย','ใช้สิทธิลดหย่อนจากประกันและกองทุน','ประกันสุขภาพที่จ่ายไหวทุกปี']],
 ['doc','แพทย์',['รายได้สูง ภาษีสูง ตามขั้นบันได','เริ่มสร้างความมั่งคั่งช้าเพราะเรียนนาน','เวลาน้อย ไม่มีเวลาดูแลเรื่องเงินเอง'],['แผนภาษีและเกษียณแบบเร่งสะสม','ความคุ้มครองรายได้ทั้งจากเจ็บป่วยและทุพพลภาพ','สรุปแผนกระชับ ดูแลต่อเนื่องแทนคุณ']],
 ['emp','คนทำงาน',['ประกันกลุ่มบริษัทอาจไม่พอ และหายไปเมื่อลาออก','เงินเดือนเหลือน้อย ไม่รู้จะเริ่มออมเท่าไร','อยากลดหย่อนภาษีตอนปลายปีแต่ไม่รู้จะเลือกอะไร'],['ตรวจช่องว่างสวัสดิการบริษัท','เริ่มออมเพื่อเกษียณจากเงินก้อนเล็ก','เลือกตัวลดหย่อนให้เหมาะกับฐานภาษีของคุณ']]];
 const show=k=>{const a=aud.find(x=>x[0]===k)||aud[0];
