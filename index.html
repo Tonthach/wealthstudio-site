@@ -140,6 +140,9 @@ input,select,textarea{font:16px Sarabun,sans-serif;padding:11px 12px;border:1px 
 .mkrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:18px}
 @media(max-width:700px){.mkrow{grid-template-columns:1fr}}
 .hero+.aud{border-top:1px solid rgba(212,175,106,.3);background:#001a42}
+.three{list-style:none;counter-reset:t;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0 0 16px}
+.three li{counter-increment:t;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 6px;font:600 17px Prompt,sans-serif}
+.three li::before{content:counter(t);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--gold2)}
 /* testimonials */
 .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px}
 @media(max-width:1100px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -285,7 +288,10 @@ footer strong{color:#fff}
     <img class="photo" src="photo.webp" alt="ต้น ธชธร ที่ปรึกษาการเงิน ผู้ก่อตั้ง Wealth Studio" width="640" height="800">
     <div>
       <h2>สวัสดีครับ ผม ต้น ธชธร</h2>
-      <p class="lead">ที่ปรึกษาการเงิน และผู้ก่อตั้ง Wealth Studio เชื่อว่าแผนการเงินที่ดีต้อง "อ่านแล้วเข้าใจ ทำแล้วไหว" จึงออกแบบแผนจากเป้าหมายและกระแสเงินสดจริงของคุณ ไม่ใช่จากสินค้าที่อยากขาย</p>
+      <p class="lead">ที่ปรึกษาการเงิน และผู้ก่อตั้ง Wealth Studio</p>
+      <p style="margin:0 0 8px;font-weight:600">การวางแผนการเงินที่ดี เรามีแนวคิดอยู่ 3 ข้อ</p>
+      <ol class="three"><li>ต้องถึงเป้าหมาย</li><li>ต้องปลอดภัย</li><li>ต้องทันเวลา</li></ol>
+      <p class="lead">หวังว่า Wealth Studio จะได้เป็นประโยชน์ต่อทุกๆ ท่านนะครับ</p>
       <div class="creds">
         <div><strong>AFPT™</strong>Associate Financial Planner Thailand รับรองโดยสมาคมนักวางแผนการเงินไทย (TFPA)</div>
         <div><strong>ผู้วางแผนการลงทุน (IP)</strong>Investment Planner เลขที่ 106494 (กลต.)</div>
