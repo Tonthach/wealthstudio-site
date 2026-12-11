@@ -59,8 +59,11 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 .trust{display:flex;gap:22px;flex-wrap:wrap;font-size:15px;color:#c9d3e8}
 .trust span{display:flex;align-items:center;gap:8px}
 .trust i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--royal) 50%,transparent)}
-.stairs{width:100%;aspect-ratio:4/3}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.stairs{order:-1;aspect-ratio:16/11}}
+.stairs{width:100%;aspect-ratio:4/3;display:block}
+.art{margin:0;text-align:center}
+.art .top{font:600 clamp(22px,2.6vw,30px)/1.2 Prompt,sans-serif;color:var(--gold2);margin:0 0 4px}
+.art .bot{font:500 clamp(16px,1.6vw,19px) Prompt,sans-serif;color:#c9d3e8;margin:6px 0 0;letter-spacing:.02em}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.art{order:-1}.stairs{aspect-ratio:16/11}}
 /* about */
 .about .wrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:48px;align-items:center}
 .photo{width:100%;height:auto;object-fit:cover;box-shadow:0 0 0 6px var(--bg),0 0 0 8px var(--gold)}
@@ -165,6 +168,8 @@ footer strong{color:#fff}
       <p class="lead"><span class="nw">ประกัน</span> <span class="nw">ลงทุน</span> <span class="nw">ภาษี</span> <span class="nw">การศึกษาบุตร</span> <span class="nw">เกษียณ</span> <span class="nw">และมรดก</span> <span class="nw">ครบในแผนเดียว</span> <span class="nw">โดยที่ปรึกษา</span> <span class="nw">ที่มีใบอนุญาต</span> <span class="nw">ทั้งด้านประกัน</span> <span class="nw">และการลงทุน</span></p>
       <div class="cta"><a class="btn gold" href="#contact">นัดปรึกษาฟรี</a><a class="btn ghost" href="#calc">ลองคำนวณเงินเกษียณ</a><a class="btn ghost" href="https://tonthach.github.io/tax2569/" target="_blank" rel="noopener">คำนวณภาษี 2569</a></div>
     </div>
+    <figure class="art">
+    <p class="top">Better Plan Brighter Future</p>
     <svg class="stairs" viewBox="0 15 500 375" role="img" aria-label="บันไดหกขั้นของแผนการเงิน: ปกป้องความเสี่ยง ภาษี ลงทุน การศึกษาบุตร เกษียณ และมรดก">
       <defs>
         <linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd59f"/><stop offset="1" stop-color="#d4af6a"/></linearGradient>
@@ -177,6 +182,8 @@ footer strong{color:#fff}
       <g id="steps"></g>
       <g transform="translate(450 27)"><line x1="0" y1="0" x2="0" y2="62" stroke="#ecd59f" stroke-width="3"/><path d="M0 2h38l-8 11 8 11H0z" fill="#1f5fc8"/></g>
     </svg>
+    <p class="bot">Your trusted Financial Advisor</p>
+    </figure>
   </div>
 </header>
 
