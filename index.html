@@ -77,11 +77,13 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15.5px}
 
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.art{order:-1}.stairs{aspect-ratio:16/11}}
 /* about */
-.about .wrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:48px;align-items:center}
+.about .wrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px 48px;align-items:start}
 .photo{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 6px var(--card),0 0 0 9px var(--gold),0 18px 40px rgba(0,20,60,.25)}
 .photo-old{aspect-ratio:4/5;border-radius:24px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--gold) 14%,var(--card)) 0 14px,var(--card) 14px 28px);border:2px dashed var(--gold);display:grid;place-items:center;text-align:center;color:var(--mute);font-weight:600;padding:20px}
-.creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px;margin-top:20px}
-.creds div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.creds{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
+@media(max-width:960px){.creds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.creds{grid-template-columns:1fr}}
+.creds div{background:var(--bg);border-top:3px solid var(--gold) !important;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
 .creds strong{display:block;font:600 17px Prompt,sans-serif}
 @media(max-width:700px){.about .wrap{grid-template-columns:1fr}.photo{max-width:260px}}
 /* services */
@@ -292,12 +294,12 @@ footer strong{color:#fff}
       <p style="margin:0 0 8px;font-weight:600">การวางแผนการเงินที่ดี เรามีแนวคิดอยู่ 3 ข้อ</p>
       <ol class="three"><li>ต้องถึงเป้าหมาย</li><li>ต้องปลอดภัย</li><li>ต้องทันเวลา</li></ol>
       <p class="lead">หวังว่า Wealth Studio จะได้เป็นประโยชน์ต่อทุกๆ ท่านนะครับ</p>
-      <div class="creds">
-        <div><strong>AFPT™</strong>Associate Financial Planner Thailand รับรองโดยสมาคมนักวางแผนการเงินไทย (TFPA)</div>
-        <div><strong>ผู้วางแผนการลงทุน (IP)</strong>Investment Planner เลขที่ 106494 (กลต.)</div>
-        <div><strong>ตัวแทนประกันชีวิต</strong>Life Insurance Agent เลขที่ 6101093546 (คปภ.)</div>
-        <div><strong>นายหน้าประกันวินาศภัย</strong>Non-life Insurance Broker เลขที่ 6504007093 (คปภ.)</div>
-      </div>
+    </div>
+    <div class="creds">
+      <div><strong>AFPT™</strong>Associate Financial Planner Thailand รับรองโดยสมาคมนักวางแผนการเงินไทย (TFPA)</div>
+      <div><strong>ผู้วางแผนการลงทุน (IP)</strong>Investment Planner เลขที่ 106494 (กลต.)</div>
+      <div><strong>ตัวแทนประกันชีวิต</strong>Life Insurance Agent เลขที่ 6101093546 (คปภ.)</div>
+      <div><strong>นายหน้าประกันวินาศภัย</strong>Non-life Insurance Broker เลขที่ 6504007093 (คปภ.)</div>
     </div>
   </div>
 </section>
