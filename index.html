@@ -347,6 +347,7 @@ footer strong{color:#fff}
       <h3 style="margin:0">ฝากข้อมูลให้ติดต่อกลับ</h3>
       <label for="n">ชื่อเล่น / ชื่อ *<input id="n" required autocomplete="name"></label>
       <label for="t">เบอร์โทร หรือ LINE ID *<input id="t" required></label>
+      <label for="em">อีเมล (ไม่บังคับ)<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
       <label for="g">อาชีพ<select id="g"><option>เจ้าของกิจการ</option><option>ฟรีแลนซ์</option><option>แม่ค้าออนไลน์</option><option>แพทย์ / บุคลากรการแพทย์</option><option>พนักงานบริษัท / คนทำงาน</option></select></label>
       <label for="i">สนใจเรื่อง<select id="i"><option>วางแผนการเงินแบบองค์รวม</option><option>วางแผนการประกันภัย</option><option>วางแผนการลงทุน</option><option>วางแผนภาษี</option><option>วางแผนการศึกษาบุตร</option><option>วางแผนเกษียณ</option><option>วางแผนมรดก</option><option>ยังไม่แน่ใจ อยากให้ช่วยดูภาพรวม</option></select></label>
       <label class="chk" for="pd"><input type="checkbox" id="pd" required>ยินยอมให้ Wealth Studio ใช้ข้อมูลนี้เพื่อติดต่อกลับเรื่องการวางแผนการเงิน ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA)</label>
@@ -425,6 +426,7 @@ $('cf').addEventListener('input',calc);calc();
 
 /* lead form */
 $('lf').addEventListener('submit',e=>{e.preventDefault();const ok=$('ok');
+ const em=$('em').value.trim();if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ok.style.display='block';ok.textContent='รูปแบบอีเมลไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง หรือเว้นว่างไว้';return}
  if(!$('n').value.trim()||!$('t').value.trim()||!$('pd').checked){ok.style.display='block';ok.textContent='กรุณากรอกชื่อ ช่องทางติดต่อ และกดยินยอม PDPA ก่อนส่ง';return}
  ok.style.display='block';ok.textContent=`ขอบคุณครับ คุณ${$('n').value.trim()} (ต้นแบบ: ฟอร์มนี้ยังไม่ได้เชื่อมระบบส่งข้อมูลจริง)`;});
 }
