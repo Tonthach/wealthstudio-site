@@ -428,7 +428,10 @@ $('cf').addEventListener('input',calc);calc();
 $('lf').addEventListener('submit',e=>{e.preventDefault();const ok=$('ok');
  const em=$('em').value.trim();if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ok.style.display='block';ok.textContent='รูปแบบอีเมลไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง หรือเว้นว่างไว้';return}
  if(!$('n').value.trim()||!$('t').value.trim()||!$('pd').checked){ok.style.display='block';ok.textContent='กรุณากรอกชื่อ ช่องทางติดต่อ และกดยินยอม PDPA ก่อนส่ง';return}
- ok.style.display='block';ok.textContent=`ขอบคุณครับ คุณ${$('n').value.trim()} (ต้นแบบ: ฟอร์มนี้ยังไม่ได้เชื่อมระบบส่งข้อมูลจริง)`;});
+ const nm=$('n').value.trim();const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfP5fOIYxp-pTibSau8PXyAHabyjSYqLo3PF6WVfELjXlUpSw/formResponse';
+ const body=new URLSearchParams();body.append('entry.1742163470',nm);body.append('entry.1599944557',$('t').value.trim());body.append('entry.1627136931',em);body.append('entry.509288401',$('g').value);body.append('entry.454847574',$('i').value);body.append('entry.167263824','ยินยอม');
+ const btn=$('lf').querySelector('button[type=submit]');if(btn)btn.disabled=true;ok.style.display='block';ok.textContent='กำลังส่งข้อมูล...';
+ fetch(FORM,{method:'POST',mode:'no-cors',body}).then(()=>{ok.textContent=`ขอบคุณครับ คุณ${nm} ทีมงานจะติดต่อกลับโดยเร็ว`;$('lf').reset()}).catch(()=>{ok.textContent='ส่งไม่สำเร็จ กรุณาลองอีกครั้ง หรือทักไลน์ @wealthstudio ได้เลยครับ'}).finally(()=>{if(btn)btn.disabled=false});});
 }
 </script>
 </body>
