@@ -126,7 +126,8 @@ input,select,textarea{font:16px Sarabun,sans-serif;padding:11px 12px;border:1px 
 .taxb .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
 .taxb .lead{color:#e3ebff;margin:0}
 @media(max-width:700px){.taxb .wrap{grid-template-columns:1fr}}
-.demo{background:var(--card)}
+.demo{background:var(--bg)}
+#about,#how{background:var(--card)}
 .mk{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 10px 30px rgba(0,20,60,.18)}
 .mk.wide{margin-top:24px}
 .mkrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:18px}
@@ -167,7 +168,7 @@ footer strong{color:#fff}
 <nav aria-label="เมนูหลัก">
   <div class="wrap">
     <a class="logo" href="#top"><img src="logo-sm.webp" alt="" width="40" height="40">Wealth <b>Studio</b></a>
-    <div class="links"><a href="#for-you">สำหรับคุณ</a><a href="#services">บริการ</a><a href="#how">ขั้นตอน</a><a href="#sample">ตัวอย่างแผน</a><a href="#about">เกี่ยวกับ</a><a href="#calc">คำนวณเงินเกษียณ</a><a href="#tax">คำนวณภาษี 2569</a><a href="#contact">ติดต่อ</a></div>
+    <div class="links"><a href="#for-you">สำหรับคุณ</a><a href="#calc">คำนวณเกษียณ</a><a href="#tax">คำนวณภาษี 2569</a><a href="#services">บริการ</a><a href="#sample">ตัวอย่างแผน</a><a href="#about">เกี่ยวกับ</a><a href="#reviews">รีวิว</a><a href="#contact">ติดต่อ</a></div>
     <a class="btn gold" href="#contact">นัดปรึกษาฟรี</a>
   </div>
 </nav>
@@ -202,55 +203,6 @@ footer strong{color:#fff}
     <p class="lead">แต่ละอาชีพมีความเสี่ยงและโอกาสไม่เหมือนกัน เลือกกลุ่มของคุณเพื่อดูปัญหาที่พบบ่อยและแนวทางที่เราช่วยได้</p>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="pane" id="pane" role="tabpanel"></div>
-  </div>
-</section>
-
-<section class="svc band" id="services">
-  <div class="wrap">
-    <h2>บริการของ Wealth Studio</h2>
-    <p class="lead">เลือกได้ทั้งแผนภาพรวมทุกเรื่อง หรือเริ่มจากเรื่องที่สำคัญที่สุดตอนนี้ Our services:</p>
-    <div class="grid4 g3" id="svcs"></div>
-  </div>
-</section>
-
-<section class="band" id="how">
-  <div class="wrap">
-    <h2>เริ่มง่าย ๆ ใน 3 ขั้นตอน</h2>
-    <div class="steps">
-      <div class="step"><b>1</b><h3>สอบถามความต้องการ</h3><p>พูดคุยเป้าหมาย ข้อกังวล และข้อมูลการเงินปัจจุบันของคุณ ทาง LINE, ออนไลน์ หรือนัดพบ</p></div>
-      <div class="step"><b>2</b><h3>จัดทำแผน</h3><p>วิเคราะห์ข้อมูลและออกแบบแผนการเงินเฉพาะคุณ พร้อมทางเลือกที่เหมาะกับงบประมาณ</p></div>
-      <div class="step"><b>3</b><h3>นำเสนอแผน</h3><p>อธิบายแผนให้เข้าใจง่าย ตอบทุกคำถาม และให้คุณตัดสินใจเองเมื่อพร้อม</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band demo" id="sample">
-  <div class="wrap">
-    <h2>ตัวอย่างแผนการเงินที่คุณจะได้รับ</h2>
-    <p class="lead">เห็นภาพชัดทุกเป้าหมายในแผนเดียว ทั้งภาพรวมบนหน้าจอ รายงานฉบับเต็ม และสิ่งที่ต้องทำทีละขั้น</p>
-    <img class="mk wide" src="mock-hero.webp" width="1600" height="900" loading="lazy" alt="ตัวอย่างหน้าจอแผนการเงิน Wealth Studio บนคอมพิวเตอร์และมือถือ แสดงช่องว่าง 4 ด้านและเส้นทางเงินเกษียณ">
-    <div class="mkrow">
-      <img class="mk" src="mock-report.webp" width="1400" height="875" loading="lazy" alt="ตัวอย่างรายงานแผนการเงินส่วนบุคคล ปก บทสรุป และหน้าเป้าหมายเกษียณ">
-      <img class="mk" src="mock-square.webp" width="900" height="900" loading="lazy" alt="ตัวอย่างผลวิเคราะห์ช่องว่าง 4 ด้าน ครอบครัวคุณพร้อมแค่ไหน">
-    </div>
-    <p class="note" style="margin-top:14px">ข้อมูลในภาพเป็นลูกค้าสมมติเพื่อการสาธิต เป็นการวางแผนเบื้องต้น ตัวเลขจริงอ้างอิงใบเสนอราคาและเงื่อนไขกรมธรรม์</p>
-    <div class="cta" style="margin-bottom:0"><a class="btn gold" href="#contact">นัดปรึกษาวางแผนการเงิน</a></div>
-  </div>
-</section>
-
-<section class="about band" id="about">
-  <div class="wrap">
-    <img class="photo" src="photo.webp" alt="ต้น ธชธร ที่ปรึกษาการเงิน ผู้ก่อตั้ง Wealth Studio" width="640" height="800">
-    <div>
-      <h2>สวัสดีครับ ผม ต้น ธชธร</h2>
-      <p class="lead">ที่ปรึกษาการเงิน และผู้ก่อตั้ง Wealth Studio เชื่อว่าแผนการเงินที่ดีต้อง "อ่านแล้วเข้าใจ ทำแล้วไหว" จึงออกแบบแผนจากเป้าหมายและกระแสเงินสดจริงของคุณ ไม่ใช่จากสินค้าที่อยากขาย</p>
-      <div class="creds">
-        <div><strong>AFPT™</strong>Associate Financial Planner Thailand รับรองโดยสมาคมนักวางแผนการเงินไทย (TFPA)</div>
-        <div><strong>ผู้วางแผนการลงทุน (IP)</strong>Investment Planner เลขที่ 106494 (กลต.)</div>
-        <div><strong>ตัวแทนประกันชีวิต</strong>Life Insurance Agent เลขที่ 6101093546 (คปภ.)</div>
-        <div><strong>นายหน้าประกันวินาศภัย</strong>Non-life Insurance Broker เลขที่ 6504007093 (คปภ.)</div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -298,6 +250,44 @@ footer strong{color:#fff}
   </div>
 </section>
 
+<section class="svc band" id="services">
+  <div class="wrap">
+    <h2>บริการของ Wealth Studio</h2>
+    <p class="lead">เลือกได้ทั้งแผนภาพรวมทุกเรื่อง หรือเริ่มจากเรื่องที่สำคัญที่สุดตอนนี้ Our services:</p>
+    <div class="grid4 g3" id="svcs"></div>
+  </div>
+</section>
+
+<section class="band demo" id="sample">
+  <div class="wrap">
+    <h2>ตัวอย่างแผนการเงินที่คุณจะได้รับ</h2>
+    <p class="lead">เห็นภาพชัดทุกเป้าหมายในแผนเดียว ทั้งภาพรวมบนหน้าจอ รายงานฉบับเต็ม และสิ่งที่ต้องทำทีละขั้น</p>
+    <img class="mk wide" src="mock-hero.webp" width="1600" height="900" loading="lazy" alt="ตัวอย่างหน้าจอแผนการเงิน Wealth Studio บนคอมพิวเตอร์และมือถือ แสดงช่องว่าง 4 ด้านและเส้นทางเงินเกษียณ">
+    <div class="mkrow">
+      <img class="mk" src="mock-report.webp" width="1400" height="875" loading="lazy" alt="ตัวอย่างรายงานแผนการเงินส่วนบุคคล ปก บทสรุป และหน้าเป้าหมายเกษียณ">
+      <img class="mk" src="mock-square.webp" width="900" height="900" loading="lazy" alt="ตัวอย่างผลวิเคราะห์ช่องว่าง 4 ด้าน ครอบครัวคุณพร้อมแค่ไหน">
+    </div>
+    <p class="note" style="margin-top:14px">ข้อมูลในภาพเป็นลูกค้าสมมติเพื่อการสาธิต เป็นการวางแผนเบื้องต้น ตัวเลขจริงอ้างอิงใบเสนอราคาและเงื่อนไขกรมธรรม์</p>
+    <div class="cta" style="margin-bottom:0"><a class="btn gold" href="#contact">นัดปรึกษาวางแผนการเงิน</a></div>
+  </div>
+</section>
+
+<section class="about band" id="about">
+  <div class="wrap">
+    <img class="photo" src="photo.webp" alt="ต้น ธชธร ที่ปรึกษาการเงิน ผู้ก่อตั้ง Wealth Studio" width="640" height="800">
+    <div>
+      <h2>สวัสดีครับ ผม ต้น ธชธร</h2>
+      <p class="lead">ที่ปรึกษาการเงิน และผู้ก่อตั้ง Wealth Studio เชื่อว่าแผนการเงินที่ดีต้อง "อ่านแล้วเข้าใจ ทำแล้วไหว" จึงออกแบบแผนจากเป้าหมายและกระแสเงินสดจริงของคุณ ไม่ใช่จากสินค้าที่อยากขาย</p>
+      <div class="creds">
+        <div><strong>AFPT™</strong>Associate Financial Planner Thailand รับรองโดยสมาคมนักวางแผนการเงินไทย (TFPA)</div>
+        <div><strong>ผู้วางแผนการลงทุน (IP)</strong>Investment Planner เลขที่ 106494 (กลต.)</div>
+        <div><strong>ตัวแทนประกันชีวิต</strong>Life Insurance Agent เลขที่ 6101093546 (คปภ.)</div>
+        <div><strong>นายหน้าประกันวินาศภัย</strong>Non-life Insurance Broker เลขที่ 6504007093 (คปภ.)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="reviews">
   <div class="wrap">
     <h2>เสียงจากลูกค้า</h2>
@@ -310,6 +300,17 @@ footer strong{color:#fff}
       <figure class="tq"><blockquote>" ทำงานมาเหนื่อยๆ ก็อยากมีเงินเก็บเยอะๆบ้าง วางแผนภาษีจำเป็นมากจริงๆ "</blockquote><figcaption><b>คุณ XXX</b>แม่ค้าออนไลน์</figcaption></figure>
     </div>
     <p class="note" style="margin-top:16px">รีวิวเป็นประสบการณ์เฉพาะบุคคลของลูกค้า ผลการดำเนินงานในอดีตไม่ได้เป็นสิ่งยืนยันผลการดำเนินงานในอนาคต การลงทุนมีความเสี่ยง ผู้ลงทุนควรทำความเข้าใจลักษณะสินค้า เงื่อนไขผลตอบแทน และความเสี่ยงก่อนตัดสินใจลงทุน ความคุ้มครองและการจ่ายค่าสินไหมเป็นไปตามเงื่อนไขของกรมธรรม์</p>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>เริ่มง่าย ๆ ใน 3 ขั้นตอน</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>สอบถามความต้องการ</h3><p>พูดคุยเป้าหมาย ข้อกังวล และข้อมูลการเงินปัจจุบันของคุณ ทาง LINE, ออนไลน์ หรือนัดพบ</p></div>
+      <div class="step"><b>2</b><h3>จัดทำแผน</h3><p>วิเคราะห์ข้อมูลและออกแบบแผนการเงินเฉพาะคุณ พร้อมทางเลือกที่เหมาะกับงบประมาณ</p></div>
+      <div class="step"><b>3</b><h3>นำเสนอแผน</h3><p>อธิบายแผนให้เข้าใจง่าย ตอบทุกคำถาม และให้คุณตัดสินใจเองเมื่อพร้อม</p></div>
+    </div>
   </div>
 </section>
 
