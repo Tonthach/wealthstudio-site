@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.png">
 <meta name="claude:search" content="One-page Thai personal website prototype for a financial planning and insurance advisor brand called Wealth Studio, with the advisor photo, credentials, services and a link to a 2569 tax-check tool. Visitors read services, pick their audience group, try a retirement fund calculator and leave contact details for a free consultation. Navy, gold and royal-blue landing page with the round Wealth Studio emblem and an illustrated growth staircase hero.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600&family=Kaushan+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE  everyday-premium: friendly advisor, calm and trustworthy
    IDEA   a private-bank brochure: navy cover, gold foil rules, a staircase of life goals
@@ -61,7 +61,12 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 .trust i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--royal) 50%,transparent)}
 .stairs{width:100%;aspect-ratio:500/392;display:block}
 .art{margin:0;text-align:center}
-.art .top{font:600 clamp(22px,2.6vw,30px)/1.2 Prompt,sans-serif;color:var(--gold2);margin:0 0 4px}
+.art .top{position:relative;display:inline-block;margin:0 0 10px;padding:0 6px 14px;font-family:"Kaushan Script",cursive;line-height:1;transform:rotate(-4deg);text-align:left}
+.art .top span{display:block;white-space:nowrap}
+.art .top .l1{font-size:clamp(28px,3.4vw,40px);color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.art .top .l1::before{content:"";display:inline-block;width:.55em;height:3px;border-radius:2px;background:#fff;vertical-align:middle;margin-right:.15em;transform:translateY(-.1em)}
+.art .top .l2{font-size:clamp(34px,4.2vw,50px);margin:.02em 0 0 1.1em;background:linear-gradient(100deg,#b88a3a 0%,#f3dc9e 45%,#d4af6a 70%,#f7e6b5 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.art .top svg{position:absolute;left:18%;right:0;bottom:0;width:82%;height:18px;overflow:visible}
 
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.art{order:-1}.stairs{aspect-ratio:16/11}}
 /* about */
@@ -169,7 +174,7 @@ footer strong{color:#fff}
       <div class="cta"><a class="btn gold" href="#contact">นัดปรึกษาฟรี</a><a class="btn ghost" href="#calc">ลองคำนวณเงินเกษียณ</a><a class="btn ghost" href="https://tonthach.github.io/tax2569/" target="_blank" rel="noopener">คำนวณภาษี 2569</a></div>
     </div>
     <figure class="art">
-    <p class="top">Better Plan Brighter Future</p>
+    <p class="top" aria-label="Better Plan Brighter Future"><span class="l1">Better Plan</span><span class="l2">Brighter Future</span><svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#d4af6a" stop-opacity="0"/><stop offset=".35" stop-color="#ecd59f"/><stop offset="1" stop-color="#d4af6a" stop-opacity=".2"/></linearGradient></defs><path d="M2 14 Q150 0 298 6 Q150 6 2 14z" fill="url(#sw)" stroke="url(#sw)" stroke-width="1.5"/></svg></p>
     <svg class="stairs" viewBox="0 15 500 392" role="img" aria-label="บันไดหกขั้นของแผนการเงิน: ปกป้องความเสี่ยง ภาษี ลงทุน การศึกษาบุตร เกษียณ และมรดก">
       <defs>
         <linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd59f"/><stop offset="1" stop-color="#d4af6a"/></linearGradient>
