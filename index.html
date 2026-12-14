@@ -153,6 +153,9 @@ input,select,textarea{font:16px Sarabun,sans-serif;padding:11px 12px;border:1px 
 .taxb{background:var(--royal);color:#fff}
 .taxb .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
 .taxb .lead{color:#e3ebff;margin:0}
+.taxb .taxnote{margin-top:10px;font-size:.95em}
+.taxbtns{display:flex;flex-direction:column;gap:10px}
+.taxbtns .btn{text-align:center}
 @media(max-width:700px){.taxb .wrap{grid-template-columns:1fr}}
 .demo{background:var(--bg)}
 #about,#how{background:var(--card)}
@@ -278,8 +281,12 @@ footer strong{color:#fff}
     <div>
       <h2>คำนวณภาษีปี 2569 ของคุณ</h2>
       <p class="lead">ลองคำนวณภาษีเงินได้บุคคลธรรมดา ดูว่าต้องจ่ายเท่าไร และยังใช้สิทธิลดหย่อนได้อีกเท่าไร ด้วยเครื่องมือคำนวณภาษี 2569 ฟรี</p>
+      <p class="lead taxnote">ใหม่! <b>วางแผนภาษี 2569 ออนไลน์ ฟรี</b> เปรียบเทียบภาษี “ก่อน–หลังวางแผน” ดูวงเงินลดหย่อนที่ยังเหลือ พร้อมดาวน์โหลดไฟล์ Excel</p>
     </div>
-    <a class="btn gold" href="https://tonthach.github.io/tax2569/" target="_blank" rel="noopener">เปิดเครื่องมือคำนวณภาษี 2569</a>
+    <div class="taxbtns">
+      <a class="btn gold" href="https://tonthach.github.io/tax2569/" target="_blank" rel="noopener">เปิดเครื่องมือคำนวณภาษี 2569</a>
+      <a class="btn ghost" href="tax-planner.html">วางแผนภาษี 2569 ออนไลน์ ฟรี</a>
+    </div>
   </div>
 </section>
 
