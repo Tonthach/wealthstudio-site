@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วางแผนภาษี 2569 ฟรี | Wealth Studio</title>
+<meta name="description" content="เครื่องมือวางแผนภาษีเงินได้บุคคลธรรมดา ปีภาษี 2569 ฟรี กรอกเงินได้และค่าลดหย่อน เปรียบเทียบภาษีก่อนและหลังวางแผน โดย Wealth Studio">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0a1426);--ink:light-dark(#15213a,#eef1f7);--mute:light-dark(#55607a,#a9b3c8);--card:light-dark(#ffffff,#111e36);--line:light-dark(#e6e1d4,#24324f);--field:light-dark(#fff8e8,#1a2742);--fieldink:light-dark(#0a3fa8,#9cc0ff);--navy:#001f4d;--navy2:#0a3480;--gold:#d4af6a;--gold2:#ecd59f;--royal:#1f5fc8;--good:light-dark(#0f7a43,#5fd39a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"Noto Sans Thai",system-ui,sans-serif}
+h1,h2,h3{font-family:Prompt,Sarabun,sans-serif;line-height:1.25;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,44px)}h2{font-size:clamp(22px,2.6vw,28px)}h3{font-size:18px}
+p{margin:0 0 1em}a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 17px Prompt,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.6;cursor:wait}
+.gold{background:var(--gold);color:#001f4d}
+.ghost{border-color:currentColor;background:transparent;color:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+nav{position:sticky;top:0;z-index:9;background:var(--navy);color:#fff;border-bottom:1px solid rgba(212,175,106,.4)}
+nav .wrap{display:flex;align-items:center;gap:14px;padding:8px 16px;max-width:1240px}
+.logo{display:flex;align-items:center;gap:12px;font:700 22px/1 Prompt,sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
+.logo img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 2px #d4af6a}
+.logo b{color:var(--gold);margin-left:-7px}
+nav .btn{margin-left:auto;min-height:42px;padding:0 18px;font-size:15px;white-space:nowrap}
+@media(max-width:420px){.logo{font-size:18px;gap:8px}.logo b{margin-left:-3px}.logo img{width:38px;height:38px}nav .btn{padding:0 12px;font-size:14px}}
+.hero{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff}
+.hero .lead{color:#c9d3e8;font-size:18px;max-width:64ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.1);border:1px solid rgba(212,175,106,.5);border-radius:999px;padding:4px 14px;font-size:15px}
+/* gate */
+.gate .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.gate ul{padding-left:1.2em;margin:0 0 1em}
+.gate li{margin-bottom:6px}
+form.lead-form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:14px;box-shadow:0 10px 30px rgba(0,31,77,.08)}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:8px 12px;width:100%}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px}
+.err{color:#c0392b;font-size:14px;min-height:1em}
+.muted{color:var(--mute);font-size:14px}
+@media(max-width:820px){.gate .wrap{grid-template-columns:1fr}}
+/* planner */
+.planner{display:none}
+body.unlocked .planner{display:block}
+body.unlocked .gate{display:none}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:24px}
+.tbl h2{margin:0;padding:16px 18px;background:var(--navy);color:#fff;font-size:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.tbl h2 small{font:400 14px Sarabun,sans-serif;color:#c9d3e8}
+.row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(110px,.8fr) minmax(110px,.8fr) minmax(90px,.6fr);gap:10px;align-items:center;padding:10px 18px;border-top:1px solid var(--line)}
+.row.head{background:color-mix(in srgb,var(--gold) 16%,var(--card));font:600 14px Prompt,sans-serif;border-top:0}
+.row.inc{grid-template-columns:minmax(0,1.6fr) minmax(110px,.7fr) minmax(130px,.9fr) minmax(110px,.7fr)}
+.row .t b{display:block;font-weight:600}
+.row .t small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4}
+.row input,.row select{min-height:40px;padding:6px 10px;text-align:right;background:var(--field);color:var(--fieldink);font-weight:600}
+.row select{text-align:left}
+.row input::placeholder{color:color-mix(in srgb,var(--fieldink) 55%,transparent);font-weight:500}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.room{color:var(--good);font-weight:600}
+.cap{display:block;color:var(--mute);font-size:12.5px;font-weight:400}
+.row.total{background:color-mix(in srgb,var(--royal) 10%,var(--card));font-weight:700}
+.row .lbl{display:none;font-size:12px;color:var(--mute);font-weight:500}
+@media(max-width:760px){
+  .row,.row.inc{grid-template-columns:1fr 1fr;padding:12px 14px}
+  .row .t{grid-column:1/-1}
+  .row.head{display:none}
+  .row .lbl{display:block}
+  .row .cell{display:grid;gap:2px}
+}
+.res{position:sticky;bottom:0;z-index:5;background:var(--navy);color:#fff;border-top:2px solid var(--gold);padding:10px max(4vw,14px)}
+.res .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:center}
+.res div span{display:block;font-size:13px;color:#c9d3e8}
+.res div b{font:700 clamp(17px,2.2vw,24px) Prompt,sans-serif;font-variant-numeric:tabular-nums}
+.res .save b{color:var(--gold2)}
+@media(max-width:620px){.res .wrap{grid-template-columns:1fr 1fr}}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:820px){.sum{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:1fr auto auto;gap:6px 16px;padding:14px 18px}
+.kv div{padding:4px 0;border-bottom:1px dashed var(--line)}
+.kv .h{font:600 14px Prompt,sans-serif;color:var(--mute)}
+.big{font:700 22px Prompt,sans-serif}
+.cta{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:20px;padding:24px;display:grid;gap:12px;text-align:center}
+.cta .big{color:var(--gold2);font-size:clamp(28px,4vw,40px)}
+.cta .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.note{font-size:14px;color:var(--mute)}
+.note li{margin-bottom:4px}
+footer{background:#001539;color:#a9b7d4;font-size:14px}
+footer .wrap{display:grid;gap:12px}
+footer strong{color:#fff}
+.flogo{width:88px;height:88px;border-radius:50%}
+.tool{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+</style>
+</head>
+<body>
+<nav aria-label="เมนูหลัก">
+  <div class="wrap">
+    <a class="logo" href="./"><img src="logo-sm.webp" alt="" width="46" height="46">Wealth <b>Studio</b></a>
+    <a class="btn gold" href="https://line.me/R/ti/p/@wealthstudio" target="_blank" rel="noopener">ปรึกษาฟรี ทาง LINE</a>
+  </div>
+</nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <h1>วางแผนภาษี 2569 ฟรี<br>รู้ทันทีว่าประหยัดภาษีได้เท่าไร</h1>
+    <p class="lead">กรอกเงินได้และค่าลดหย่อนที่ใช้อยู่ แล้วลองปรับแผน ระบบจะเปรียบเทียบภาษี “ก่อน” และ “หลัง” วางแผน พร้อมบอกว่าแต่ละรายการยังใช้สิทธิ์ได้อีกเท่าไร</p>
+    <ul class="chips"><li>ค่าลดหย่อนปี 2569 ครบทุกรายการ</li><li>ตัดยอดตามเพดานให้อัตโนมัติ</li><li>คำนวณในเครื่องของคุณ ไม่ส่งตัวเลขออกไป</li></ul>
+  </div>
+</header>
+
+<section class="gate band" id="gate">
+  <div class="wrap">
+    <div>
+      <h2>ลงทะเบียนเพื่อใช้งานฟรี</h2>
+      <p>กรอกข้อมูลสั้น ๆ ครั้งเดียว แล้วใช้เครื่องมือได้ทันที สิ่งที่คุณจะได้:</p>
+      <ul>
+        <li>คำนวณภาษีเงินได้บุคคลธรรมดาตามเงินได้ 40(1)–40(8)</li>
+        <li>เทียบภาษี “เดิม” กับ “ปรับปรุง” และยอดที่ประหยัดได้</li>
+        <li>เห็นวงเงินลดหย่อนที่ยังเหลือ เช่น ประกันชีวิต ประกันบำนาญ RMF Thai ESG</li>
+        <li>ดาวน์โหลดไฟล์ Excel วางแผนภาษี 2569 ไปใช้ต่อได้</li>
+      </ul>
+      <p class="muted">ตัวเลขภาษีที่คุณกรอกในเครื่องมือจะคำนวณบนเบราว์เซอร์ของคุณเท่านั้น เราเก็บเฉพาะข้อมูลติดต่อในฟอร์มนี้</p>
+    </div>
+    <form class="lead-form" id="lf" novalidate>
+      <h3 style="margin:0">เริ่มใช้งานฟรี</h3>
+      <label for="n">ชื่อเล่น / ชื่อ *<input id="n" required autocomplete="name"></label>
+      <label for="t">เบอร์โทร หรือ LINE ID *<input id="t" required></label>
+      <label for="em">อีเมล *<input id="em" type="email" required inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
+      <label for="g">อาชีพ<select id="g"><option>พนักงานบริษัทเอกชน</option><option>เจ้าของธุรกิจ</option><option>ฟรีแลนซ์</option><option>แม่ค้าออนไลน์</option><option>แพทย์ / บุคลากรการแพทย์</option><option>ข้าราชการ</option></select></label>
+      <label class="chk" for="pd"><input type="checkbox" id="pd" required>ยินยอมให้ Wealth Studio ใช้ข้อมูลนี้เพื่อติดต่อกลับเรื่องการวางแผนการเงิน ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA)</label>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn gold" type="submit" id="go">เริ่มวางแผนภาษีฟรี</button>
+    </form>
+  </div>
+</section>
+
+<main class="planner band" id="planner">
+  <div class="wrap">
+    <div class="tool">
+      <a class="btn ghost" href="files/wealth-studio-tax-planner-2569.xlsx" download="Wealth Studio Tax Planner 2569.xlsx">ดาวน์โหลดไฟล์ Excel</a>
+      <button class="btn ghost" type="button" id="reset">ล้างตัวเลขทั้งหมด</button>
+    </div>
+
+    <div class="tbl" id="incT">
+      <h2>1. เงินได้ทั้งปี <small>กรอกเฉพาะประเภทที่มี</small></h2>
+      <div class="row inc head"><div>ประเภทเงินได้</div><div class="num">วิธีหักค่าใช้จ่าย</div><div class="num">เงินได้ทั้งปี (บาท)</div><div class="num">หลังหักค่าใช้จ่าย</div></div>
+      <div id="incRows"></div>
+      <div class="row inc total"><div>รวมเงินได้พึงประเมิน</div><div></div><div class="num" id="incSum">0</div><div class="num" id="incNet">0</div></div>
+    </div>
+
+    <div class="tbl">
+      <h2>2. ค่าลดหย่อน <small>“เดิม” = ที่ใช้อยู่ • “ปรับปรุง” เว้นว่างไว้ = เท่าเดิม พิมพ์เฉพาะรายการที่วางแผนเพิ่ม</small></h2>
+      <div class="row head"><div>รายการ / เพดาน</div><div class="num">เดิม</div><div class="num">ปรับปรุง</div><div class="num">ใช้เพิ่มได้อีก</div></div>
+      <div id="dedRows"></div>
+      <div class="row total"><div>รวมค่าลดหย่อนที่ใช้สิทธิ์ได้</div><div class="num" id="dOld">0</div><div class="num" id="dNew">0</div><div></div></div>
+    </div>
+
+    <div class="tbl">
+      <h2>3. เงินบริจาค และภาษีหัก ณ ที่จ่าย</h2>
+      <div class="row head"><div>รายการ</div><div class="num">เดิม</div><div class="num">ปรับปรุง</div><div class="num">หักได้ (ปรับปรุง)</div></div>
+      <div id="donRows"></div>
+    </div>
+
+    <div class="sum">
+      <div class="tbl">
+        <h2>สรุปการคำนวณภาษี</h2>
+        <div class="kv" id="kv"></div>
+      </div>
+      <div>
+        <div class="cta">
+          <div>วางแผนแล้ว ประหยัดภาษีได้</div>
+          <div class="big" id="saveBig">0 บาท</div>
+          <div id="saveTxt" style="color:#c9d3e8;font-size:15px">ลองใส่ตัวเลขในช่อง “ปรับปรุง” เช่น ประกันบำนาญ RMF หรือ Thai ESG</div>
+          <div class="btns">
+            <a class="btn gold" href="https://line.me/R/ti/p/@wealthstudio" target="_blank" rel="noopener">ให้ Wealth Studio ช่วยวางแผน ฟรี</a>
+            <a class="btn ghost" href="./#contact">ฝากข้อมูลให้ติดต่อกลับ</a>
+          </div>
+        </div>
+        <div class="note" style="margin-top:18px">
+          <b>หมายเหตุ</b>
+          <ul>
+            <li>เป็นเครื่องมือประมาณการเพื่อการวางแผนเท่านั้น ไม่ใช่การยื่นแบบ ภ.ง.ด.90/91 ควรตรวจสอบเงื่อนไขล่าสุดกับกรมสรรพากร (<a href="https://www.rd.go.th" target="_blank" rel="noopener">rd.go.th</a>) ก่อนยื่นจริง</li>
+            <li>รายการที่ต้องซื้อ จ่าย หรือลงทุน ต้องทำให้เสร็จภายใน 31 ธันวาคม 2569 จึงจะใช้สิทธิ์ปีภาษี 2569 ได้</li>
+            <li>★ กลุ่มเกษียณ (ประกันบำนาญ, PVD/กบข., กอช., RMF) รวมกันไม่เกิน 500,000 บาท • ประกันชีวิต + สุขภาพ รวมไม่เกิน 100,000 บาท</li>
+            <li>ผู้ซื้อควรทำความเข้าใจรายละเอียดความคุ้มครองและเงื่อนไขก่อนตัดสินใจทำประกันภัยทุกครั้ง • การลงทุนมีความเสี่ยง ผู้ลงทุนควรศึกษาข้อมูลก่อนตัดสินใจลงทุน</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="res planner" id="res" aria-live="polite">
+  <div class="wrap">
+    <div><span>ภาษีเดิม</span><b id="rOld">0</b></div>
+    <div><span>ภาษีหลังวางแผน</span><b id="rNew">0</b></div>
+    <div class="save"><span>ประหยัดได้</span><b id="rSave">0</b></div>
+    <div><span id="rPayL">ชำระเพิ่ม / ได้คืน</span><b id="rPay">0</b></div>
+  </div>
+</div>
+
+<footer class="band">
+  <div class="wrap">
+    <img class="flogo" src="logo.webp" alt="โลโก้ Wealth Studio" width="88" height="88">
+    <div><strong>Wealth Studio</strong> <span style="color:#d4af6a">Plan · Invest · Grow</span><br>ธชธร เข็มพรหมมา · AFPT™ คุณวุฒิเลขที่ AFPT210072 · ผู้วางแผนการลงทุน (IP) เลขที่ 106494 (กลต.) · ตัวแทนประกันชีวิต เลขที่ 6101093546 (คปภ.) · นายหน้าประกันวินาศภัย เลขที่ 6504007093 (คปภ.)<br><a href="https://line.me/R/ti/p/@wealthstudio" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">LINE OA @wealthstudio</a> · <a href="https://www.facebook.com/wealthstudioth" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Facebook: Wealth Studio</a> · <a href="https://www.instagram.com/wealthstudioth/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">IG @wealthstudioth</a></div>
+    <div>คำเตือน: ผู้ซื้อควรทำความเข้าใจรายละเอียดความคุ้มครอง เงื่อนไข และข้อยกเว้นก่อนตัดสินใจทำประกันภัยทุกครั้ง ข้อมูลบนเว็บไซต์นี้เป็นข้อมูลทั่วไปเพื่อการศึกษา ไม่ใช่คำแนะนำเฉพาะบุคคล ผลตอบแทนจากการลงทุนในอดีตและตัวเลขประมาณการไม่ได้เป็นสิ่งยืนยันผลตอบแทนในอนาคต การลงทุนมีความเสี่ยง สิทธิประโยชน์ทางภาษีเป็นไปตามเงื่อนไขที่กรมสรรพากรกำหนด</div>
+    <div>© 2026 Wealth Studio</div>
+  </div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('th-TH');
+const pct=n=>(n*100).toLocaleString('th-TH',{maximumFractionDigits:2})+'%';
+const num=s=>{const v=parseFloat(String(s||'').replace(/[^0-9.]/g,''));return isFinite(v)?v:0};
+const KEY='ws-tax2569';
+/* ---------- lead gate ---------- */
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfP5fOIYxp-pTibSau8PXyAHabyjSYqLo3PF6WVfELjXlUpSw/formResponse';
+function unlock(){document.body.classList.add('unlocked');try{localStorage.setItem(KEY+'-ok','1')}catch(e){}}
+try{if(localStorage.getItem(KEY+'-ok'))document.body.classList.add('unlocked')}catch(e){}
+$('lf').addEventListener('submit',e=>{
+  e.preventDefault();const err=$('err');err.textContent='';
+  const nm=$('n').value.trim(),tel=$('t').value.trim(),em=$('em').value.trim();
+  if(!nm||!tel){err.textContent='กรุณากรอกชื่อ และเบอร์โทรหรือ LINE ID';return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='กรุณากรอกอีเมลให้ถูกต้อง';return}
+  if(!$('pd').checked){err.textContent='กรุณากดยินยอมการใช้ข้อมูล (PDPA)';return}
+  const btn=$('go');btn.disabled=true;btn.textContent='กำลังเปิดเครื่องมือ...';
+  const body=new URLSearchParams();
+  body.append('entry.1742163470',nm);body.append('entry.1599944557',tel);body.append('entry.1627136931',em);
+  body.append('entry.509288401',$('g').value);body.append('entry.454847574','วางแผนภาษี');body.append('entry.167263824','ยินยอม');
+  if(/แพทย์/.test($('g').value)&&!state.inc.r6set){state.inc.r6=0.6}
+  fetch(FORM,{method:'POST',mode:'no-cors',body}).catch(()=>{}).finally(()=>{unlock();build();render();scrollTo({top:0});setTimeout(()=>$('planner').scrollIntoView(),50)});
+});
+/* ---------- model ---------- */
+const INC=[
+ {k:'h1',t:'40(1) เงินเดือน โบนัส ค่าจ้าง บำนาญ',d:'40(1)+40(2) หักเหมา 50% รวมกันไม่เกิน 100,000'},
+ {k:'h2',t:'40(2) ค่านายหน้า ค่ารับจ้างทำของ',d:'รวมหักกับ 40(1)'},
+ {k:'h3',t:'40(3) ค่าลิขสิทธิ์ goodwill',d:'เหมา 50% ไม่เกิน 100,000'},
+ {k:'h4',t:'40(4) ดอกเบี้ย เงินปันผล',d:'หักค่าใช้จ่ายไม่ได้'},
+ {k:'h5',t:'40(5) ค่าเช่าทรัพย์สิน',rate:'r5',opts:[[.3,'บ้าน/รถ 30%'],[.2,'ที่ดินเกษตร 20%'],[.15,'ที่ดินเปล่า 15%'],[.1,'อื่นๆ 10%']]},
+ {k:'h6',t:'40(6) วิชาชีพอิสระ',rate:'r6',opts:[[.3,'วิชาชีพอื่น 30%'],[.6,'แพทย์/ทันตแพทย์ 60%']]},
+ {k:'h7',t:'40(7) รับเหมาที่จัดหาสัมภาระเอง',d:'เหมา 60%'},
+ {k:'h8',t:'40(8) เงินได้อื่นๆ / ธุรกิจ',rate:'r8',opts:[[.6,'เหมา 60%'],[.4,'40%'],[.3,'30%'],[0,'ไม่หัก / หักตามจริงแยกเอง']]}
+];
+/* per: per-person rows (input = จำนวนคน) */
+const DED=[
+ {k:'self',t:'ส่วนตัว',c:'ผู้มีเงินได้ทุกคน 60,000',fixed:60000},
+ {k:'sp',t:'คู่สมรส',c:'ชอบด้วยกฎหมาย ไม่มีเงินได้ทั้งปี 60,000',cap:60000},
+ {k:'ch',t:'บุตร (จำนวนคน)',c:'คนละ 30,000 อายุ ≤20 ปี หรือ ≤25 ปีและกำลังศึกษา',per:30000},
+ {k:'ch2',t:'บุตรคนที่ 2 ขึ้นไป เกิดตั้งแต่ปี 2561 (จำนวนคน)',c:'คนละ 60,000',per:60000},
+ {k:'preg',t:'ค่าฝากครรภ์และคลอดบุตร',c:'จ่ายจริง ไม่เกิน 60,000 ต่อการตั้งครรภ์',cap:60000},
+ {k:'par',t:'อุปการะบิดามารดา (จำนวนคน)',c:'คนละ 30,000 สูงสุด 4 คน อายุ 60+ เงินได้ ≤30,000/ปี',per:30000,max:4},
+ {k:'dis',t:'อุปการะคนพิการ / ทุพพลภาพ (จำนวนคน)',c:'คนละ 60,000',per:60000},
+ {k:'phi',t:'เบี้ยประกันสุขภาพบิดามารดา',c:'รวมทุกคนไม่เกิน 15,000',cap:15000},
+ {k:'life',t:'เบี้ยประกันชีวิต / สะสมทรัพย์',c:'สัญญา 10 ปีขึ้นไป ไม่เกิน 100,000'},
+ {k:'hi',t:'เบี้ยประกันสุขภาพตนเอง',c:'ไม่เกิน 25,000 และรวมกับประกันชีวิตไม่เกิน 100,000'},
+ {k:'spl',t:'เบี้ยประกันชีวิตคู่สมรส',c:'คู่สมรสไม่มีเงินได้ ไม่เกิน 10,000',cap:10000},
+ {k:'sso',t:'เงินสมทบประกันสังคม',c:'จ่ายจริง ไม่เกิน 10,500',cap:10500},
+ {k:'pen',t:'เบี้ยประกันบำนาญ ★',c:'15% ของเงินได้ ไม่เกิน 200,000 (ถ้าประกันชีวิตยังไม่เต็ม 100,000 นำไปใช้ก่อนอัตโนมัติ)'},
+ {k:'pvd',t:'PVD / กบข. / กองทุนครูเอกชน ★',c:'15% ของเงินเดือน 40(1) ไม่เกิน 500,000'},
+ {k:'nsf',t:'กองทุนการออมแห่งชาติ (กอช.) ★',c:'จ่ายจริง ไม่เกิน 30,000'},
+ {k:'rmf',t:'RMF ★',c:'30% ของเงินได้ ไม่เกิน 500,000'},
+ {k:'esg',t:'Thai ESG / Thai ESGX (เงินใหม่)',c:'30% ของเงินได้ รวมกันไม่เกิน 300,000 ถือ 5 ปี'},
+ {k:'esgx',t:'Thai ESGX (สับเปลี่ยนจาก LTF) งวดปี 2569',c:'ไม่เกิน 50,000',cap:50000},
+ {k:'home',t:'ดอกเบี้ยเงินกู้ที่อยู่อาศัย',c:'จ่ายจริง ไม่เกิน 100,000',cap:100000},
+ {k:'solar',t:'ค่าติดตั้ง Solar Rooftop บ้านอยู่อาศัย',c:'ไม่เกิน 200,000 (3 มี.ค. 69 – 31 ธ.ค. 71) ใช้สิทธิ์ 1 ครั้ง',cap:200000},
+ {k:'se',t:'ลงทุนวิสาหกิจเพื่อสังคม',c:'จ่ายจริง ไม่เกิน 100,000',cap:100000},
+ {k:'party',t:'บริจาคพรรคการเมือง',c:'ไม่เกิน 10,000',cap:10000},
+ {k:'oth',t:'อื่นๆ / มาตรการรัฐเพิ่มเติม (ถ้ามี)',c:'กรอกตามที่กฎหมายกำหนด'}
+];
+const DON=[
+ {k:'edu',t:'บริจาคการศึกษา กีฬา พัฒนาสังคม รพ.รัฐ',c:'หักได้ 2 เท่า ไม่เกิน 10% ของเงินได้หลังหักลดหย่อน (ผ่าน e-Donation)'},
+ {k:'gen',t:'บริจาคทั่วไป / สาธารณกุศลอื่นๆ',c:'ไม่เกิน 10% ของเงินได้หลังหักลดหย่อนและบริจาค 2 เท่า'},
+ {k:'wht',t:'ภาษีหัก ณ ที่จ่ายไว้แล้ว',c:'ดูจากหนังสือรับรอง 50 ทวิ'}
+];
+const BR=[[150000,0],[300000,.05],[500000,.1],[750000,.15],[1000000,.2],[2000000,.25],[5000000,.3],[Infinity,.35]];
+let state={inc:{r5:.3,r6:.3,r8:.6},old:{},plan:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.inc)state=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const pv=k=>(state.plan[k]===undefined||state.plan[k]==='')?num(state.old[k]):num(state.plan[k]);
+
+function income(){
+ const h=k=>num(state.inc[k]),I=state.inc;
+ const e12=Math.min(100000,(h('h1')+h('h2'))*.5),e3=Math.min(100000,h('h3')*.5);
+ const exp={h1:e12,h2:0,h3:e3,h4:0,h5:h('h5')*I.r5,h6:h('h6')*I.r6,h7:h('h7')*.6,h8:h('h8')*I.r8};
+ let gross=0,net=0,other=0;const rows={};
+ INC.forEach(r=>{const g=h(r.k);gross+=g;const n=r.k==='h2'?0:(r.k==='h1'?h('h1')+h('h2')-e12:g-exp[r.k]);rows[r.k]=n;net+=n;if(r.k!=='h1')other+=g});
+ return {gross,net,rows,salary:h('h1'),other};
+}
+function deduct(get,inc){
+ const G=inc.gross,u={};let tot=0;
+ DED.forEach(r=>{const v=get(r.k);
+  if(r.fixed)u[r.k]=r.fixed;
+  else if(r.per)u[r.k]=r.per*Math.min(Math.floor(v),r.max||99);
+  else if(r.cap)u[r.k]=Math.min(v,r.cap);
+  else u[r.k]=v;});
+ u.life=Math.min(get('life'),100000);
+ u.hi=Math.max(0,Math.min(get('hi'),25000,100000-u.life));
+ const penToLife=Math.max(0,Math.min(get('pen'),100000-u.life-u.hi));
+ u.pen=Math.max(0,Math.min(get('pen')-penToLife,G*.15,200000,500000));
+ u.penL=penToLife;
+ u.pvd=Math.max(0,Math.min(get('pvd'),inc.salary*.15,500000-u.pen));
+ u.nsf=Math.max(0,Math.min(get('nsf'),30000,500000-u.pen-u.pvd));
+ u.rmf=Math.max(0,Math.min(get('rmf'),G*.3,500000-u.pen-u.pvd-u.nsf));
+ u.esg=Math.min(get('esg'),G*.3,300000);
+ for(const k in u)tot+=u[k];
+ const ret=500000-u.pen-u.pvd-u.nsf-u.rmf;
+ const room={};
+ DED.forEach(r=>{let cap;
+  if(r.fixed)cap=r.fixed;else if(r.per)cap=null;else if(r.cap)cap=r.cap;else cap=null;
+  room[r.k]=cap===null?null:Math.max(0,cap-u[r.k]);});
+ room.life=Math.max(0,100000-u.life-u.hi);
+ room.hi=Math.max(0,Math.min(25000-u.hi,100000-u.life-u.hi));
+ room.pen=Math.max(0,Math.min(Math.min(G*.15,200000)-u.pen,ret));
+ room.pvd=Math.max(0,Math.min(Math.min(inc.salary*.15,500000)-u.pvd,ret));
+ room.nsf=Math.max(0,Math.min(30000-u.nsf,ret));
+ room.rmf=Math.max(0,Math.min(Math.min(G*.3,500000)-u.rmf,ret));
+ room.esg=Math.max(0,Math.min(G*.3,300000)-u.esg);
+ return {u,tot,room};
+}
+function tax(inc,d,get){
+ const a=Math.max(0,inc.net-d.tot);
+ const edu=Math.min(2*get('edu'),.1*a),b=a-edu,gen=Math.min(get('gen'),.1*b),net=b-gen;
+ let step=0,lo=0,mr=0;for(const [hi,r] of BR){if(net>lo){step+=(Math.min(net,hi)-lo)*r;mr=r}lo=hi}
+ const lump=inc.other>=1000000&&inc.other*.005>5000?inc.other*.005:0;
+ const t=Math.max(step,lump),wht=get('wht');
+ return {a,edu,gen,net,step,lump,t,wht,pay:t-wht,mr,avg:inc.gross>0?t/inc.gross:0};
+}
+/* ---------- UI ---------- */
+const inp=(id,val,ph,lbl)=>`<div class="cell"><span class="lbl">${lbl||''}</span><input id="${id}" inputmode="numeric" autocomplete="off" value="${val===undefined||val===''?'':fmt(num(val))}" placeholder="${ph||'0'}" aria-label="${lbl||''}"></div>`;
+function build(){
+ $('incRows').innerHTML=INC.map(r=>`<div class="row inc"><div class="t"><b>${r.t}</b>${r.d?`<small>${r.d}</small>`:''}</div>
+  <div class="cell">${r.rate?`<span class="lbl">อัตราหักค่าใช้จ่าย</span><select id="${r.rate}" aria-label="อัตราหักค่าใช้จ่าย ${r.t}">${r.opts.map(([v,l])=>`<option value="${v}"${state.inc[r.rate]==v?' selected':''}>${l}</option>`).join('')}</select>`:''}</div>
+  ${inp('i_'+r.k,state.inc[r.k],'0','เงินได้ทั้งปี (บาท)')}
+  <div class="cell num"><span class="lbl">หลังหักค่าใช้จ่าย</span><span id="n_${r.k}">0</span></div></div>`).join('');
+ $('dedRows').innerHTML=DED.map(r=>{const per=!!r.per;
+  if(r.fixed)return `<div class="row"><div class="t"><b>${r.t}</b><small>${r.c}</small></div><div class="num">${fmt(r.fixed)}</div><div class="num">${fmt(r.fixed)}</div><div></div></div>`;
+  return `<div class="row"><div class="t"><b>${r.t}</b><small>${r.c}</small></div>
+  ${inp('o_'+r.k,state.old[r.k],per?'0 คน':'0','เดิม'+(per?' (คน)':''))}
+  ${inp('p_'+r.k,state.plan[r.k],'',(per?'ปรับปรุง (คน)':'ปรับปรุง'))}
+  <div class="cell num"><span class="lbl">ใช้เพิ่มได้อีก</span><span class="room" id="m_${r.k}"></span><span class="cap" id="u_${r.k}"></span></div></div>`}).join('');
+ $('donRows').innerHTML=DON.map(r=>`<div class="row"><div class="t"><b>${r.t}</b><small>${r.c}</small></div>
+  ${inp('o_'+r.k,state.old[r.k],'0','เดิม')}${inp('p_'+r.k,state.plan[r.k],'','ปรับปรุง')}
+  <div class="cell num"><span class="lbl">หักได้ (ปรับปรุง)</span><span id="x_${r.k}"></span></div></div>`).join('');
+}
+function render(){
+ const inc=income();
+ INC.forEach(r=>$('n_'+r.k).textContent=r.k==='h2'?'รวมแถวบน':fmt(inc.rows[r.k]));
+ $('incSum').textContent=fmt(inc.gross);$('incNet').textContent=fmt(inc.net);
+ const go=k=>num(state.old[k]);
+ const dO=deduct(go,inc),dP=deduct(pv,inc);
+ DED.forEach(r=>{if(r.fixed)return;
+  const p=$('p_'+r.k);if(p)p.placeholder=state.old[r.k]?fmt(num(state.old[r.k]))+(r.per?' คน':''):(r.per?'0 คน':'เท่าเดิม');
+  const m=$('m_'+r.k),uu=$('u_'+r.k),rm=dP.room[r.k];
+  m.textContent=rm===null?'':(rm>0?fmt(rm):'เต็มแล้ว');
+  const used=r.k==='pen'?dP.u.pen+dP.u.penL:dP.u[r.k];
+  uu.textContent=(r.per?'ใช้สิทธิ์ ':'ใช้สิทธิ์ได้ ')+fmt(used)+(r.k==='pen'&&dP.u.penL?` (ใช้ในวงเงินประกันชีวิต ${fmt(dP.u.penL)})`:'');});
+ $('dOld').textContent=fmt(dO.tot);$('dNew').textContent=fmt(dP.tot);
+ const tO=tax(inc,dO,go),tP=tax(inc,dP,pv);
+ $('x_edu').textContent=fmt(tP.edu);$('x_gen').textContent=fmt(tP.gen);$('x_wht').textContent=fmt(tP.wht);
+ DON.forEach(r=>{const p=$('p_'+r.k);p.placeholder=state.old[r.k]?fmt(num(state.old[r.k])):'เท่าเดิม'});
+ const L=[['เงินได้พึงประเมิน',inc.gross,inc.gross],['เงินได้หลังหักค่าใช้จ่าย',inc.net,inc.net],['หัก ค่าลดหย่อน',dO.tot,dP.tot],['หัก เงินบริจาค',tO.edu+tO.gen,tP.edu+tP.gen],['เงินได้สุทธิ',tO.net,tP.net],['ภาษีอัตราก้าวหน้า',tO.step,tP.step],['ภาษีวิธีเหมา 0.5%',tO.lump,tP.lump],['ภาษีที่ต้องเสียทั้งปี',tO.t,tP.t],['หัก ภาษีหัก ณ ที่จ่าย',tO.wht,tP.wht],['ชำระเพิ่ม / (ได้คืน)',tO.pay,tP.pay]];
+ $('kv').innerHTML='<div class="h"></div><div class="h num">เดิม</div><div class="h num">ปรับปรุง</div>'+L.map(([a,b,c])=>`<div>${a}</div><div class="num">${b<0?'('+fmt(-b)+')':fmt(b)}</div><div class="num">${c<0?'('+fmt(-c)+')':fmt(c)}</div>`).join('')+
+  `<div>อัตราภาษีขั้นสูงสุด</div><div class="num">${pct(tO.mr)}</div><div class="num">${pct(tP.mr)}</div><div>อัตราภาษีเฉลี่ย</div><div class="num">${pct(tO.avg)}</div><div class="num">${pct(tP.avg)}</div>`;
+ const sv=tO.t-tP.t;
+ $('rOld').textContent=fmt(tO.t);$('rNew').textContent=fmt(tP.t);$('rSave').textContent=fmt(Math.max(0,sv));
+ $('rPayL').textContent=tP.pay<0?'ได้คืน (หลังวางแผน)':'ชำระเพิ่ม (หลังวางแผน)';$('rPay').textContent=fmt(Math.abs(tP.pay));
+ $('saveBig').textContent=fmt(Math.max(0,sv))+' บาท';
+ $('saveTxt').textContent=sv>0?`จากภาษี ${fmt(tO.t)} เหลือ ${fmt(tP.t)} บาท อยากได้แผนที่เหมาะกับคุณจริง ๆ ให้เราช่วยเลือกได้ฟรี`:'ลองใส่ตัวเลขในช่อง “ปรับปรุง” เช่น ประกันบำนาญ RMF หรือ Thai ESG แล้วดูภาษีที่ลดลง';
+ save();
+}
+document.addEventListener('input',e=>{const id=e.target.id;if(!id)return;
+ if(id.startsWith('i_'))state.inc[id.slice(2)]=e.target.value;
+ else if(id.startsWith('o_'))state.old[id.slice(2)]=e.target.value;
+ else if(id.startsWith('p_'))state.plan[id.slice(2)]=e.target.value;
+ else if(/^r\d$/.test(id)){state.inc[id]=+e.target.value;if(id==='r6')state.inc.r6set=1}
+ else return;render();});
+document.addEventListener('focusout',e=>{const t=e.target;if(t.tagName==='INPUT'&&/^[iop]_/.test(t.id)&&t.value.trim()!=='')t.value=fmt(num(t.value))});
+$('reset').addEventListener('click',()=>{state={inc:{r5:.3,r6:.3,r8:.6},old:{},plan:{}};build();render()});
+build();render();
+</script>
+</body>
+</html>
