@@ -123,7 +123,7 @@ footer strong{color:#fff}
         <li>คำนวณภาษีเงินได้บุคคลธรรมดาตามเงินได้ 40(1)–40(8)</li>
         <li>เทียบภาษี “เดิม” กับ “ปรับปรุง” และยอดที่ประหยัดได้</li>
         <li>เห็นวงเงินลดหย่อนที่ยังเหลือ เช่น ประกันชีวิต ประกันบำนาญ RMF Thai ESG</li>
-        <li>ดาวน์โหลดไฟล์ Excel วางแผนภาษี 2569 ไปใช้ต่อได้</li>
+        <li>ดาวน์โหลดแผนภาษีของคุณเป็นไฟล์ PDF เก็บไว้หรือส่งต่อได้</li>
       </ul>
       <p class="muted">ตัวเลขภาษีที่คุณกรอกในเครื่องมือจะคำนวณบนเบราว์เซอร์ของคุณเท่านั้น เราเก็บเฉพาะข้อมูลติดต่อในฟอร์มนี้</p>
     </div>
@@ -143,7 +143,7 @@ footer strong{color:#fff}
 <main class="planner band" id="planner">
   <div class="wrap">
     <div class="tool">
-      <a class="btn ghost" href="files/wealth-studio-tax-planner-2569.xlsx" download="Wealth Studio Tax Planner 2569.xlsx">ดาวน์โหลดไฟล์ Excel</a>
+      <button class="btn gold pdfbtn" type="button">ดาวน์โหลดแผนภาษี (PDF)</button>
       <button class="btn ghost" type="button" id="reset">ล้างตัวเลขทั้งหมด</button>
     </div>
 
@@ -179,6 +179,7 @@ footer strong{color:#fff}
           <div id="saveTxt" style="color:#c9d3e8;font-size:15px">ลองใส่ตัวเลขในช่อง “ปรับปรุง” เช่น ประกันบำนาญ RMF หรือ Thai ESG</div>
           <div class="btns">
             <a class="btn gold" href="https://line.me/R/ti/p/@wealthstudio" target="_blank" rel="noopener">ให้ Wealth Studio ช่วยวางแผน ฟรี</a>
+            <button class="btn ghost pdfbtn" type="button">ดาวน์โหลดแผนภาษี (PDF)</button>
             <a class="btn ghost" href="./#contact">ฝากข้อมูลให้ติดต่อกลับ</a>
           </div>
         </div>
@@ -222,7 +223,8 @@ const num=s=>{const v=parseFloat(String(s||'').replace(/[^0-9.]/g,''));return is
 const KEY='ws-tax2569';
 /* ---------- lead gate ---------- */
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfP5fOIYxp-pTibSau8PXyAHabyjSYqLo3PF6WVfELjXlUpSw/formResponse';
-function unlock(){document.body.classList.add('unlocked');try{localStorage.setItem(KEY+'-ok','1')}catch(e){}}
+function unlock(nm){if(nm)try{localStorage.setItem(KEY+'-name',nm)}catch(e){}
+document.body.classList.add('unlocked');try{localStorage.setItem(KEY+'-ok','1')}catch(e){}}
 try{if(localStorage.getItem(KEY+'-ok'))document.body.classList.add('unlocked')}catch(e){}
 $('lf').addEventListener('submit',e=>{
   e.preventDefault();const err=$('err');err.textContent='';
@@ -235,7 +237,7 @@ $('lf').addEventListener('submit',e=>{
   body.append('entry.1742163470',nm);body.append('entry.1599944557',tel);body.append('entry.1627136931',em);
   body.append('entry.509288401',$('g').value);body.append('entry.454847574','วางแผนภาษี');body.append('entry.167263824','ยินยอม');
   if(/แพทย์/.test($('g').value)&&!state.inc.r6set){state.inc.r6=0.6}
-  fetch(FORM,{method:'POST',mode:'no-cors',body}).catch(()=>{}).finally(()=>{unlock();build();render();scrollTo({top:0});setTimeout(()=>$('planner').scrollIntoView(),50)});
+  fetch(FORM,{method:'POST',mode:'no-cors',body}).catch(()=>{}).finally(()=>{unlock(nm);build();render();scrollTo({top:0});setTimeout(()=>$('planner').scrollIntoView(),50)});
 });
 /* ---------- model ---------- */
 const INC=[
@@ -280,6 +282,7 @@ const DON=[
  {k:'wht',t:'ภาษีหัก ณ ที่จ่ายไว้แล้ว',c:'ดูจากหนังสือรับรอง 50 ทวิ'}
 ];
 const BR=[[150000,0],[300000,.05],[500000,.1],[750000,.15],[1000000,.2],[2000000,.25],[5000000,.3],[Infinity,.35]];
+let last=null;
 let state={inc:{r5:.3,r6:.3,r8:.6},old:{},plan:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.inc)state=s}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
@@ -368,7 +371,7 @@ function render(){
  const L=[['เงินได้พึงประเมิน',inc.gross,inc.gross],['เงินได้หลังหักค่าใช้จ่าย',inc.net,inc.net],['หัก ค่าลดหย่อน',dO.tot,dP.tot],['หัก เงินบริจาค',tO.edu+tO.gen,tP.edu+tP.gen],['เงินได้สุทธิ',tO.net,tP.net],['ภาษีอัตราก้าวหน้า',tO.step,tP.step],['ภาษีวิธีเหมา 0.5%',tO.lump,tP.lump],['ภาษีที่ต้องเสียทั้งปี',tO.t,tP.t],['หัก ภาษีหัก ณ ที่จ่าย',tO.wht,tP.wht],['ชำระเพิ่ม / (ได้คืน)',tO.pay,tP.pay]];
  $('kv').innerHTML='<div class="h"></div><div class="h num">เดิม</div><div class="h num">ปรับปรุง</div>'+L.map(([a,b,c])=>`<div>${a}</div><div class="num">${b<0?'('+fmt(-b)+')':fmt(b)}</div><div class="num">${c<0?'('+fmt(-c)+')':fmt(c)}</div>`).join('')+
   `<div>อัตราภาษีขั้นสูงสุด</div><div class="num">${pct(tO.mr)}</div><div class="num">${pct(tP.mr)}</div><div>อัตราภาษีเฉลี่ย</div><div class="num">${pct(tO.avg)}</div><div class="num">${pct(tP.avg)}</div>`;
- const sv=tO.t-tP.t;
+ const sv=tO.t-tP.t;last={inc,dO,dP,tO,tP,sv};
  $('rOld').textContent=fmt(tO.t);$('rNew').textContent=fmt(tP.t);$('rSave').textContent=fmt(Math.max(0,sv));
  $('rPayL').textContent=tP.pay<0?'ได้คืน (หลังวางแผน)':'ชำระเพิ่ม (หลังวางแผน)';$('rPay').textContent=fmt(Math.abs(tP.pay));
  $('saveBig').textContent=fmt(Math.max(0,sv))+' บาท';
@@ -384,6 +387,40 @@ document.addEventListener('input',e=>{const id=e.target.id;if(!id)return;
 document.addEventListener('focusout',e=>{const t=e.target;if(t.tagName==='INPUT'&&/^[iop]_/.test(t.id)&&t.value.trim()!=='')t.value=fmt(num(t.value))});
 $('reset').addEventListener('click',()=>{state={inc:{r5:.3,r6:.3,r8:.6},old:{},plan:{}};build();render()});
 build();render();
+
+/* ---------- PDF ---------- */
+function loadLib(){return window.html2pdf?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/html2pdf.bundle.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function reportHTML(){
+ const {inc,dO,dP,tO,tP,sv}=last;let nm='';try{nm=localStorage.getItem(KEY+'-name')||''}catch(e){}
+ const d=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+ const m=v=>v<0?'('+fmt(-v)+')':fmt(v);
+ const incR=INC.filter(r=>num(state.inc[r.k])>0).map(r=>`<tr><td>${r.t}</td><td>${fmt(num(state.inc[r.k]))}</td><td>${r.k==='h2'?'รวมกับ 40(1)':fmt(inc.rows[r.k])}</td></tr>`).join('');
+ const dedR=DED.map(r=>{const o=r.k==='pen'?dO.u.pen+dO.u.penL:dO.u[r.k],n=r.k==='pen'?dP.u.pen+dP.u.penL:dP.u[r.k],rm=dP.room[r.k];
+  if(!o&&!n)return '';return `<tr${n>o?' class="up"':''}><td>${r.t.replace(' (จำนวนคน)','')}</td><td>${fmt(o)}</td><td>${fmt(n)}</td><td>${rm===null||rm===undefined?'–':rm>0?fmt(rm):'เต็มแล้ว'}</td></tr>`}).join('');
+ const roomR=DED.filter(r=>dP.room[r.k]>0&&['life','hi','pen','pvd','nsf','rmf','esg'].includes(r.k)).map(r=>`<li>${r.t.replace(' ★','')} ใช้เพิ่มได้อีก <b>${fmt(dP.room[r.k])}</b> บาท</li>`).join('');
+ const S=[['เงินได้พึงประเมิน',inc.gross,inc.gross],['เงินได้หลังหักค่าใช้จ่าย',inc.net,inc.net],['หัก ค่าลดหย่อน',dO.tot,dP.tot],['หัก เงินบริจาค',tO.edu+tO.gen,tP.edu+tP.gen],['เงินได้สุทธิ',tO.net,tP.net],['ภาษีที่ต้องเสียทั้งปี',tO.t,tP.t],['หัก ภาษีหัก ณ ที่จ่าย',tO.wht,tP.wht],['ชำระเพิ่ม / (ได้คืน)',tO.pay,tP.pay]];
+ return `<div class="rp">
+ <style>.rp{width:700px;text-align:left;padding:8px 4px;font:13.5px/1.55 Sarabun,sans-serif;color:#15213a;background:#fff}.rp h1{font:700 24px Prompt,sans-serif;margin:0;color:#001f4d}.rp h2{font:600 16px Prompt,sans-serif;margin:16px 0 6px;color:#001f4d}
+ .rp .rhd{display:flex;align-items:center;gap:14px;background:#001f4d;color:#fff;border-radius:12px;padding:14px 18px;border-bottom:3px solid #d4af6a}.rp .rhd img{width:58px;height:58px;border-radius:50%}.rp .rhd h1{color:#fff;font-size:21px}.rp .rhd small{color:#ecd59f;display:block;font-size:13px}.rp .rhd .rdt{margin-left:auto;text-align:right;font-size:12.5px;color:#c9d3e8}
+ .rp table{width:100%;border-collapse:collapse}.rp th{background:#f6efe0;font:600 12.5px Prompt,sans-serif;text-align:right;padding:6px 8px}.rp th:first-child,.rp td:first-child{text-align:left}.rp td{padding:5px 8px;border-bottom:1px solid #eee5d3;text-align:right;font-variant-numeric:tabular-nums}.rp tr.up td{color:#0a3fa8;font-weight:600}.rp tr.tt td{font-weight:700;background:#eef3fc}
+ .rp .rbox{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}.rp .rbox div{border:1px solid #e6e1d4;border-radius:10px;padding:10px 12px}.rp .rbox span{display:block;font-size:12px;color:#55607a}.rp .rbox b{font:700 20px Prompt,sans-serif}.rp .rbox .rsv{background:#001f4d;color:#fff;border-color:#001f4d}.rp .rbox .rsv span{color:#c9d3e8}.rp .rbox .rsv b{color:#ecd59f}
+ .rp ul{margin:4px 0;padding-left:18px}.rp .rcta{margin-top:14px;background:#fbf6ea;border:1px solid #d4af6a;border-radius:10px;padding:10px 14px}.rp .rnt{font-size:11px;color:#55607a;margin-top:12px}.rp .av{page-break-inside:avoid}</style>
+ <div class="rhd"><img src="logo-sm.webp" alt=""><div><h1>แผนภาษีเงินได้บุคคลธรรมดา ปีภาษี 2569</h1><small>Wealth Studio · Plan · Invest · Grow</small></div><div class="rdt">${nm?'จัดทำสำหรับ คุณ'+nm.replace(/[<>&]/g,'')+'<br>':''}${d}</div></div>
+ <div class="rbox av"><div><span>ภาษีเดิม</span><b>${fmt(tO.t)}</b></div><div><span>ภาษีหลังวางแผน</span><b>${fmt(tP.t)}</b></div><div class="rsv"><span>ประหยัดได้</span><b>${fmt(Math.max(0,sv))} บาท</b></div></div>
+ <div class="av"><h2>สรุปการคำนวณภาษี</h2><table><tr><th></th><th>เดิม</th><th>ปรับปรุง</th></tr>${S.map(([a,b,c],i)=>`<tr${i===5?' class="tt"':''}><td>${a}</td><td>${m(b)}</td><td>${m(c)}</td></tr>`).join('')}<tr><td>อัตราภาษีขั้นสูงสุด / เฉลี่ย</td><td>${pct(tO.mr)} / ${pct(tO.avg)}</td><td>${pct(tP.mr)} / ${pct(tP.avg)}</td></tr></table></div>
+ ${incR?`<div class="av"><h2>เงินได้ทั้งปี</h2><table><tr><th>ประเภท</th><th>เงินได้</th><th>หลังหักค่าใช้จ่าย</th></tr>${incR}</table></div>`:''}
+ <div class="av"><h2>ค่าลดหย่อนที่ใช้สิทธิ์ได้</h2><table><tr><th>รายการ</th><th>เดิม</th><th>ปรับปรุง</th><th>ใช้เพิ่มได้อีก</th></tr>${dedR}<tr class="tt"><td>รวม</td><td>${fmt(dO.tot)}</td><td>${fmt(dP.tot)}</td><td></td></tr></table></div>
+ ${roomR?`<div class="av"><h2>วงเงินลดหย่อนที่ยังใช้เพิ่มได้</h2><ul>${roomR}</ul></div>`:''}
+ <div class="rcta av"><b>ปรึกษาวางแผนภาษีฟรี กับ Wealth Studio</b><br>LINE @wealthstudio · Facebook: facebook.com/wealthstudioth · wealthstudio.in.th</div>
+ <ul class="rnt av"><li>เป็นการประมาณการเพื่อการวางแผนเท่านั้น ไม่ใช่การยื่นแบบ ภ.ง.ด.90/91</li><li>ควรตรวจสอบเงื่อนไขล่าสุดกับกรมสรรพากรก่อนยื่นจริง</li><li>รายการที่ต้องซื้อ จ่าย หรือลงทุน ต้องทำให้เสร็จภายใน 31 ธันวาคม 2569</li><li>ผู้ซื้อควรทำความเข้าใจรายละเอียดความคุ้มครองและเงื่อนไขก่อนตัดสินใจทำประกันภัยทุกครั้ง</li><li>การลงทุนมีความเสี่ยง ผู้ลงทุนควรศึกษาข้อมูลก่อนตัดสินใจลงทุน</li></ul>
+ </div>`;
+}
+document.querySelectorAll('.pdfbtn').forEach(b=>b.addEventListener('click',async()=>{
+ const all=[...document.querySelectorAll('.pdfbtn')],txt=b.textContent;all.forEach(x=>x.disabled=true);b.textContent='กำลังสร้าง PDF...';
+ try{await loadLib();await document.fonts.ready;const el=document.createElement('div');el.innerHTML=reportHTML();
+  await html2pdf().set({margin:[10,10,12,10],filename:'Wealth-Studio-Tax-Plan-2569.pdf',image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css'],avoid:'.av'}}).from(el.firstElementChild).save();
+ }catch(e){alert('สร้าง PDF ไม่สำเร็จ กรุณาลองอีกครั้ง')}
+ finally{all.forEach(x=>x.disabled=false);b.textContent=txt}}));
 </script>
 </body>
 </html>
