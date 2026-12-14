@@ -437,7 +437,7 @@ function reportHTML(){
 document.querySelectorAll('.pdfbtn').forEach(b=>b.addEventListener('click',async()=>{
  const all=[...document.querySelectorAll('.pdfbtn')],txt=b.textContent;all.forEach(x=>x.disabled=true);b.textContent='กำลังสร้าง PDF...';
  try{await loadLib();await document.fonts.ready;const el=document.createElement('div');el.innerHTML=reportHTML();
-  await html2pdf().set({margin:[10,10,12,10],filename:'Wealth-Studio-Tax-Plan-2569.pdf',image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css'],avoid:'.av'}}).from(el.firstElementChild).save();
+  await html2pdf().set({margin:[10,10,12,10],filename:'Wealth-Studio-Tax-Plan-2569.pdf',image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css'],avoid:'.av'}}).from(el.firstElementChild).save();
  }catch(e){alert('สร้าง PDF ไม่สำเร็จ กรุณาลองอีกครั้ง')}
  finally{all.forEach(x=>x.disabled=false);b.textContent=txt}}));
 </script>
