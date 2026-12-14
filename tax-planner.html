@@ -43,6 +43,12 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px;white-space:nowrap}
 .hero .lead{color:#c9d3e8;font-size:18px;max-width:64ch}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
 .chips li{background:rgba(255,255,255,.1);border:1px solid rgba(212,175,106,.5);border-radius:999px;padding:4px 14px;font-size:15px}
+.once{background:linear-gradient(90deg,#c99c4c,var(--gold) 40%,var(--gold2));color:#001f4d;padding:14px max(5vw,16px);box-shadow:0 6px 18px rgba(0,31,77,.15)}
+.once .wrap{display:flex;align-items:center;gap:14px;justify-content:center;text-align:left}
+.once b{display:block;font:700 clamp(18px,2.4vw,24px)/1.3 Prompt,sans-serif}
+.once small{display:block;font-size:14px;color:#1d2f55}
+.nw{white-space:nowrap}
+.oi{flex:none;width:40px;height:40px;border-radius:50%;background:#001f4d;color:var(--gold2);display:grid;place-items:center;font:700 20px Prompt,sans-serif}
 /* gate */
 .gate .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
 .gate ul{padding-left:1.2em;margin:0 0 1em}
@@ -124,6 +130,8 @@ footer strong{color:#fff}
     <figure class="hmock"><img src="mock-taxplan.webp" alt="ตัวอย่างไฟล์ PDF แผนภาษี 2569 ที่คุณจะได้รับ" width="900" height="1077"><figcaption><span>PDF</span> แผนภาษีของคุณ</figcaption></figure>
   </div>
 </header>
+
+<div class="once" role="note"><div class="wrap"><span class="oi" aria-hidden="true">✓</span><div><b><span class="nw">ลงทะเบียนครั้งเดียว</span> <span class="nw">แต่เข้ามาใช้งานได้ตลอด</span></b><small>ฟรีไม่มีค่าใช้จ่าย • ใช้ได้ทุกครั้งบนมือถือหรือคอมเครื่องเดิม</small></div></div></div>
 
 <section class="gate band" id="gate">
   <div class="wrap">
