@@ -126,6 +126,7 @@ footer strong{color:#fff}
 .pt td:nth-child(2){font-weight:600}.pt td i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:9px}
 .cm td:nth-child(n+3){white-space:nowrap}
 .cm .me td{background:color-mix(in srgb,var(--gold) 20%,var(--card));font-weight:600}.cm td:first-child,.cm th:first-child{padding-left:10px}.cm td:last-child,.cm th:last-child{padding-right:10px}
+.cm:not(.gl) td small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
 .gl td{line-height:1.45;white-space:nowrap}.gl td:nth-child(2){font-weight:400}.gl .me td:nth-child(2){font-weight:600}.gl a{text-underline-offset:3px}.gl small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
 @media(max-width:560px){.gl td{font-size:14px}.gl td:first-child,.gl th{white-space:normal}.gl th:first-child,.gl td:first-child{padding-left:6px}.gl th:last-child,.gl td:last-child{padding-right:6px}.gl td:nth-child(n+2),.gl th:nth-child(n+2){padding-left:6px}}
 details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
@@ -158,7 +159,7 @@ details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600;mi
   <div class="wrap hwrap">
     <div>
     <h1>ประเมินความเสี่ยงการลงทุนฟรี<br><span class="nw">รู้ว่าคุณเป็น</span><wbr><span class="nw">นักลงทุนแบบไหน</span></h1>
-    <p class="lead">ตอบคำถามสั้น ๆ 12 ข้อ แล้วดูระดับความเสี่ยงที่คุณรับได้ พร้อมพอร์ตตัวอย่างและผลตอบแทนคาดหวังของระดับนั้น แล้วทำต่ออีก 8 ข้อ เพื่อดูสไตล์การลงทุนและอคติที่ควรระวัง</p>
+    <p class="lead">ตอบคำถามสั้น ๆ 12 ข้อ แล้วดูระดับความเสี่ยงที่คุณรับได้ พร้อมพอร์ตตัวอย่างและผลตอบแทนย้อนหลังจาก ก.ล.ต. แล้วทำต่ออีก 8 ข้อ เพื่อดูสไตล์การลงทุนและอคติที่ควรระวัง</p>
     <ul class="chips"><li>อ้างอิงแบบมาตรฐานของ ก.ล.ต.</li><li>ใช้เวลาประมาณ 3 นาที</li><li>คำตอบรายข้ออยู่ในเครื่องของคุณ</li></ul>
     </div>
     <figure class="hmock"><img src="mock-risk.webp" alt="ตัวอย่างไฟล์ PDF ผลประเมินความเสี่ยงการลงทุนที่คุณจะได้รับ" width="900" height="1077"><figcaption><span>PDF</span> ผลประเมินของคุณ</figcaption></figure>
@@ -175,7 +176,7 @@ details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600;mi
       <li>ระดับความเสี่ยง คะแนน และคำตอบทุกข้อของคุณ</li>
       <li>ข้อสังเกตเฉพาะคุณ ว่าควรระวังอะไรก่อนเริ่มลงทุน</li>
       <li>สไตล์การลงทุนและอคติที่ควรระวัง เมื่อทำส่วนที่ 2 แล้ว</li>
-      <li>พอร์ตตัวอย่าง ผลตอบแทนคาดหวัง และระดับความเสี่ยงกองทุนที่สอดคล้อง</li>
+      <li>พอร์ตตัวอย่างของ ก.ล.ต. ผลตอบแทนย้อนหลัง และระดับความเสี่ยงกองทุนที่สอดคล้อง</li>
     </ul>
     <label for="n">ชื่อเล่น *<input id="n" required autocomplete="given-name"></label>
     <label for="t">เบอร์โทร หรือ LINE ID *<input id="t" required></label>
@@ -195,7 +196,7 @@ details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600;mi
     <div class="note src">
       <b>หมายเหตุ</b>
       <ul>
-        <li>ข้อคำถาม วิธีคิดคะแนน และกรอบสัดส่วนการลงทุน อ้างอิง<a href="https://market.sec.or.th/EVENTS/investorSurvey.aspx" target="_blank" rel="noopener">แบบมาตรฐานในการประเมินความเหมาะสมในการลงทุนของ ก.ล.ต.</a> ส่วนพอร์ตตัวอย่างและผลตอบแทนคาดหวังจัดทำโดย Wealth Studio</li>
+        <li>ข้อคำถามและวิธีคิดคะแนน อ้างอิง<a href="https://market.sec.or.th/EVENTS/investorSurvey.aspx" target="_blank" rel="noopener">แบบมาตรฐานในการประเมินความเหมาะสมในการลงทุนของ ก.ล.ต.</a> ส่วนพอร์ตตัวอย่างและผลตอบแทนย้อนหลังมาจากเว็บ <a href="https://www.smarttoinvest.com" target="_blank" rel="noopener">SmartToInvest ของ ก.ล.ต.</a> ทั้งนี้ ก.ล.ต. ไม่ได้มีส่วนจัดทำหรือรับรองหน้านี้</li>
         <li>เป็นการประเมินเบื้องต้นเพื่อการเรียนรู้ ไม่ใช่คำแนะนำเฉพาะบุคคล และใช้แทนแบบประเมินทางการตอนเปิดบัญชีกับ บลจ. หรือบริษัทหลักทรัพย์ไม่ได้</li>
         <li>ควรทบทวนผลประเมินอย่างน้อยทุก 2 ปี หรือเมื่อรายได้ ภาระ หรือเป้าหมายเปลี่ยนไป</li>
         <li>การลงทุนมีความเสี่ยง ผู้ลงทุนควรทำความเข้าใจลักษณะสินค้า เงื่อนไขผลตอบแทน และความเสี่ยงก่อนตัดสินใจลงทุน</li>
@@ -232,29 +233,28 @@ const Q=[
  {q:'อนุพันธ์และหุ้นกู้อนุพันธ์อาจให้ผลตอบแทนสูงมาก แต่อาจเสียเงินลงทุนทั้งหมด และต้องจ่ายเงินชดเชยเพิ่ม คุณรับได้แค่ไหน',s:'ความเสี่ยงจากอนุพันธ์',x:1,o:['ไม่ได้','ได้บ้าง','ได้']},
  {q:'เมื่อลงทุนต่างประเทศ คุณรับความเสี่ยงจากอัตราแลกเปลี่ยนได้แค่ไหน',s:'ความเสี่ยงจากอัตราแลกเปลี่ยน',x:1,o:['ไม่ได้','ได้บ้าง','ได้']}
 ];
-/* สมมติฐานของ Wealth Studio (ธ.ค. 2569) % ต่อปี ระยะ 10 ปีขึ้นไป ก่อนหักค่าธรรมเนียม: lo-hi = ช่วงผลตอบแทนคาดหวัง, bad = ปีที่ตลาดแย่มาก (สมมติ) ทบทวนปีละครั้ง แก้ที่นี่ที่เดียว */
+/* พอร์ตตัวอย่างและผลตอบแทนย้อนหลัง: ก.ล.ต. SmartToInvest (ข้อมูลปี 2553-2562, ลงทุน 10 ปี, ไม่ปรับสัดส่วนระหว่างทาง)
+   bad = สถานการณ์สมมติปีที่ตลาดแย่มาก ไม่ใช่ข้อมูลของ ก.ล.ต. */
+const SEC='https://www.smarttoinvest.com/Pages/Know%20Investment/Money%20Calculation%20Tool/InvestmentPortfolioResult.aspx?Result=';
 const AS={
- cash:{n:'เงินฝากและตราสารหนี้ระยะสั้น',lo:1,hi:1.5,bad:0,c:'#9db2d3'},
- gov:{n:'ตราสารหนี้ภาครัฐ อายุเกิน 1 ปี',lo:1.8,hi:2.8,bad:-5,c:'#1f5fc8'},
- corp:{n:'ตราสารหนี้ภาคเอกชน',lo:1.8,hi:2.8,bad:-5,c:'#6d9bea'},
- bond:{n:'ตราสารหนี้ภาครัฐและภาคเอกชน',lo:1.8,hi:2.8,bad:-5,c:'#1f5fc8'},
- eq:{n:'ตราสารทุน (หุ้น)',lo:5,hi:6,bad:-40,c:'#d4af6a'},
- alt:{n:'การลงทุนทางเลือก',lo:3,hi:5,bad:-25,c:'#8a6fb5'}
+ mm:{n:'กองทุนรวมตลาดเงินในประเทศ',bad:0,c:'#9db2d3'},
+ sg:{n:'กองทุนรวมพันธบัตรรัฐบาลระยะสั้น',bad:-5,c:'#6d9bea'},
+ lb:{n:'กองทุนรวมตราสารหนี้ระยะยาว',bad:-5,c:'#1f5fc8'},
+ eq:{n:'กองทุนรวมตราสารทุน (หุ้น)',bad:-40,c:'#d4af6a'},
+ gold:{n:'กองทุนรวมทองคำ',bad:-25,c:'#8a6fb5'}
 };
-const U=n=>'น้อยกว่า '+n+'%',O=n=>'มากกว่า '+n+'%';
-/* al: [สินทรัพย์, สัดส่วนตัวอย่าง %, กรอบตามส่วนที่ 3 ของแบบมาตรฐาน ก.ล.ต.] */
+const U=n=>'ไม่เกิน '+n+'%',O=n=>n+'% ขึ้นไป',G='รวมกัน';
+/* al: [สินทรัพย์, สัดส่วน %, กรอบที่ ก.ล.ต. แนะนำ], rt: [ต่ำสุด, เฉลี่ย, สูงสุด] ต่อปี */
 const LV=[
- {n:'เสี่ยงต่ำ',r:'10 – 14',d:'คุณให้ความสำคัญกับการรักษาเงินต้นเป็นอันดับแรก และสบายใจกับผลตอบแทนที่ไม่สูงแต่สม่ำเสมอ',f:'ระดับ 1',ft:'กองทุนรวมตลาดเงินที่ลงทุนเฉพาะในประเทศ',al:[['cash',50,'รวมกัน'+O(60)],['gov',30,'รวมกัน'+O(60)],['corp',10,U(20)],['eq',7,U(10)],['alt',3,U(5)]]},
- {n:'เสี่ยงปานกลางค่อนข้างต่ำ',r:'15 – 21',d:'คุณรับความผันผวนได้เล็กน้อย เพื่อแลกกับโอกาสได้ผลตอบแทนมากกว่าเงินฝาก แต่ยังเน้นปกป้องเงินต้น',f:'ระดับ 1 – 4',ft:'รวมถึงกองทุนรวมตลาดเงิน กองทุนรวมพันธบัตรรัฐบาล และกองทุนรวมตราสารหนี้',al:[['cash',15,U(20)],['bond',65,U(70)],['eq',15,U(20)],['alt',5,U(10)]]},
- {n:'เสี่ยงปานกลางค่อนข้างสูง',r:'22 – 29',d:'คุณยอมรับได้ว่ามูลค่าเงินลงทุนอาจลดลงเป็นบางช่วง เพื่อโอกาสเติบโตที่ดีขึ้นในระยะกลางถึงยาว',f:'ระดับ 1 – 5',ft:'รวมถึงกองทุนรวมผสม ที่ลงทุนได้ทั้งหุ้นและตราสารหนี้',al:[['cash',8,U(10)],['bond',56,U(60)],['eq',28,U(30)],['alt',8,U(10)]]},
- {n:'เสี่ยงสูง',r:'30 – 36',d:'คุณเข้าใจความผันผวนของตลาดและรับการขาดทุนได้ โดยมุ่งหวังการเติบโตของเงินลงทุนในระยะยาว',f:'ระดับ 1 – 7',ft:'รวมถึงกองทุนรวมตราสารทุน และกองทุนรวมหมวดอุตสาหกรรม',al:[['cash',8,U(10)],['bond',38,U(40)],['eq',38,U(40)],['alt',16,U(20)]]},
- {n:'เสี่ยงสูงมาก',r:'37 – 40',d:'คุณรับความผันผวนได้สูงมาก และยอมรับได้ว่าอาจเสียเงินต้นส่วนใหญ่ เพื่อโอกาสได้ผลตอบแทนสูงในระยะยาว',f:'ระดับ 1 – 8 และ 8+',ft:'รวมถึงกองทุนที่ลงทุนในทรัพย์สินทางเลือก และกองทุนที่มีความเสี่ยงจากการลงทุนอย่างมีนัยสำคัญ ซึ่งควรอ่านรายละเอียดให้เข้าใจก่อนทุกครั้ง',al:[['cash',3,U(5)],['bond',17,U(30)],['eq',70,O(60)],['alt',10,U(30)]]}
+ {n:'เสี่ยงต่ำ',r:'10 – 14',d:'คุณให้ความสำคัญกับการรักษาเงินต้นเป็นอันดับแรก และสบายใจกับผลตอบแทนที่ไม่สูงแต่สม่ำเสมอ',f:'ระดับ 1',ft:'กองทุนรวมตลาดเงินที่ลงทุนเฉพาะในประเทศ',al:[['mm',40,G+' '+O(65)],['sg',30,G+' '+O(65)],['lb',20,U(20)],['eq',10,U(10)]],rt:[1.96,2.80,3.36]},
+ {n:'เสี่ยงปานกลางค่อนข้างต่ำ',r:'15 – 21',d:'คุณรับความผันผวนได้เล็กน้อย เพื่อแลกกับโอกาสได้ผลตอบแทนมากกว่าเงินฝาก แต่ยังเน้นปกป้องเงินต้น',f:'ระดับ 1 – 4',ft:'รวมถึงกองทุนรวมตลาดเงิน กองทุนรวมพันธบัตรรัฐบาล และกองทุนรวมตราสารหนี้',al:[['mm',20,U(20)],['sg',30,G+U(70)],['lb',30,G+U(70)],['eq',20,U(20)]],rt:[2.56,3.85,4.69]},
+ {n:'เสี่ยงปานกลางค่อนข้างสูง',r:'22 – 29',d:'คุณยอมรับได้ว่ามูลค่าเงินลงทุนอาจลดลงเป็นบางช่วง เพื่อโอกาสเติบโตที่ดีขึ้นในระยะกลางถึงยาว',f:'ระดับ 1 – 5',ft:'รวมถึงกองทุนรวมผสม ที่ลงทุนได้ทั้งหุ้นและตราสารหนี้',al:[['mm',10,U(10)],['sg',20,G+U(60)],['lb',30,G+U(60)],['eq',30,U(30)],['gold',10,U(10)]],rt:[2.91,4.66,5.81]},
+ {n:'เสี่ยงสูง',r:'30 – 36',d:'คุณเข้าใจความผันผวนของตลาดและรับการขาดทุนได้ โดยมุ่งหวังการเติบโตของเงินลงทุนในระยะยาว',f:'ระดับ 1 – 7',ft:'รวมถึงกองทุนรวมตราสารทุน และกองทุนรวมหมวดอุตสาหกรรม',al:[['sg',10,G+U(40)],['lb',30,G+U(40)],['eq',40,U(40)],['gold',20,U(20)]],rt:[3.27,5.47,6.93]},
+ {n:'เสี่ยงสูงมาก',r:'37 – 40',d:'คุณรับความผันผวนได้สูงมาก และยอมรับได้ว่าอาจเสียเงินต้นส่วนใหญ่ เพื่อโอกาสได้ผลตอบแทนสูงในระยะยาว',f:'ระดับ 1 – 8 และ 8+',ft:'รวมถึงกองทุนที่ลงทุนในทรัพย์สินทางเลือก และกองทุนที่มีความเสี่ยงจากการลงทุนอย่างมีนัยสำคัญ ซึ่งควรอ่านรายละเอียดให้เข้าใจก่อนทุกครั้ง',al:[['lb',10,U(30)],['eq',70,O(60)],['gold',20,U(30)]],rt:[4.46,7.57,9.40]}
 ];
-const port=v=>{const f=k=>v.al.reduce((t,[a,w])=>t+w*AS[a][k],0)/100;return {lo:f('lo'),hi:f('hi'),bad:f('bad')}};
-const P1=n=>n.toFixed(1),RT=p=>P1(p.lo)+' – '+P1(p.hi)+'%',BD=p=>'ลดลงราว '+Math.round(-p.bad)+'%';
+const port=v=>({bad:v.al.reduce((t,[a,w])=>t+w*AS[a].bad,0)/100});
+const P1=n=>n.toFixed(2),AV=v=>P1(v.rt[1])+'%',RT=v=>P1(v.rt[0])+' – '+P1(v.rt[2])+'%',LOSS=v=>Math.round(-port(v).bad),BD=v=>'ลดลงราว '+LOSS(v)+'%';
 const eqw=v=>v.al.find(a=>a[0]==='eq')[1];
-const SRC='https://www.krungsri.com/th/krungsri-the-coach/investments/investment-knowledge/asset-allocation-rebalancing';
-const fresh=()=>({i:0,k:-1,a:Array(12).fill(null),b:Array(8).fill(null)});
 /* มุมมองสถาบันระดับโลก (สกุลดอลลาร์) ใช้เทียบเท่านั้น ไม่ได้นำไปคำนวณ อัปเดตปีละครั้ง: [สถาบัน, หุ้น, ตราสารหนี้, ข้อมูล ณ, แหล่ง] */
 const MS='https://www.morningstar.com/markets/experts-forecast-stock-bond-returns-2026-edition';
 const GL=[
@@ -267,6 +267,7 @@ const GL=[
 ];
 const MSCI='https://www.msci.com/documents/10199/255599/msci-acwi-net.pdf';
 const glRows=w=>GL.map(([n,e,b,d,u])=>`<tr><td>${w?`<a href="${u}" target="_blank" rel="noopener">${n}</a>`:n}<small>${d}</small></td><td>${w?e:e.replace('<br>',' / ')}</td><td>${b}</td></tr>`).join('');
+const fresh=()=>({i:0,k:-1,a:Array(12).fill(null),b:Array(8).fill(null)});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.a)&&s.a.length===12&&s.i>=0&&s.i<=12&&Array.isArray(s.b)&&s.b.length===8&&s.k>=-1&&s.k<8)S=s}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -366,19 +367,19 @@ $('qCard').addEventListener('click',e=>{
 /* ตำแหน่งหมุดบนแถบ 10-40 คะแนน แบ่งช่องตามเกณฑ์ 5/7/8/7/4 */
 const pin=t=>(t-10+.5)/31*100;
 const bar=v=>`<div class="stk" role="img" aria-label="${v.al.map(([a,w])=>AS[a].n+' '+w+'%').join(', ')}">${v.al.map(([a,w])=>`<i style="flex:${w};background:${AS[a].c}"></i>`).join('')}</div>`;
-const cmp=l=>LV.map((x,k)=>{const p=port(x);return `<tr class="${k===l?'me':''}"><td>${k+1}. ${x.n}${k===l?' (คุณ)':''}</td><td>${eqw(x)}%</td><td>${RT(p)}</td><td>−${Math.round(-p.bad)}%</td></tr>`}).join('');
+const cmp=l=>LV.map((x,k)=>`<tr class="${k===l?'me':''}"><td>${k+1}. ${x.n}${k===l?' (คุณ)':''}</td><td>${eqw(x)}%</td><td>${AV(x)}<small>${RT(x)}</small></td><td>−${LOSS(x)}%</td></tr>`).join('');
 function drawR(focus){
- const t=score(),l=level(t),v=LV[l],p=port(v),r=$('result');
+ const t=score(),l=level(t),v=LV[l],r=$('result');
  $('qCard').hidden=true;r.hidden=false;
  r.innerHTML=`<div class="rtop"><p>ผลประเมินเบื้องต้นของคุณ ระดับ ${l+1} จาก 5</p><h2>${v.n}</h2><div class="scale" role="img" aria-label="คะแนน ${t} จากคะแนนเต็ม 40">${LV.map((_,k)=>`<i class="${k===l?'on':''}"></i>`).join('')}<span class="pin" style="left:${pin(t)}%">${t} คะแนน</span></div><div class="ends"><span>เสี่ยงต่ำ (10)</span><span>เสี่ยงสูงมาก (40)</span></div><p class="desc">${v.d}</p></div>
  ${styleCard(l)}
- <div class="pdfbox"><h3>รับผลประเมินฉบับเต็มของคุณ (PDF) ฟรี</h3><ul><li>ข้อสังเกตเฉพาะคุณ จากคำตอบทั้ง 12 ข้อ</li><li>พอร์ตตัวอย่างพร้อมผลตอบแทนคาดหวัง เทียบครบ 5 ระดับ</li><li>สไตล์การลงทุนและแนวโน้มอคติ 8 ด้าน${bdone()?'':' (เมื่อทำส่วนที่ 2 แล้ว)'}</li><li>ระดับความเสี่ยงกองทุนที่สอดคล้องกับคุณ</li><li>สรุปคำตอบและคะแนนรายข้อ เก็บไว้ทบทวนได้</li></ul><button class="btn gold pdfbtn" type="button">รับผลประเมินฉบับเต็ม (PDF) ฟรี</button></div>
- <div class="sec"><h3>ตัวอย่างพอร์ตสำหรับระดับนี้</h3>
- <div class="kpi"><div><span>ผลตอบแทนคาดหวังระยะยาว</span><b>${RT(p)}</b><small>เฉลี่ยต่อปี ถือ 10 ปีขึ้นไป</small></div><div><span>ตัวอย่างปีที่ตลาดแย่มาก</span><b>${BD(p)}</b><small>เงิน 100,000 เหลือราว ${(1000*(100-Math.round(-p.bad))).toLocaleString('th-TH')} บาท</small></div></div>
+ <div class="pdfbox"><h3>รับผลประเมินฉบับเต็มของคุณ (PDF) ฟรี</h3><ul><li>ข้อสังเกตเฉพาะคุณ จากคำตอบทั้ง 12 ข้อ</li><li>พอร์ตตัวอย่างและผลตอบแทนย้อนหลังจาก ก.ล.ต. เทียบครบ 5 ระดับ</li><li>สไตล์การลงทุนและแนวโน้มอคติ 8 ด้าน${bdone()?'':' (เมื่อทำส่วนที่ 2 แล้ว)'}</li><li>ระดับความเสี่ยงกองทุนที่สอดคล้องกับคุณ</li><li>สรุปคำตอบและคะแนนรายข้อ เก็บไว้ทบทวนได้</li></ul><button class="btn gold pdfbtn" type="button">รับผลประเมินฉบับเต็ม (PDF) ฟรี</button></div>
+ <div class="sec"><h3>พอร์ตตัวอย่างของ ก.ล.ต. สำหรับระดับนี้</h3>
+ <div class="kpi"><div><span>ผลตอบแทนย้อนหลังเฉลี่ยต่อปี</span><b>${AV(v)}</b><small>ต่ำสุดถึงสูงสุด ${RT(v)} เมื่อลงทุน 10 ปี (ข้อมูลปี 2553–2562)</small></div><div><span>สถานการณ์สมมติ หากหุ้นลดลง 40%</span><b>${BD(v)}</b><small>เงิน 100,000 เหลือราว ${(1000*(100-LOSS(v))).toLocaleString('th-TH')} บาท</small></div></div>
  ${bar(v)}<table class="pt"><thead><tr><th>สินทรัพย์</th><th>ตัวอย่าง</th><th>กรอบ ก.ล.ต.</th></tr></thead><tbody>${v.al.map(([a,w,x])=>`<tr><td><i style="background:${AS[a].c}"></i>${AS[a].n}</td><td>${w}%</td><td>${x}</td></tr>`).join('')}</tbody></table>
- <p class="muted" style="margin:12px 0 0">ผลตอบแทนคาดหวังเป็นสมมติฐานของ Wealth Studio ไม่ใช่การรับประกัน ผลจริงอาจสูงหรือต่ำกว่านี้ และอาจขาดทุนได้</p></div>
- <div class="sec"><h3>เทียบพอร์ตตัวอย่างทั้ง 5 ระดับ</h3><table class="pt cm"><thead><tr><th>ระดับ</th><th>หุ้น</th><th>คาดหวังต่อปี</th><th>ปีตลาดแย่</th></tr></thead><tbody>${cmp(l)}</tbody></table>
- <details><summary>ตัวเลขนี้คิดมาจากอะไร</summary><p>นำสัดส่วนของแต่ละสินทรัพย์คูณกับสมมติฐานด้านล่าง แล้วรวมกัน สมมติฐานเป็นประมาณการของ Wealth Studio จากแนวโน้มผลตอบแทนระยะยาวในรูปเงินบาท ไม่ได้มาจากแบบจำลองสถิติ ตัวเลขเป็นรายปี ระยะยาว ก่อนหักค่าธรรมเนียม ภาษี และเงินเฟ้อ จัดทำ ธันวาคม 2569</p><table class="pt"><thead><tr><th>สินทรัพย์</th><th>คาดหวังต่อปี</th><th>ปีตลาดแย่</th></tr></thead><tbody>${['cash','bond','eq','alt'].map(k=>`<tr><td>${AS[k].n}</td><td>${P1(AS[k].lo)} – ${P1(AS[k].hi)}%</td><td>${AS[k].bad?'−'+-AS[k].bad+'%':'0%'}</td></tr>`).join('')}</tbody></table><p>“ปีตลาดแย่” เป็นสถานการณ์สมมติ ไม่ใช่ผลขาดทุนสูงสุดที่เป็นไปได้ ช่วงผลตอบแทนเทียบเคียงกับ<a href="${SRC}" target="_blank" rel="noopener">พอร์ตตัวอย่างที่ธนาคารกรุงศรีเผยแพร่</a> ซึ่งอยู่ที่ 2.80% ถึง 5.47% ต่อปี ตามสัดส่วนหุ้น 20% ถึง 80%</p></details></div>
+ <p class="muted" style="margin:12px 0 0">ที่มา: <a href="${SEC+[12,18,28,33,38][l]}" target="_blank" rel="noopener">พอร์ตตัวอย่างของ ก.ล.ต. (SmartToInvest)</a> ผลตอบแทนในอดีตไม่ได้ยืนยันผลตอบแทนในอนาคต ผลจริงอาจต่ำกว่านี้ และอาจขาดทุนได้</p></div>
+ <div class="sec"><h3>เทียบพอร์ตตัวอย่างทั้ง 5 ระดับ</h3><table class="pt cm"><thead><tr><th>ระดับ</th><th>หุ้น</th><th>ย้อนหลังต่อปี</th><th>หากหุ้น −40%</th></tr></thead><tbody>${cmp(l)}</tbody></table>
+ <details><summary>ตัวเลขนี้มาจากไหน</summary><p>สัดส่วนและผลตอบแทนมาจากพอร์ตตัวอย่างของ ก.ล.ต. ซึ่งใช้ข้อมูลการลงทุนย้อนหลังปี 2553–2562 กรณีลงทุน 10 ปีโดยไม่ปรับสัดส่วนระหว่างทาง ตัวเลขใหญ่คือค่าเฉลี่ย ตัวเลขเล็กคือค่าต่ำสุดถึงสูงสุด</p><p>ช่วงปีดังกล่าวไม่มีวิกฤตรุนแรง จึงเพิ่มคอลัมน์ “หากหุ้น −40%” ซึ่งเป็นสถานการณ์สมมติ ไม่ใช่ข้อมูลของ ก.ล.ต. คำนวณจากหุ้นลดลง 40% ทองคำลดลง 25% และตราสารหนี้ลดลง 5% พร้อมกันในปีเดียว ผลขาดทุนจริงอาจมากกว่านี้</p></details></div>
  <div class="sec"><h3>มุมมองสถาบันระดับโลก</h3><p class="qhint">ผลตอบแทนคาดหวังเฉลี่ยต่อปี ระยะประมาณ 10 ปี (J.P. Morgan 10–15 ปี)</p><table class="pt cm gl"><thead><tr><th>สถาบัน (ข้อมูล ณ)</th><th>หุ้น</th><th>ตราสารหนี้</th></tr></thead><tbody>${glRows(1)}</tbody></table>
  <p class="muted" style="margin:12px 0 0">ตัวเลขของสถาบันต่างประเทศเป็นสกุลดอลลาร์สหรัฐ จึงเทียบกับเงินบาทตรง ๆ ไม่ได้ โดยเฉพาะตราสารหนี้ เพราะดอกเบี้ยสหรัฐฯ สูงกว่าไทย แสดงไว้เพื่อเทียบเคียง ไม่ได้นำมาคำนวณพอร์ตตัวอย่าง สถาบันเหล่านี้ไม่ได้มีส่วนจัดทำหรือรับรองแบบประเมินนี้</p>
  <p class="muted" style="margin:8px 0 0">ในวิกฤตปี 2550–2552 หุ้นทั่วโลกเคยลดลงจากจุดสูงสุดเกินครึ่ง ดูผลตอบแทนและความเสี่ยงย้อนหลังได้จาก<a href="${MSCI}" target="_blank" rel="noopener">เอกสารดัชนี MSCI ACWI</a></p></div>
@@ -431,8 +432,8 @@ function notes(l){
  if(want-can>=1)add('ใจรับความเสี่ยงได้มากกว่าฐานะการเงิน','คำตอบด้านทัศนคติสูงกว่าด้านอายุ ภาระ ฐานะ และระยะเวลา ควรยึดด้านฐานะการเงินเป็นหลักเวลาตัดสินใจ');
  else if(can-want>=1)add('ฐานะการเงินรับความเสี่ยงได้มากกว่าใจ','ถ้าต้องการเพิ่มความเสี่ยง ค่อย ๆ เริ่มจากสัดส่วนเล็กที่ไม่ทำให้กังวลจนต้องขายระหว่างทาง');
  if(Math.max(p(6),p(7))>=3&&Math.min(p(9),p(10))===1)add('คาดหวังผลตอบแทนสูง แต่รับการลดลงได้น้อย','สินทรัพย์ที่มีโอกาสได้ผลตอบแทนสูงมักลดลงแรงเป็นช่วง ๆ ควรตกลงกับตัวเองก่อนว่ารับการลดลงได้เท่าไร');
- const bad=-port(LV[l]).bad,lim=[5,10,20,99][S.a[8]];
- if(bad>lim)add('พอร์ตระดับนี้อาจลดลงมากกว่าที่คุณรับได้',`คุณตอบว่ารับการลดลงได้ไม่เกิน ${lim}% แต่ปีที่ตลาดแย่มาก พอร์ตตัวอย่างอาจลดลงราว ${Math.round(bad)}% พิจารณาเริ่มจากพอร์ตระดับที่ต่ำกว่าก่อนได้`);
+ const bad=LOSS(LV[l]),lim=[5,10,20,99][S.a[8]];
+ if(bad>lim)add('พอร์ตระดับนี้อาจลดลงมากกว่าที่คุณรับได้',`คุณตอบว่ารับการลดลงได้ไม่เกิน ${lim}% แต่หากหุ้นลดลง 40% พอร์ตตัวอย่างอาจลดลงราว ${Math.round(bad)}% พิจารณาเริ่มจากพอร์ตระดับที่ต่ำกว่าก่อนได้`);
  if(p(4)===1)add('ยังไม่เคยลงทุนนอกจากเงินฝาก','เริ่มจากศึกษาหนังสือชี้ชวนส่วนสรุป (Fund Fact Sheet) และลงทุนด้วยเงินจำนวนน้อยก่อน');
  if(S.a[11]===0)add('ไม่ต้องการความเสี่ยงค่าเงิน','ถ้าสนใจกองทุนต่างประเทศ ให้ตรวจนโยบายป้องกันความเสี่ยงอัตราแลกเปลี่ยนก่อนทุกครั้ง');
  if(S.a[10]===0&&l===4)add('ไม่รับความเสี่ยงจากอนุพันธ์','แม้ผลอยู่ระดับเสี่ยงสูงมาก ควรเลี่ยงสัญญาซื้อขายล่วงหน้าและหุ้นกู้อนุพันธ์');
@@ -440,7 +441,7 @@ function notes(l){
  return out;
 }
 function reportHTML(){
- const t=score(),l=level(t),v=LV[l],p=port(v),now=new Date(),nx=new Date(now);nx.setFullYear(nx.getFullYear()+2);
+ const t=score(),l=level(t),v=LV[l],now=new Date(),nx=new Date(now);nx.setFullYear(nx.getFullYear()+2);
  const D=d=>d.toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'}),nm=leadName.replace(/[<>&]/g,'');
  return `<div class="rp">
  <style>.rp{width:700px;text-align:left;padding:8px 4px;font:13.5px/1.55 Sarabun,sans-serif;color:#15213a;background:#fff}.rp h1{font:700 24px Prompt,sans-serif;margin:0;color:#001f4d}.rp h2{font:600 16px Prompt,sans-serif;margin:16px 0 6px;color:#001f4d}
@@ -456,9 +457,9 @@ function reportHTML(){
  <div class="rbox av"><div><span>คะแนนรวม</span><b>${t} / 40</b></div><div><span>ระดับความเสี่ยง</span><b>${l+1} จาก 5</b></div><div class="rsv"><span>ประเภทนักลงทุน</span><b style="font-size:${v.n.length>12?15:20}px">${v.n}</b></div></div>
  <div class="av"><div class="gs">${[5,7,8,7,4].map((w,k)=>`<i class="${k===l?'on':''}" style="flex:${w}"></i>`).join('')}<div class="gp" style="left:${pin(t)}%">${t} คะแนน</div></div><div class="ge"><span>เสี่ยงต่ำ</span><span>เสี่ยงสูงมาก</span></div><p style="margin:8px 0 0">${NW(v.d)}</p></div>
  <div><h2>ข้อสังเกตเฉพาะคุณ</h2>${notes(l).map(([a,b])=>`<div class="av obw"><div class="ob"><b>${a}</b>${NW(b)}</div></div>`).join('')}</div>
- <div class="av"><h2>ตัวอย่างพอร์ตสำหรับระดับนี้</h2><div class="rbox" style="grid-template-columns:1fr 1fr;margin:0 0 10px"><div><span>ผลตอบแทนคาดหวังระยะยาว เฉลี่ยต่อปี</span><b>${RT(p)}</b></div><div><span>ตัวอย่างปีที่ตลาดแย่มาก</span><b>${BD(p)}</b></div></div>
+ <div class="av"><h2>พอร์ตตัวอย่างของ ก.ล.ต. สำหรับระดับนี้</h2><div class="rbox" style="grid-template-columns:1fr 1fr;margin:0 0 10px"><div><span>ผลตอบแทนย้อนหลังเฉลี่ยต่อปี (ลงทุน 10 ปี)</span><b>${AV(v)}</b><span>ต่ำสุดถึงสูงสุด ${RT(v)}</span></div><div><span>สถานการณ์สมมติ หากหุ้นลดลง 40%</span><b>${BD(v)}</b><span>เงิน 100,000 เหลือราว ${(1000*(100-LOSS(v))).toLocaleString('th-TH')} บาท</span></div></div>
  ${bar(v)}<table><tr><th>สินทรัพย์</th><th>ตัวอย่าง</th><th>กรอบ ก.ล.ต.</th></tr>${v.al.map(([a,w,x])=>`<tr><td><i class="sw" style="background:${AS[a].c}"></i>${AS[a].n}</td><td>${w}%</td><td>${x}</td></tr>`).join('')}</table></div>
- <div class="av"><h2>เทียบพอร์ตตัวอย่างทั้ง 5 ระดับ</h2><table class="rc"><tr><th>ระดับ</th><th>หุ้น</th><th>คาดหวังต่อปี</th><th>ปีตลาดแย่</th></tr>${cmp(l)}</table><p class="rrin" style="margin-top:6px;font-size:11.5px">${NW('ผลตอบแทนคาดหวังและปีตลาดแย่ เป็นสมมติฐานของ Wealth Studio ณ ธันวาคม 2569 ก่อนหักค่าธรรมเนียม ภาษี และเงินเฟ้อ ไม่ใช่การรับประกัน ผลจริงอาจสูงหรือต่ำกว่านี้ และอาจขาดทุนมากกว่าตัวอย่างได้ สมมติฐานต่อปี:')} ${NW([['เงินฝาก','cash'],['ตราสารหนี้','bond'],['หุ้น','eq'],['ทางเลือก','alt']].map(([n,k])=>n+' '+P1(AS[k].lo)+'–'+P1(AS[k].hi)+'%').join(' ')+' การลงทุนทางเลือกรวมถึงสินค้าโภคภัณฑ์และสัญญาซื้อขายล่วงหน้า')}</p></div>
+ <div class="av"><h2>เทียบพอร์ตตัวอย่างทั้ง 5 ระดับ</h2><table class="rc gt"><tr><th>ระดับ</th><th>หุ้น</th><th>ย้อนหลังเฉลี่ยต่อปี (ต่ำสุด – สูงสุด)</th><th>หากหุ้น −40%</th></tr>${cmp(l)}</table><p class="rrin" style="margin-top:6px;font-size:11.5px">${NW('ที่มาของสัดส่วนและผลตอบแทน: พอร์ตตัวอย่างของ ก.ล.ต. (smarttoinvest.com) ข้อมูลย้อนหลังปี 2553–2562 กรณีลงทุน 10 ปี ผลตอบแทนในอดีตไม่ได้ยืนยันผลตอบแทนในอนาคต ส่วน “หากหุ้น −40%” เป็นสถานการณ์สมมติ ไม่ใช่ข้อมูลของ ก.ล.ต. คิดจากหุ้น −40% ทองคำ −25% ตราสารหนี้ −5% พร้อมกัน ผลขาดทุนจริงอาจมากกว่านี้')}</p></div>
  <div class="av"><h2>มุมมองสถาบันระดับโลก (ต่อปี ระยะประมาณ 10 ปี)</h2><table class="rc gt"><tr><th>สถาบัน (ข้อมูล ณ)</th><th>หุ้น</th><th>ตราสารหนี้</th></tr>${glRows(0)}</table><p class="rrin" style="margin-top:6px;font-size:11.5px">${NW('ตัวเลขสถาบันต่างประเทศเป็นสกุลดอลลาร์สหรัฐ เทียบกับเงินบาทตรง ๆ ไม่ได้ และไม่ได้นำมาคำนวณพอร์ต J.P. Morgan ใช้ระยะ 10–15 ปี สถาบันเหล่านี้ไม่ได้มีส่วนจัดทำหรือรับรองแบบประเมินนี้ ที่มา: Morningstar (ม.ค. และ พ.ย. 2569), J.P. Morgan Asset Management, Charles Schwab')}</p></div>
  <div class="av"><h2>ระดับความเสี่ยงกองทุนที่สอดคล้องกับคุณ</h2><p style="margin:0"><b>กองทุนความเสี่ยง${v.f}</b><br>${NW(v.ft)}</p><p class="rrin" style="margin-top:4px">${NW('ดูระดับความเสี่ยงของแต่ละกองทุนได้จากหนังสือชี้ชวนส่วนสรุป (Fund Fact Sheet)')}</p></div>
  ${styleHTML(l)}
