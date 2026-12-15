@@ -49,6 +49,12 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px;white-space:nowrap}
 .once small{display:block;font-size:14px;color:#1d2f55}
 .nw{white-space:nowrap}
 .oi{flex:none;width:40px;height:40px;border-radius:50%;background:#001f4d;color:var(--gold2);display:grid;place-items:center;font:700 20px Prompt,sans-serif}
+dialog#leadDlg{border:0;padding:0;border-radius:20px;max-width:min(480px,94vw);width:100%;background:transparent;max-height:94vh}
+dialog#leadDlg::backdrop{background:rgba(0,15,40,.6)}
+#leadDlg .lead-form{position:relative;max-height:94vh;overflow:auto}
+.xbtn{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;background:transparent;font-size:28px;line-height:1;color:var(--mute);cursor:pointer}
+.dlgl{margin:0;padding-left:1.2em;font-size:15px;color:var(--mute)}.dlgl li{margin-bottom:4px}
+.pdfcta{display:grid;gap:6px;justify-items:start}.pdfcta small{color:var(--mute);font-size:14px}
 /* gate */
 .gate .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
 .gate ul{padding-left:1.2em;margin:0 0 1em}
@@ -62,9 +68,6 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);b
 .muted{color:var(--mute);font-size:14px}
 @media(max-width:820px){.gate .wrap{grid-template-columns:1fr}}
 /* planner */
-.planner{display:none}
-body.unlocked .planner{display:block}
-body.unlocked .gate{display:none}
 .tbl{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:24px}
 .tbl h2{margin:0;padding:16px 18px;background:var(--navy);color:#fff;font-size:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
 .tbl h2 small{font:400 14px Sarabun,sans-serif;color:#c9d3e8}
@@ -109,7 +112,7 @@ footer{background:#001539;color:#a9b7d4;font-size:14px}
 footer .wrap{display:grid;gap:12px}
 footer strong{color:#fff}
 .flogo{width:88px;height:88px;border-radius:50%}
-.tool{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.tool{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px;align-items:flex-start}
 </style>
 </head>
 <body>
@@ -131,38 +134,32 @@ footer strong{color:#fff}
   </div>
 </header>
 
-<div class="once" role="note"><div class="wrap"><span class="oi" aria-hidden="true">✓</span><div><b><span class="nw">ลงทะเบียนครั้งเดียว</span> <span class="nw">แต่เข้ามาใช้งานได้ตลอด</span></b><small>ฟรีไม่มีค่าใช้จ่าย • ใช้ได้ทุกครั้งบนมือถือหรือคอมเครื่องเดิม</small></div></div></div>
+<div class="once" role="note"><div class="wrap"><span class="oi" aria-hidden="true">✓</span><div><b><span class="nw">ใช้ฟรี ไม่ต้องลงทะเบียน</span> <span class="nw">กรอกตัวเลขแล้วเห็นผลทันที</span></b><small>อยากได้แผนลดภาษีฉบับเต็ม (PDF) พร้อมคำแนะนำละเอียด กรอกข้อมูลสั้น ๆ ตอนกดรับได้เลย</small></div></div></div>
 
-<section class="gate band" id="gate">
-  <div class="wrap">
-    <div>
-      <h2>ลงทะเบียนเพื่อใช้งานฟรี</h2>
-      <p>กรอกข้อมูลสั้น ๆ ครั้งเดียว แล้วใช้เครื่องมือได้ทันที สิ่งที่คุณจะได้:</p>
-      <ul>
-        <li>คำนวณภาษีเงินได้บุคคลธรรมดาตามเงินได้ 40(1)–40(8)</li>
-        <li>เทียบภาษี “เดิม” กับ “ปรับปรุง” และยอดที่ประหยัดได้</li>
-        <li>เห็นวงเงินลดหย่อนที่ยังเหลือ เช่น ประกันชีวิต ประกันบำนาญ RMF Thai ESG</li>
-        <li>ดาวน์โหลดแผนภาษีของคุณเป็นไฟล์ PDF เก็บไว้หรือส่งต่อได้</li>
-      </ul>
-      <p class="muted">ตัวเลขภาษีที่คุณกรอกในเครื่องมือจะคำนวณบนเบราว์เซอร์ของคุณเท่านั้น เราเก็บเฉพาะข้อมูลติดต่อในฟอร์มนี้</p>
-    </div>
-    <form class="lead-form" id="lf" novalidate>
-      <h3 style="margin:0">เริ่มใช้งานฟรี</h3>
-      <label for="n">ชื่อเล่น / ชื่อ *<input id="n" required autocomplete="name"></label>
-      <label for="t">เบอร์โทร หรือ LINE ID *<input id="t" required></label>
-      <label for="em">อีเมล *<input id="em" type="email" required inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
-      <label for="g">อาชีพ<select id="g"><option>พนักงานบริษัทเอกชน</option><option>เจ้าของธุรกิจ</option><option>ฟรีแลนซ์</option><option>แม่ค้าออนไลน์</option><option>แพทย์ / บุคลากรการแพทย์</option><option>ข้าราชการ</option></select></label>
-      <label class="chk" for="pd"><input type="checkbox" id="pd" required>ยินยอมให้ Wealth Studio ใช้ข้อมูลนี้เพื่อติดต่อกลับเรื่องการวางแผนการเงิน ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA)</label>
-      <div class="err" id="err" role="alert"></div>
-      <button class="btn gold" type="submit" id="go">เริ่มวางแผนภาษีฟรี</button>
-    </form>
-  </div>
-</section>
+<dialog id="leadDlg" aria-labelledby="dlgT">
+  <form class="lead-form" id="lf" novalidate>
+    <button type="button" class="xbtn" id="dlgX" aria-label="ปิด">×</button>
+    <h3 id="dlgT" style="margin:0">รับแผนลดภาษีฉบับเต็มของคุณ (PDF) ฟรี</h3>
+    <ul class="dlgl">
+      <li>สรุปภาษีก่อนและหลังวางแผน จากตัวเลขของคุณเอง</li>
+      <li>คำแนะนำละเอียด: ประกันบำนาญ / RMF / Thai ESG ควรใช้เท่าไหร่ และประหยัดภาษีได้กี่บาท</li>
+      <li>วงเงินลดหย่อนที่ยังเหลือทุกรายการ</li>
+    </ul>
+    <label for="n">ชื่อเล่น *<input id="n" required autocomplete="given-name"></label>
+    <label for="t">เบอร์โทร หรือ LINE ID *<input id="t" required></label>
+    <label for="em">อีเมล *<input id="em" type="email" required inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
+    <label for="g">อาชีพ<select id="g"><option>พนักงานบริษัทเอกชน</option><option>เจ้าของธุรกิจ</option><option>ฟรีแลนซ์</option><option>แม่ค้าออนไลน์</option><option>แพทย์ / บุคลากรการแพทย์</option><option>ข้าราชการ</option></select></label>
+    <label class="chk" for="pd"><input type="checkbox" id="pd" required>ยินยอมให้ Wealth Studio ใช้ข้อมูลนี้เพื่อติดต่อกลับเรื่องการวางแผนการเงิน ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA)</label>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn gold" type="submit" id="go">รับแผนลดภาษีฉบับเต็มของคุณ (PDF) ฟรี</button>
+    <p class="muted" style="margin:0">ตัวเลขภาษีของคุณคำนวณในเครื่องนี้เท่านั้น เราเก็บเฉพาะข้อมูลติดต่อ กรอกครั้งเดียว ครั้งต่อไปกดรับ PDF ได้ทันที</p>
+  </form>
+</dialog>
 
 <main class="planner band" id="planner">
   <div class="wrap">
     <div class="tool">
-      <button class="btn gold pdfbtn" type="button">ดาวน์โหลดแผนภาษี (PDF)</button>
+      <div class="pdfcta"><button class="btn gold pdfbtn" type="button">รับแผนลดภาษีฉบับเต็มของคุณ (PDF) ฟรี</button><small>พร้อมคำแนะนำ ประกันบำนาญ / RMF / Thai ESG ว่าควรใช้เท่าไหร่ ประหยัดภาษีได้กี่บาท</small></div>
       <button class="btn ghost" type="button" id="reset">ล้างตัวเลขทั้งหมด</button>
     </div>
 
@@ -198,7 +195,7 @@ footer strong{color:#fff}
           <div id="saveTxt" style="color:#c9d3e8;font-size:15px">ลองใส่ตัวเลขในช่อง “ปรับปรุง” เช่น ประกันบำนาญ RMF หรือ Thai ESG</div>
           <div class="btns">
             <a class="btn gold" href="https://line.me/R/ti/p/@wealthstudio" target="_blank" rel="noopener">ให้ Wealth Studio ช่วยวางแผน ฟรี</a>
-            <button class="btn ghost pdfbtn" type="button">ดาวน์โหลดแผนภาษี (PDF)</button>
+            <button class="btn ghost pdfbtn" type="button">รับแผนลดภาษีฉบับเต็มของคุณ (PDF) ฟรี</button>
             <a class="btn ghost" href="./#contact">ฝากข้อมูลให้ติดต่อกลับ</a>
           </div>
         </div>
@@ -216,7 +213,7 @@ footer strong{color:#fff}
   </div>
 </main>
 
-<div class="res planner" id="res" aria-live="polite">
+<div class="res" id="res" aria-live="polite">
   <div class="wrap">
     <div><span>ภาษีเดิม</span><b id="rOld">0</b></div>
     <div><span>ภาษีหลังวางแผน</span><b id="rNew">0</b></div>
@@ -242,21 +239,22 @@ const num=s=>{const v=parseFloat(String(s||'').replace(/[^0-9.]/g,''));return is
 const KEY='ws-tax2569';
 /* ---------- lead gate ---------- */
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfP5fOIYxp-pTibSau8PXyAHabyjSYqLo3PF6WVfELjXlUpSw/formResponse';
-function unlock(nm){if(nm)try{localStorage.setItem(KEY+'-name',nm)}catch(e){}
-document.body.classList.add('unlocked');try{localStorage.setItem(KEY+'-ok','1')}catch(e){}}
-try{if(localStorage.getItem(KEY+'-ok'))document.body.classList.add('unlocked')}catch(e){}
+const isLead=()=>{try{return !!localStorage.getItem(KEY+'-ok')}catch(e){return false}};
+function unlock(nm){try{if(nm)localStorage.setItem(KEY+'-name',nm);localStorage.setItem(KEY+'-ok','1')}catch(e){}}
+let pendingBtn=null;
+function openLead(btn){pendingBtn=btn;const d=$('leadDlg');if(d.showModal)d.showModal();else d.setAttribute('open','');setTimeout(()=>$('n').focus(),50)}
+$('dlgX').addEventListener('click',()=>$('leadDlg').close());
 $('lf').addEventListener('submit',e=>{
   e.preventDefault();const err=$('err');err.textContent='';
   const nm=$('n').value.trim(),tel=$('t').value.trim(),em=$('em').value.trim();
-  if(!nm||!tel){err.textContent='กรุณากรอกชื่อ และเบอร์โทรหรือ LINE ID';return}
+  if(!nm||!tel){err.textContent='กรุณากรอกชื่อเล่น และเบอร์โทรหรือ LINE ID';return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='กรุณากรอกอีเมลให้ถูกต้อง';return}
   if(!$('pd').checked){err.textContent='กรุณากดยินยอมการใช้ข้อมูล (PDPA)';return}
-  const btn=$('go');btn.disabled=true;btn.textContent='กำลังเปิดเครื่องมือ...';
+  const btn=$('go');btn.disabled=true;btn.textContent='กำลังสร้างแผนของคุณ...';
   const body=new URLSearchParams();
   body.append('entry.1742163470',nm);body.append('entry.1599944557',tel);body.append('entry.1627136931',em);
   body.append('entry.509288401',$('g').value);body.append('entry.454847574','วางแผนภาษี');body.append('entry.167263824','ยินยอม');
-  if(/แพทย์/.test($('g').value)&&!state.inc.r6set){state.inc.r6=0.6}
-  fetch(FORM,{method:'POST',mode:'no-cors',body}).catch(()=>{}).finally(()=>{unlock(nm);build();render();scrollTo({top:0});setTimeout(()=>$('planner').scrollIntoView(),50)});
+  fetch(FORM,{method:'POST',mode:'no-cors',body}).catch(()=>{}).finally(()=>{unlock(nm);btn.disabled=false;btn.textContent='รับแผนลดภาษีฉบับเต็มของคุณ (PDF) ฟรี';$('leadDlg').close();makePdf(pendingBtn||document.querySelector('.pdfbtn'))});
 });
 /* ---------- model ---------- */
 const INC=[
@@ -411,6 +409,15 @@ build();render();
 function loadLib(){return window.html2pdf?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/html2pdf.bundle.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 const NW=t=>t.split(' ').map(w=>'<span style="white-space:nowrap">'+w+'</span>').join(' ');
 const NI=t=>t.split(' · ').map(w=>'<span style="white-space:nowrap">'+w+'</span>').join(' · ');
+function recs(){
+ const {inc,dP,tP}=last,base=k=>pv(k),out=[];
+ const tx=extra=>{const g=k=>base(k)+(extra[k]||0);return tax(inc,deduct(g,inc),g).t};
+ [['pen','ประกันบำนาญ','สัญญา 10 ปีขึ้นไป รับบำนาญอายุ 55–85 ปี'],['rmf','กองทุน RMF','ถือ 5 ปี และขายได้เมื่ออายุ 55 ปี'],['esg','กองทุน Thai ESG / ESGX','ถือ 5 ปี นับแบบวันชนวัน'],['life','ประกันชีวิต / สะสมทรัพย์','สัญญา 10 ปีขึ้นไป'],['hi','ประกันสุขภาพตนเอง','รวมกับประกันชีวิตไม่เกิน 100,000']].forEach(([k,t,c])=>{
+  const room=Math.floor(dP.room[k]||0);if(room<1000)return;const sv=tP.t-tx({[k]:room});if(sv<1)return;out.push({k,t,c,room,sv})});
+ const all={};out.forEach(r=>all[r.k]=r.room);const svAll=out.length?tP.t-tx(all):0;
+ const gA=k=>base(k)+(all[k]||0),addAll=deduct(gA,inc).tot-dP.tot;
+ return {out,svAll,addAll,mr:tP.mr};
+}
 function reportHTML(){
  const {inc,dO,dP,tO,tP,sv}=last;let nm='';try{nm=localStorage.getItem(KEY+'-name')||''}catch(e){}
  const d=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
@@ -425,13 +432,17 @@ function reportHTML(){
  .rp .rhd{display:flex;align-items:center;gap:14px;background:#001f4d;color:#fff;border-radius:12px;padding:14px 18px;border-bottom:3px solid #d4af6a}.rp .rhd img{width:58px;height:58px;border-radius:50%}.rp .rhd h1{color:#fff;font-size:21px}.rp .rhd small{color:#ecd59f;display:block;font-size:13px}.rp .rhd .rdt{margin-left:auto;text-align:right;font-size:12.5px;color:#c9d3e8}
  .rp table{width:100%;border-collapse:collapse}.rp th{background:#f6efe0;font:600 12.5px Prompt,sans-serif;text-align:right;padding:6px 8px}.rp th:first-child,.rp td:first-child{text-align:left}.rp td{padding:5px 8px;border-bottom:1px solid #eee5d3;text-align:right;font-variant-numeric:tabular-nums}.rp tr.up td{color:#0a3fa8;font-weight:600}.rp tr.tt td{font-weight:700;background:#eef3fc}
  .rp .rbox{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}.rp .rbox div{border:1px solid #e6e1d4;border-radius:10px;padding:10px 12px}.rp .rbox span{display:block;font-size:12px;color:#55607a}.rp .rbox b{font:700 20px Prompt,sans-serif}.rp .rbox .rsv{background:#001f4d;color:#fff;border-color:#001f4d}.rp .rbox .rsv span{color:#c9d3e8}.rp .rbox .rsv b{color:#ecd59f}
- .rp ul{margin:4px 0;padding-left:18px}.rp .rnote{margin-top:14px;font-size:11.5px;color:#55607a;background:#f7f8fb;border-radius:8px;padding:8px 12px}.rp .rnote b{color:#001f4d}.rp .rend{margin-top:14px;background:#fff;border:1.5px solid #d4af6a;border-top:5px solid #001f4d;border-radius:14px;overflow:hidden;color:#55607a}.rp .rcta2{padding:16px 20px 14px;background:linear-gradient(180deg,#fdf9ef,#fff)}.rp .rct2{font:700 19px Prompt,sans-serif;color:#001f4d;margin-bottom:6px;padding-left:12px;border-left:4px solid #d4af6a;line-height:1.3}.rp .rcb{color:#15213a;font-size:13.5px;line-height:1.65}.rp .rpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.rp .rpills span{background:#fff;border:1px solid #c9d3e8;color:#001f4d;border-radius:999px;padding:2px 11px 3px;font:600 12px Prompt,sans-serif}.rp .rpills i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}.rp .rbrand{display:flex;gap:14px;align-items:center;padding:12px 20px 8px;margin:0 20px 0 20px;border-top:1px solid #ecdfc0;padding-left:0;padding-right:0}.rp .rbrand img{width:52px;height:52px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #d4af6a}.rp .rfh b{color:#001f4d;font:700 15px Prompt,sans-serif}.rp .rfh span{color:#a8853a;font:600 14px Prompt,sans-serif}.rp .rcred{font-size:11.5px;line-height:1.6;color:#3d4863}.rp .rwarn{padding:0 20px 14px 86px;font-size:10.5px;line-height:1.6;color:#6b7590}.rp .rcopy{margin-top:4px;color:#001f4d;font-weight:600}.rp .av{page-break-inside:avoid}</style>
+ .rp ul{margin:4px 0;padding-left:18px}.rp .rnote{margin-top:14px;font-size:11.5px;color:#55607a;background:#f7f8fb;border-radius:8px;padding:8px 12px}.rp .rnote b{color:#001f4d}.rp .rend{margin-top:14px;background:#fff;border:1.5px solid #d4af6a;border-top:5px solid #001f4d;border-radius:14px;overflow:hidden;color:#55607a}.rp .rcta2{padding:16px 20px 14px;background:linear-gradient(180deg,#fdf9ef,#fff)}.rp .rct2{font:700 19px Prompt,sans-serif;color:#001f4d;margin-bottom:6px;padding-left:12px;border-left:4px solid #d4af6a;line-height:1.3}.rp .rcb{color:#15213a;font-size:13.5px;line-height:1.65}.rp .rpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.rp .rpills span{background:#fff;border:1px solid #c9d3e8;color:#001f4d;border-radius:999px;padding:2px 11px 3px;font:600 12px Prompt,sans-serif}.rp .rpills i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}.rp .rbrand{display:flex;gap:14px;align-items:center;padding:12px 20px 8px;margin:0 20px 0 20px;border-top:1px solid #ecdfc0;padding-left:0;padding-right:0}.rp .rbrand img{width:52px;height:52px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #d4af6a}.rp .rfh b{color:#001f4d;font:700 15px Prompt,sans-serif}.rp .rfh span{color:#a8853a;font:600 14px Prompt,sans-serif}.rp .rcred{font-size:11.5px;line-height:1.6;color:#3d4863}.rp .rwarn{padding:0 20px 14px 86px;font-size:10.5px;line-height:1.6;color:#6b7590}.rp .rcopy{margin-top:4px;color:#001f4d;font-weight:600}.rp .rrin{font-size:12.5px;color:#3d4863;margin:0 0 6px}.rp .rrec td small{display:block;font-size:11px;color:#6b7590;font-weight:400}.rp .rrec td.rsave{color:#0f7a43;font-weight:700}.rp .av{page-break-inside:avoid}</style>
  <div class="rhd"><img src="logo-sm.webp" alt=""><div><h1>แผนภาษีเงินได้บุคคลธรรมดา ปีภาษี 2569</h1><small>Wealth Studio · Plan · Invest · Grow</small></div><div class="rdt">${nm?'จัดทำสำหรับ คุณ'+nm.replace(/[<>&]/g,'')+'<br>':''}${d}</div></div>
  <div class="rbox av"><div><span>ภาษีเดิม</span><b>${fmt(tO.t)}</b></div><div><span>ภาษีหลังวางแผน</span><b>${fmt(tP.t)}</b></div><div class="rsv"><span>ประหยัดได้</span><b>${fmt(Math.max(0,sv))} บาท</b></div></div>
  <div class="av"><h2>สรุปการคำนวณภาษี</h2><table><tr><th></th><th>เดิม</th><th>ปรับปรุง</th></tr>${S.map(([a,b,c],i)=>`<tr${i===5?' class="tt"':''}><td>${a}</td><td>${m(b)}</td><td>${m(c)}</td></tr>`).join('')}<tr><td>อัตราภาษีขั้นสูงสุด / เฉลี่ย</td><td>${pct(tO.mr)} / ${pct(tO.avg)}</td><td>${pct(tP.mr)} / ${pct(tP.avg)}</td></tr></table></div>
  ${incR?`<div class="av"><h2>เงินได้ทั้งปี</h2><table><tr><th>ประเภท</th><th>เงินได้</th><th>หลังหักค่าใช้จ่าย</th></tr>${incR}</table></div>`:''}
  <div class="av"><h2>ค่าลดหย่อนที่ใช้สิทธิ์ได้</h2><table><tr><th>รายการ</th><th>เดิม</th><th>ปรับปรุง</th><th>ใช้เพิ่มได้อีก</th></tr>${dedR}<tr class="tt"><td>รวม</td><td>${fmt(dO.tot)}</td><td>${fmt(dP.tot)}</td><td></td></tr></table></div>
- ${roomR?`<div class="av"><h2>วงเงินลดหย่อนที่ยังใช้เพิ่มได้</h2><ul>${roomR}</ul></div>`:''}
+ ${(()=>{const r=recs();if(!r.out.length)return roomR?`<div class="av"><h2>วงเงินลดหย่อนที่ยังใช้เพิ่มได้</h2><ul>${roomR}</ul></div>`:'';
+  return `<div class="av"><h2>คำแนะนำลดภาษีเพิ่มเติม สำหรับคุณ</h2><p class="rrin">อัตราภาษีขั้นสูงสุดของคุณหลังวางแผนคือ <b>${pct(r.mr)}</b> ทุก 10,000 บาทที่ลดหย่อนเพิ่มได้ ช่วยลดภาษีได้ประมาณ <b>${fmt(10000*r.mr)}</b> บาท</p>
+  <table class="rrec"><tr><th>ทางเลือก</th><th>ใช้เพิ่มได้อีกสูงสุด</th><th>ประหยัดภาษีเพิ่ม</th></tr>${r.out.map(x=>`<tr><td><b>${x.t}</b><small>${x.c}</small></td><td>${fmt(x.room)}</td><td class="rsave">${fmt(x.sv)}</td></tr>`).join('')}
+  ${r.out.length>1?`<tr class="tt"><td>ถ้าใช้ครบทุกทางเลือก</td><td>${fmt(r.addAll)}</td><td class="rsave">${fmt(r.svAll)}</td></tr>`:''}</table>
+  <p class="rrin" style="margin-top:6px">${NW('ยอด “ประหยัดภาษีเพิ่ม” คิดจากแผนปรับปรุงของคุณ ทีละทางเลือก ส่วนบรรทัดรวมคิดจากการใช้ทุกทางเลือกพร้อมกัน ซึ่งถูกจำกัดด้วยเพดานรวมกลุ่มเกษียณ 500,000 บาท จึงน้อยกว่าผลรวมแต่ละบรรทัด')}</p></div>`})()}
  <div class="rnote av"><b>หมายเหตุ</b> เป็นการประมาณการเพื่อการวางแผนเท่านั้น ไม่ใช่การยื่นแบบ ภ.ง.ด.90/91 • ควรตรวจสอบเงื่อนไขล่าสุดกับกรมสรรพากรก่อนยื่นจริง • รายการที่ต้องซื้อ จ่าย หรือลงทุน ต้องทำให้เสร็จภายใน 31 ธันวาคม 2569</div>
  <div class="rend av">
   <div class="rcta2">
@@ -444,12 +455,13 @@ function reportHTML(){
  </div>
  </div>`;
 }
-document.querySelectorAll('.pdfbtn').forEach(b=>b.addEventListener('click',async()=>{
+async function makePdf(b){
  const all=[...document.querySelectorAll('.pdfbtn')],txt=b.textContent;all.forEach(x=>x.disabled=true);b.textContent='กำลังสร้าง PDF...';
  try{await loadLib();await document.fonts.ready;const el=document.createElement('div');el.innerHTML=reportHTML();
   await html2pdf().set({margin:[10,10,12,10],filename:'Wealth-Studio-Tax-Plan-2569.pdf',image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css'],avoid:'.av'}}).from(el.firstElementChild).save();
  }catch(e){alert('สร้าง PDF ไม่สำเร็จ กรุณาลองอีกครั้ง')}
- finally{all.forEach(x=>x.disabled=false);b.textContent=txt}}));
+ finally{all.forEach(x=>x.disabled=false);b.textContent=txt}}
+document.querySelectorAll('.pdfbtn').forEach(b=>b.addEventListener('click',()=>isLead()?makePdf(b):openLead(b)));
 </script>
 </body>
 </html>
