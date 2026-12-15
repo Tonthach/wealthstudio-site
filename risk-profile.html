@@ -273,7 +273,7 @@ const GL=[
  ['BlackRock','ก.ย. 2568',MS,'สหรัฐฯ 5.2%<br>นอกสหรัฐฯ 7.1%','4.1%',null,null]
 ];
 const RA='https://sabinoim.com/wp-content/uploads/2025/12/Blog-2025-12-31-Asset-Class-Projected-Returns.pdf';
-const GC=[['หุ้น','Equities'],['ตราสารหนี้','Fixed Income'],['เงินสดและเทียบเท่า','Cash'],['ทางเลือกและสินทรัพย์จริง','Alternatives']];
+const GC=[['หุ้น','Equities'],['ตราสารหนี้','Fixed Income'],['เงินสดและเทียบเท่า','Cash'],['สินทรัพย์ทางเลือก','Alternatives']];
 const glHead='<tr><th>สถาบัน (ข้อมูล ณ)</th>'+GC.map(([a,b])=>`<th>${a}<small>${b}</small></th>`).join('')+'</tr>';
 const MSCI='https://www.msci.com/documents/10199/255599/msci-acwi-net.pdf';
 const glRows=w=>GL.map(([n,d,u,...c])=>`<tr><td>${w?`<a href="${u}" target="_blank" rel="noopener">${n}</a>`:n}<small>${d}</small></td>${c.map((x,k)=>`<td data-l="${GC[k][0]}">${x||'–'}</td>`).join('')}</tr>`).join('');
