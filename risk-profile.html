@@ -380,7 +380,7 @@ $('qCard').addEventListener('click',e=>{
 /* ตำแหน่งหมุดบนแถบ 10-40 คะแนน แบ่งช่องตามเกณฑ์ 5/7/8/7/4 */
 const pin=t=>(t-10+.5)/31*100;
 const bar=v=>`<div class="stk" role="img" aria-label="${v.al.map(([a,w])=>AS[a].n+' '+w+'%').join(', ')}">${v.al.map(([a,w])=>`<i style="flex:${w};background:${AS[a].c}"></i>`).join('')}</div>`;
-const cmp=l=>LV.map((x,k)=>`<tr class="${k===l?'me':''}"><td>${k+1}. ${x.n}${k===l?' (คุณ)':''}</td><td data-l="ตราสารหนี้">${bdw(x)}%</td><td data-l="หุ้น">${eqw(x)}%</td><td data-l="พอร์ต ก.ล.ต. ปี&nbsp;2553–2562">${AV(x)}<small>${RT(x)}</small></td><td data-l="ตลาดสหรัฐฯ ปี&nbsp;2549–2568">${US[k][0].toFixed(2)}%<small>ปีแย่สุด −${US[k][1].toFixed(1)}%</small></td><td data-l="ผลตอบแทนพอร์ต (หากหุ้นลง −40%)">−${LOSS(x)}%</td></tr>`).join('');
+const cmp=l=>LV.map((x,k)=>`<tr class="${k===l?'me':''}"><td>${k+1}. ${x.n}${k===l?' (คุณ)':''}</td><td data-l="ตราสารหนี้">${bdw(x)}%</td><td data-l="หุ้น">${eqw(x)}%</td><td data-l="พอร์ต ก.ล.ต. ปี&nbsp;2553&#8288;–&#8288;2562">${AV(x)}<small>${RT(x)}</small></td><td data-l="ตลาดสหรัฐฯ ปี&nbsp;2549&#8288;–&#8288;2568">${US[k][0].toFixed(2)}%<small>ปีแย่สุด −${US[k][1].toFixed(1)}%</small></td><td data-l="ผลตอบแทนพอร์ต (หากหุ้นลง −40%)">−${LOSS(x)}%</td></tr>`).join('');
 function drawR(focus){
  const t=score(),l=level(t),v=LV[l],r=$('result');
  $('qCard').hidden=true;r.hidden=false;
