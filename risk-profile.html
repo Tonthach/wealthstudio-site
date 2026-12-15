@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ประเมินความเสี่ยงการลงทุนฟรี (Suitability Test) | Wealth Studio</title>
+<meta name="description" content="แบบประเมินความเสี่ยงการลงทุนออนไลน์ฟรี 12 ข้อ อ้างอิงแบบมาตรฐาน ก.ล.ต. รู้ระดับความเสี่ยงที่รับได้ทันที พร้อมรับผลประเมินเป็น PDF โดย Wealth Studio">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0a1426);--ink:light-dark(#15213a,#eef1f7);--mute:light-dark(#55607a,#a9b3c8);--card:light-dark(#ffffff,#111e36);--line:light-dark(#e6e1d4,#24324f);--field:light-dark(#fff8e8,#1a2742);--fieldink:light-dark(#0a3fa8,#9cc0ff);--navy:#001f4d;--navy2:#0a3480;--gold:#d4af6a;--gold2:#ecd59f;--royal:#1f5fc8;--good:light-dark(#0f7a43,#5fd39a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"Noto Sans Thai",system-ui,sans-serif}
+h1,h2,h3{font-family:Prompt,Sarabun,sans-serif;line-height:1.25;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,44px)}h2{font-size:clamp(22px,2.6vw,28px)}h3{font-size:18px}
+p{margin:0 0 1em}a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 17px Prompt,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.6;cursor:wait}
+.gold{background:var(--gold);color:#001f4d}
+.ghost{border-color:currentColor;background:transparent;color:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+nav{position:sticky;top:0;z-index:9;background:var(--navy);color:#fff;border-bottom:1px solid rgba(212,175,106,.4)}
+nav .wrap{display:flex;align-items:center;gap:14px;padding:8px 16px;max-width:1240px}
+.logo{display:flex;align-items:center;gap:12px;font:700 22px/1 Prompt,sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
+.logo img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 2px #d4af6a}
+.logo b{color:var(--gold)}
+.navbtns{margin-left:auto;display:flex;gap:8px}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px;white-space:nowrap}
+@media(max-width:420px){.logo{font-size:18px;gap:8px}.logo img{width:38px;height:38px}nav .btn{padding:0 12px;font-size:14px}.hm{display:none}.navbtns{gap:6px}}
+@media(max-width:400px){.lt{display:none}}
+.hero{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff}
+.hwrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,56px);align-items:center}
+.hmock{margin:0;position:relative;width:clamp(170px,22vw,270px);transform:rotate(3deg)}
+.hmock img{width:100%;height:auto;display:block;filter:drop-shadow(0 16px 26px rgba(0,0,0,.4))}
+.hmock figcaption{position:absolute;left:-14px;bottom:18px;transform:rotate(-3deg);background:var(--gold);color:#001f4d;font:600 14px Prompt,sans-serif;border-radius:999px;padding:5px 14px;box-shadow:0 6px 14px rgba(0,0,0,.3);white-space:nowrap}
+.hmock figcaption span{background:#001f4d;color:var(--gold2);border-radius:6px;padding:0 6px;margin-right:4px;font-size:12px}
+@media(max-width:700px){.hwrap{grid-template-columns:1fr}.hmock{width:200px;justify-self:center;margin-top:6px}}
+.hero .lead{color:#c9d3e8;font-size:18px;max-width:64ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.1);border:1px solid rgba(212,175,106,.5);border-radius:999px;padding:4px 14px;font-size:15px}
+.once{background:linear-gradient(90deg,#c99c4c,var(--gold) 40%,var(--gold2));color:#001f4d;padding:14px max(5vw,16px);box-shadow:0 6px 18px rgba(0,31,77,.15)}
+.once .wrap{display:flex;align-items:center;gap:14px;justify-content:center;text-align:left}
+.once b{display:block;font:700 clamp(18px,2.4vw,24px)/1.3 Prompt,sans-serif}
+.once small{display:block;font-size:14px;color:#1d2f55}
+.nw{white-space:nowrap}
+.oi{flex:none;width:40px;height:40px;border-radius:50%;background:#001f4d;color:var(--gold2);display:grid;place-items:center;font:700 20px Prompt,sans-serif}
+dialog#leadDlg{border:0;padding:0;border-radius:20px;max-width:min(480px,94vw);width:100%;background:transparent;max-height:94vh}
+dialog#leadDlg::backdrop{background:rgba(0,15,40,.6)}
+#leadDlg .lead-form{position:relative;max-height:94vh;overflow:auto}
+.xbtn{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;background:transparent;font-size:28px;line-height:1;color:var(--mute);cursor:pointer}
+.dlgl{margin:0;padding-left:1.2em;font-size:15px;color:var(--mute)}.dlgl li{margin-bottom:4px}
+.pdfcta{display:grid;gap:6px;justify-items:start}.pdfcta small{color:var(--mute);font-size:14px}
+/* gate */
+.gate .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.gate ul{padding-left:1.2em;margin:0 0 1em}
+.gate li{margin-bottom:6px}
+form.lead-form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:14px;box-shadow:0 10px 30px rgba(0,31,77,.08)}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:8px 12px;width:100%}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px}
+.err{color:#c0392b;font-size:14px;min-height:1em}
+.muted{color:var(--mute);font-size:14px}
+@media(max-width:820px){.gate .wrap{grid-template-columns:1fr}}
+.big{font:700 22px Prompt,sans-serif}
+.cta{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:20px;padding:24px;display:grid;gap:12px;text-align:center}
+.cta .big{color:var(--gold2);font-size:clamp(28px,4vw,40px)}
+.cta .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.note{font-size:14px;color:var(--mute)}
+.note li{margin-bottom:4px}
+footer{background:#001539;color:#a9b7d4;font-size:14px}
+footer .wrap{display:grid;gap:12px}
+footer strong{color:#fff}
+.flogo{width:88px;height:88px;border-radius:50%}
+/* quiz */
+.qwrap{max-width:820px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,31,77,.08)}
+.qtop{background:var(--navy);color:#fff;padding:16px clamp(16px,3vw,28px) 18px}
+.qtop div:first-child{display:flex;justify-content:space-between;gap:12px;font:600 15px Prompt,sans-serif}
+.qtop small{font:400 14px Sarabun,sans-serif;color:#c9d3e8}
+.pbar{height:8px;border-radius:99px;background:rgba(255,255,255,.16);margin-top:12px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .25s}
+.qbody{padding:clamp(18px,3vw,28px)}
+.qbody h2{margin:0 0 6px;outline:0}
+.qhint{color:var(--mute);font-size:15px;margin:0 0 4px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:56px;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;line-height:1.45;cursor:pointer}
+.opt i{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font:600 14px/1 Prompt,sans-serif;color:var(--ink)}
+.multi .opt i{border-radius:9px}
+@media(hover:hover){.opt:hover{border-color:var(--gold)}}
+.opt[aria-pressed=true]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--card));font-weight:600}
+.opt[aria-pressed=true] i{background:var(--gold);color:#001f4d}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.qnav .btn{min-height:46px;padding:0 22px;font-size:16px}
+.qnav .btn:disabled{opacity:.4;cursor:default;transform:none}
+.q7{display:block;width:100%;max-width:520px;height:auto;margin:14px auto 0;font:600 14px Prompt,sans-serif}
+/* result */
+#result{outline:0}
+.rtop{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:20px;padding:clamp(20px,4vw,36px);text-align:center}
+.rtop p{margin:0;color:#c9d3e8}
+.rtop h2{font-size:clamp(26px,4.6vw,40px);color:var(--gold2);margin:4px 0 6px}
+.rtop .desc{color:#e7ecf7;max-width:56ch;margin:0 auto}
+.scale{display:grid;grid-template-columns:5fr 7fr 8fr 7fr 4fr;gap:4px;margin:44px 0 6px;position:relative}
+.scale i{height:14px;background:rgba(255,255,255,.18);border-radius:4px}
+.scale i:first-child{border-radius:99px 4px 4px 99px}.scale i:nth-child(5){border-radius:4px 99px 99px 4px}
+.scale i.on{background:var(--gold)}
+.pin{position:absolute;top:-34px;transform:translateX(-50%);background:#fff;color:#001f4d;font:700 15px/26px Prompt,sans-serif;border-radius:8px;padding:0 10px;white-space:nowrap}
+.pin::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:#c9d3e8;margin-bottom:20px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin-top:20px}
+.sec h3{font-size:20px;margin:0 0 4px}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 18px}
+.kpi div{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--bg)}
+.kpi span,.kpi small{display:block;font-size:14px;color:var(--mute);line-height:1.4}
+.kpi b{display:block;font:700 clamp(21px,3.6vw,28px)/1.3 Prompt,sans-serif}
+.stk{display:flex;gap:2px;border-radius:8px;overflow:hidden}.stk i{height:26px}
+.pt{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px;font-variant-numeric:tabular-nums}
+.pt th{font:600 14px Prompt,sans-serif;color:var(--mute);text-align:right;padding:6px 0 6px 12px}
+.pt td{padding:9px 0 9px 12px;border-top:1px solid var(--line);text-align:right}
+.pt th:first-child,.pt td:first-child{text-align:left;padding-left:0}
+.pt td:nth-child(2){font-weight:600}.pt td i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:9px}
+.cm td:nth-child(n+3){white-space:nowrap}
+.cm .me td{background:color-mix(in srgb,var(--gold) 20%,var(--card));font-weight:600}.cm td:first-child,.cm th:first-child{padding-left:10px}.cm td:last-child,.cm th:last-child{padding-right:10px}
+.gl td{line-height:1.45;white-space:nowrap}.gl td:nth-child(2){font-weight:400}.gl .me td:nth-child(2){font-weight:600}.gl a{text-underline-offset:3px}.gl small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+@media(max-width:560px){.gl td{font-size:14px}.gl td:first-child,.gl th{white-space:normal}.gl th:first-child,.gl td:first-child{padding-left:6px}.gl th:last-child,.gl td:last-child{padding-right:6px}.gl td:nth-child(n+2),.gl th:nth-child(n+2){padding-left:6px}}
+details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.pt{font-size:14.5px}.pt th{font-size:13px}.pt th,.pt td{padding-left:8px}}
+.pdfbox{background:color-mix(in srgb,var(--gold) 16%,var(--card));border:1.5px solid var(--gold);border-radius:18px;padding:clamp(18px,3vw,28px);margin-top:20px}
+.pdfbox h3{font-size:clamp(20px,3vw,25px);margin:0 0 8px}
+.pdfbox ul{margin:0 0 18px;padding-left:1.2em}
+.navy{background:var(--navy);color:#fff;border-color:var(--gold)}
+.beh{outline:0}.beh p{margin:0 0 12px}.kick2{font:600 15px Prompt,sans-serif;color:light-dark(#8a6420,#ecd59f)}.beh .kick2{margin:0 0 2px}.beh h3{font-size:clamp(21px,3.4vw,27px);margin-bottom:8px}.beh h3 small,.bi small{font:400 15px Sarabun,sans-serif;color:var(--mute)}
+.beh .kpi div{font-size:16px;line-height:1.5}.beh h4{font:600 17px Prompt,sans-serif;margin:18px 0 4px}
+.bi{border-top:1px solid var(--line);padding:12px 0}.bi b{font-family:Prompt,sans-serif;font-weight:600}.bi p{margin:4px 0 0}
+.fit{background:color-mix(in srgb,var(--gold) 16%,var(--card));border-radius:12px;padding:12px 16px}
+@media(max-width:560px){.beh .kpi{grid-template-columns:1fr}}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.after{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.src{margin-top:26px}
+@media(max-width:560px){.btn{padding:8px 18px;text-align:center;line-height:1.3}.acts .btn,.after .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav aria-label="เมนูหลัก">
+  <div class="wrap">
+    <a class="logo" href="./"><img src="logo-sm.webp" alt="Wealth Studio" width="46" height="46"><span class="lt">Wealth <b>Studio</b></span></a>
+    <div class="navbtns"><a class="btn ghost" href="./">กลับหน้าหลัก</a><a class="btn gold" href="https://line.me/R/ti/p/@wealthstudio" target="_blank" rel="noopener">ปรึกษาฟรี<span class="hm"> ทาง LINE</span></a></div>
+  </div>
+</nav>
+
+<header class="hero band">
+  <div class="wrap hwrap">
+    <div>
+    <h1>ประเมินความเสี่ยงการลงทุนฟรี<br><span class="nw">รู้ว่าคุณเป็น</span><wbr><span class="nw">นักลงทุนแบบไหน</span></h1>
+    <p class="lead">ตอบคำถามสั้น ๆ 12 ข้อ แล้วดูระดับความเสี่ยงที่คุณรับได้ พร้อมพอร์ตตัวอย่างและผลตอบแทนคาดหวังของระดับนั้น แล้วทำต่ออีก 8 ข้อ เพื่อดูสไตล์การลงทุนและอคติที่ควรระวัง</p>
+    <ul class="chips"><li>อ้างอิงแบบมาตรฐานของ ก.ล.ต.</li><li>ใช้เวลาประมาณ 3 นาที</li><li>คำตอบรายข้ออยู่ในเครื่องของคุณ</li></ul>
+    </div>
+    <figure class="hmock"><img src="mock-risk.webp" alt="ตัวอย่างไฟล์ PDF ผลประเมินความเสี่ยงการลงทุนที่คุณจะได้รับ" width="900" height="1077"><figcaption><span>PDF</span> ผลประเมินของคุณ</figcaption></figure>
+  </div>
+</header>
+
+<div class="once" role="note"><div class="wrap"><span class="oi" aria-hidden="true">✓</span><div><b><span class="nw">ใช้ฟรี ไม่ต้องลงทะเบียน</span> <span class="nw">ตอบครบแล้วเห็นผลทันที</span></b><small>อยากได้ผลประเมินฉบับเต็ม (PDF) พร้อมข้อสังเกตเฉพาะคุณ กรอกข้อมูลสั้น ๆ ตอนกดรับได้เลย</small></div></div></div>
+
+<dialog id="leadDlg" aria-labelledby="dlgT">
+  <form class="lead-form" id="lf" novalidate>
+    <button type="button" class="xbtn" id="dlgX" aria-label="ปิด">×</button>
+    <h3 id="dlgT" style="margin:0;padding-right:36px">รับผลประเมินฉบับเต็มของคุณ (PDF) ฟรี</h3>
+    <ul class="dlgl">
+      <li>ระดับความเสี่ยง คะแนน และคำตอบทุกข้อของคุณ</li>
+      <li>ข้อสังเกตเฉพาะคุณ ว่าควรระวังอะไรก่อนเริ่มลงทุน</li>
+      <li>สไตล์การลงทุนและอคติที่ควรระวัง เมื่อทำส่วนที่ 2 แล้ว</li>
+      <li>พอร์ตตัวอย่าง ผลตอบแทนคาดหวัง และระดับความเสี่ยงกองทุนที่สอดคล้อง</li>
+    </ul>
+    <label for="n">ชื่อเล่น *<input id="n" required autocomplete="given-name"></label>
+    <label for="t">เบอร์โทร หรือ LINE ID *<input id="t" required></label>
+    <label for="em">อีเมล *<input id="em" type="email" required inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
+    <label for="g">อาชีพ<select id="g"><option>พนักงานบริษัทเอกชน</option><option>เจ้าของธุรกิจ</option><option>ฟรีแลนซ์</option><option>แม่ค้าออนไลน์</option><option>แพทย์ / บุคลากรการแพทย์</option><option>ข้าราชการ</option></select></label>
+    <label class="chk" for="pd"><input type="checkbox" id="pd" required>ยินยอมให้ Wealth Studio ใช้ข้อมูลติดต่อ ผลประเมินความเสี่ยง และสไตล์การลงทุนของฉัน เพื่อติดต่อกลับเรื่องการวางแผนการเงิน ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA)</label>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn gold" type="submit" id="go">รับผลประเมินฉบับเต็ม (PDF) ฟรี</button>
+    <p class="muted" style="margin:0">เราเก็บข้อมูลติดต่อ คะแนน ระดับความเสี่ยง สไตล์การลงทุน และชื่ออคติที่เด่นเท่านั้น คำตอบรายข้อไม่ถูกส่งออกจากเครื่องนี้ กรอกครั้งเดียว ครั้งต่อไปกดรับ PDF ได้ทันที</p>
+  </form>
+</dialog>
+
+<main class="band" id="quiz">
+  <div class="wrap qwrap">
+    <section class="qcard" id="qCard" aria-live="polite"></section>
+    <section id="result" hidden tabindex="-1"></section>
+    <div class="note src">
+      <b>หมายเหตุ</b>
+      <ul>
+        <li>ข้อคำถาม วิธีคิดคะแนน และกรอบสัดส่วนการลงทุน อ้างอิง<a href="https://market.sec.or.th/EVENTS/investorSurvey.aspx" target="_blank" rel="noopener">แบบมาตรฐานในการประเมินความเหมาะสมในการลงทุนของ ก.ล.ต.</a> ส่วนพอร์ตตัวอย่างและผลตอบแทนคาดหวังจัดทำโดย Wealth Studio</li>
+        <li>เป็นการประเมินเบื้องต้นเพื่อการเรียนรู้ ไม่ใช่คำแนะนำเฉพาะบุคคล และใช้แทนแบบประเมินทางการตอนเปิดบัญชีกับ บลจ. หรือบริษัทหลักทรัพย์ไม่ได้</li>
+        <li>ควรทบทวนผลประเมินอย่างน้อยทุก 2 ปี หรือเมื่อรายได้ ภาระ หรือเป้าหมายเปลี่ยนไป</li>
+        <li>การลงทุนมีความเสี่ยง ผู้ลงทุนควรทำความเข้าใจลักษณะสินค้า เงื่อนไขผลตอบแทน และความเสี่ยงก่อนตัดสินใจลงทุน</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <img class="flogo" src="logo.webp" alt="โลโก้ Wealth Studio" width="88" height="88">
+    <div><strong>Wealth Studio</strong> <span style="color:#d4af6a">Plan · Invest · Grow</span><br>ธชธร เข็มพรหมมา · AFPT™ คุณวุฒิเลขที่ AFPT210072 · ผู้วางแผนการลงทุน (IP) เลขที่ 106494 (กลต.) · ตัวแทนประกันชีวิต เลขที่ 6101093546 (คปภ.) · นายหน้าประกันวินาศภัย เลขที่ 6504007093 (คปภ.)<br><a href="https://line.me/R/ti/p/@wealthstudio" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">LINE OA @wealthstudio</a> · <a href="https://www.facebook.com/wealthstudioth" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Facebook: Wealth Studio</a> · <a href="https://www.instagram.com/wealthstudioth/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">IG @wealthstudioth</a></div>
+    <div>คำเตือน: ผู้ซื้อควรทำความเข้าใจรายละเอียดความคุ้มครอง เงื่อนไข และข้อยกเว้นก่อนตัดสินใจทำประกันภัยทุกครั้ง ข้อมูลบนเว็บไซต์นี้เป็นข้อมูลทั่วไปเพื่อการศึกษา ไม่ใช่คำแนะนำเฉพาะบุคคล ผลตอบแทนจากการลงทุนในอดีตและตัวเลขประมาณการไม่ได้เป็นสิ่งยืนยันผลตอบแทนในอนาคต การลงทุนมีความเสี่ยง สิทธิประโยชน์ทางภาษีเป็นไปตามเงื่อนไขที่กรมสรรพากรกำหนด</div>
+    <div>© 2026 Wealth Studio</div>
+  </div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='ws-risk';
+const L='กขคง';
+/* ---------- แบบประเมิน (ข้อ 1-10 คิดคะแนน, 11-12 ไม่คิดคะแนน) ---------- */
+const Q=[
+ {q:'ปัจจุบันคุณอายุเท่าไร',s:'อายุ',o:['มากกว่า 55 ปี','45 – 55 ปี','35 – 44 ปี','น้อยกว่า 35 ปี']},
+ {q:'ภาระทางการเงินและค่าใช้จ่ายประจำของคุณ คิดเป็นสัดส่วนเท่าไรของรายได้',s:'ภาระและค่าใช้จ่ายประจำ',h:'เช่น ค่าผ่อนบ้าน รถ ค่าใช้จ่ายส่วนตัว และค่าเลี้ยงดูครอบครัว',o:['มากกว่า 75% ของรายได้ทั้งหมด','ตั้งแต่ 50% ถึง 75% ของรายได้ทั้งหมด','ตั้งแต่ 25% แต่น้อยกว่า 50% ของรายได้ทั้งหมด','น้อยกว่า 25% ของรายได้ทั้งหมด']},
+ {q:'สถานภาพทางการเงินของคุณในปัจจุบันเป็นอย่างไร',s:'สถานภาพทางการเงิน',o:['มีทรัพย์สินน้อยกว่าหนี้สิน','มีทรัพย์สินเท่ากับหนี้สิน','มีทรัพย์สินมากกว่าหนี้สิน','มั่นใจว่ามีเงินออมหรือเงินลงทุนเพียงพอสำหรับชีวิตหลังเกษียณแล้ว']},
+ {q:'คุณเคยมีประสบการณ์ หรือมีความรู้ในการลงทุนกลุ่มใดบ้าง',s:'ประสบการณ์หรือความรู้',h:'เลือกได้มากกว่า 1 ข้อ ระบบจะใช้ข้อที่คะแนนสูงสุด',multi:1,o:['เงินฝากธนาคาร','พันธบัตรรัฐบาล หรือกองทุนรวมพันธบัตรรัฐบาล','หุ้นกู้ หรือกองทุนรวมตราสารหนี้','หุ้นสามัญ กองทุนรวมหุ้น หรือสินทรัพย์อื่นที่มีความเสี่ยงสูง']},
+ {q:'คุณคาดว่าจะไม่จำเป็นต้องใช้เงินลงทุนก้อนนี้นานแค่ไหน',s:'ระยะเวลาลงทุน',o:['ไม่เกิน 1 ปี','ตั้งแต่ 1 ปี แต่น้อยกว่า 3 ปี','ตั้งแต่ 3 ปี ถึง 5 ปี','มากกว่า 5 ปี']},
+ {q:'วัตถุประสงค์หลักในการลงทุนของคุณคืออะไร',s:'วัตถุประสงค์หลัก',o:['เงินต้นต้องปลอดภัย ได้ผลตอบแทนสม่ำเสมอแต่ต่ำได้','มีโอกาสได้ผลตอบแทนสม่ำเสมอ แต่อาจเสียเงินต้นได้บ้าง','มีโอกาสได้ผลตอบแทนสูงขึ้น แต่อาจเสียเงินต้นได้มากขึ้น','ผลตอบแทนสูงสุดในระยะยาว แต่อาจเสียเงินต้นส่วนใหญ่ได้']},
+ {q:'จากตัวอย่างผลตอบแทน<wbr><span class="nw">ที่อาจเกิดขึ้น</span> คุณเต็มใจลงทุน<wbr><span class="nw">ในกลุ่มใดมากที่สุด</span>',s:'กลุ่มการลงทุนที่เลือก',chart:1,o:['กลุ่ม 1 ผลตอบแทน 2.5% โดยไม่ขาดทุนเลย','กลุ่ม 2 ผลตอบแทนสูงสุด 7% แต่อาจขาดทุนได้ถึง 1%','กลุ่ม 3 ผลตอบแทนสูงสุด 15% แต่อาจขาดทุนได้ถึง 5%','กลุ่ม 4 ผลตอบแทนสูงสุด 25% แต่อาจขาดทุนได้ถึง 15%']},
+ {q:'ถ้าลงทุนในสินทรัพย์ที่มีโอกาสได้ผลตอบแทนมาก แต่ก็ขาดทุนสูงได้เช่นกัน คุณจะรู้สึกอย่างไร',s:'ความรู้สึกต่อความเสี่ยง',o:['กังวลและตื่นตระหนก กลัวขาดทุน','ไม่สบายใจ แต่พอเข้าใจได้บ้าง','เข้าใจ และรับความผันผวนได้ในระดับหนึ่ง','ไม่กังวลกับโอกาสขาดทุนสูง และหวังผลตอบแทนที่อาจสูงขึ้น']},
+ {q:'มูลค่าเงินลงทุนลดลงเท่าไร คุณจึงจะเริ่มกังวลหรือรับไม่ได้',s:'ขาดทุนที่เริ่มรับไม่ได้',o:['5% หรือน้อยกว่า','มากกว่า 5% ถึง 10%','มากกว่า 10% ถึง 20%','มากกว่า 20% ขึ้นไป']},
+ {q:'ปีที่แล้วลงทุนไป 100,000 บาท ปีนี้เหลือ 85,000 บาท คุณจะทำอย่างไร',s:'เมื่อพอร์ตลดลง 15%',o:['ตกใจ และต้องการขายส่วนที่เหลือทิ้ง','กังวลใจ และจะย้ายบางส่วนไปสินทรัพย์ที่เสี่ยงน้อยลง','อดทนถือต่อได้ และรอผลตอบแทนปรับตัวกลับมา','ยังมั่นใจ เพราะเข้าใจว่าต้องลงทุนระยะยาว และจะลงทุนเพิ่มเพื่อเฉลี่ยต้นทุน']},
+ {q:'อนุพันธ์และหุ้นกู้อนุพันธ์อาจให้ผลตอบแทนสูงมาก แต่อาจเสียเงินลงทุนทั้งหมด และต้องจ่ายเงินชดเชยเพิ่ม คุณรับได้แค่ไหน',s:'ความเสี่ยงจากอนุพันธ์',x:1,o:['ไม่ได้','ได้บ้าง','ได้']},
+ {q:'เมื่อลงทุนต่างประเทศ คุณรับความเสี่ยงจากอัตราแลกเปลี่ยนได้แค่ไหน',s:'ความเสี่ยงจากอัตราแลกเปลี่ยน',x:1,o:['ไม่ได้','ได้บ้าง','ได้']}
+];
+/* สมมติฐานของ Wealth Studio (ธ.ค. 2569) % ต่อปี ระยะ 10 ปีขึ้นไป ก่อนหักค่าธรรมเนียม: lo-hi = ช่วงผลตอบแทนคาดหวัง, bad = ปีที่ตลาดแย่มาก (สมมติ) ทบทวนปีละครั้ง แก้ที่นี่ที่เดียว */
+const AS={
+ cash:{n:'เงินฝากและตราสารหนี้ระยะสั้น',lo:1,hi:1.5,bad:0,c:'#9db2d3'},
+ gov:{n:'ตราสารหนี้ภาครัฐ อายุเกิน 1 ปี',lo:1.8,hi:2.8,bad:-5,c:'#1f5fc8'},
+ corp:{n:'ตราสารหนี้ภาคเอกชน',lo:1.8,hi:2.8,bad:-5,c:'#6d9bea'},
+ bond:{n:'ตราสารหนี้ภาครัฐและภาคเอกชน',lo:1.8,hi:2.8,bad:-5,c:'#1f5fc8'},
+ eq:{n:'ตราสารทุน (หุ้น)',lo:5,hi:6,bad:-40,c:'#d4af6a'},
+ alt:{n:'การลงทุนทางเลือก',lo:3,hi:5,bad:-25,c:'#8a6fb5'}
+};
+const U=n=>'น้อยกว่า '+n+'%',O=n=>'มากกว่า '+n+'%';
+/* al: [สินทรัพย์, สัดส่วนตัวอย่าง %, กรอบตามส่วนที่ 3 ของแบบมาตรฐาน ก.ล.ต.] */
+const LV=[
+ {n:'เสี่ยงต่ำ',r:'10 – 14',d:'คุณให้ความสำคัญกับการรักษาเงินต้นเป็นอันดับแรก และสบายใจกับผลตอบแทนที่ไม่สูงแต่สม่ำเสมอ',f:'ระดับ 1',ft:'กองทุนรวมตลาดเงินที่ลงทุนเฉพาะในประเทศ',al:[['cash',50,'รวมกัน'+O(60)],['gov',30,'รวมกัน'+O(60)],['corp',10,U(20)],['eq',7,U(10)],['alt',3,U(5)]]},
+ {n:'เสี่ยงปานกลางค่อนข้างต่ำ',r:'15 – 21',d:'คุณรับความผันผวนได้เล็กน้อย เพื่อแลกกับโอกาสได้ผลตอบแทนมากกว่าเงินฝาก แต่ยังเน้นปกป้องเงินต้น',f:'ระดับ 1 – 4',ft:'รวมถึงกองทุนรวมตลาดเงิน กองทุนรวมพันธบัตรรัฐบาล และกองทุนรวมตราสารหนี้',al:[['cash',15,U(20)],['bond',65,U(70)],['eq',15,U(20)],['alt',5,U(10)]]},
+ {n:'เสี่ยงปานกลางค่อนข้างสูง',r:'22 – 29',d:'คุณยอมรับได้ว่ามูลค่าเงินลงทุนอาจลดลงเป็นบางช่วง เพื่อโอกาสเติบโตที่ดีขึ้นในระยะกลางถึงยาว',f:'ระดับ 1 – 5',ft:'รวมถึงกองทุนรวมผสม ที่ลงทุนได้ทั้งหุ้นและตราสารหนี้',al:[['cash',8,U(10)],['bond',56,U(60)],['eq',28,U(30)],['alt',8,U(10)]]},
+ {n:'เสี่ยงสูง',r:'30 – 36',d:'คุณเข้าใจความผันผวนของตลาดและรับการขาดทุนได้ โดยมุ่งหวังการเติบโตของเงินลงทุนในระยะยาว',f:'ระดับ 1 – 7',ft:'รวมถึงกองทุนรวมตราสารทุน และกองทุนรวมหมวดอุตสาหกรรม',al:[['cash',8,U(10)],['bond',38,U(40)],['eq',38,U(40)],['alt',16,U(20)]]},
+ {n:'เสี่ยงสูงมาก',r:'37 – 40',d:'คุณรับความผันผวนได้สูงมาก และยอมรับได้ว่าอาจเสียเงินต้นส่วนใหญ่ เพื่อโอกาสได้ผลตอบแทนสูงในระยะยาว',f:'ระดับ 1 – 8 และ 8+',ft:'รวมถึงกองทุนที่ลงทุนในทรัพย์สินทางเลือก และกองทุนที่มีความเสี่ยงจากการลงทุนอย่างมีนัยสำคัญ ซึ่งควรอ่านรายละเอียดให้เข้าใจก่อนทุกครั้ง',al:[['cash',3,U(5)],['bond',17,U(30)],['eq',70,O(60)],['alt',10,U(30)]]}
+];
+const port=v=>{const f=k=>v.al.reduce((t,[a,w])=>t+w*AS[a][k],0)/100;return {lo:f('lo'),hi:f('hi'),bad:f('bad')}};
+const P1=n=>n.toFixed(1),RT=p=>P1(p.lo)+' – '+P1(p.hi)+'%',BD=p=>'ลดลงราว '+Math.round(-p.bad)+'%';
+const eqw=v=>v.al.find(a=>a[0]==='eq')[1];
+const SRC='https://www.krungsri.com/th/krungsri-the-coach/investments/investment-knowledge/asset-allocation-rebalancing';
+const fresh=()=>({i:0,k:-1,a:Array(12).fill(null),b:Array(8).fill(null)});
+/* มุมมองสถาบันระดับโลก (สกุลดอลลาร์) ใช้เทียบเท่านั้น ไม่ได้นำไปคำนวณ อัปเดตปีละครั้ง: [สถาบัน, หุ้น, ตราสารหนี้, ข้อมูล ณ, แหล่ง] */
+const MS='https://www.morningstar.com/markets/experts-forecast-stock-bond-returns-2026-edition';
+const GL=[
+ ['Morningstar','สหรัฐฯ 5.3%<br>นอกสหรัฐฯ 7.5%','4.5%','ธ.ค. 2568',MS],
+ ['Vanguard','สหรัฐฯ 4.8 – 6.8%','5.1 – 6.1%','พ.ย. 2569','https://www.morningstar.com/markets/are-investors-expecting-too-much-stock-market'],
+ ['J.P. Morgan','ทั่วโลก 7.5%','5.3%','ต.ค. 2569','https://am.jpmorgan.com/us/en/asset-management/adv/about-us/media/press-releases/jp-morgan-releases-2027-long-term-capital-market-assumptions/'],
+ ['BlackRock','สหรัฐฯ 5.2%<br>นอกสหรัฐฯ 7.1%','4.1%','ก.ย. 2568',MS],
+ ['Schwab','สหรัฐฯ 5.9%<br>นอกสหรัฐฯ 7.0%','4.8%','ต.ค. 2568','https://www.schwab.com/learn/story/schwabs-long-term-capital-market-expectations'],
+ ['Research Affiliates','สหรัฐฯ 3.1%<br>นอกสหรัฐฯ 7.7%','4.7%','ธ.ค. 2568',MS]
+];
+const MSCI='https://www.msci.com/documents/10199/255599/msci-acwi-net.pdf';
+const glRows=w=>`<tr class="me"><td>Wealth Studio<small>เงินบาท · ธ.ค. 2569</small></td><td>${P1(AS.eq.lo)} – ${P1(AS.eq.hi)}%</td><td>${P1(AS.bond.lo)} – ${P1(AS.bond.hi)}%</td></tr>`+GL.map(([n,e,b,d,u])=>`<tr><td>${w?`<a href="${u}" target="_blank" rel="noopener">${n}</a>`:n}<small>${d}</small></td><td>${w?e:e.replace('<br>',' / ')}</td><td>${b}</td></tr>`).join('');
+let S=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.a)&&s.a.length===12&&s.i>=0&&s.i<=12&&Array.isArray(s.b)&&s.b.length===8&&s.k>=-1&&s.k<8)S=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const done=i=>Q[i].multi?!!(S.a[i]&&S.a[i].length):S.a[i]!=null;
+const pts=i=>Q[i].multi?Math.max(...S.a[i])+1:S.a[i]+1;
+const score=()=>{let t=0;for(let i=0;i<10;i++)t+=pts(i);return t};
+const level=t=>t<15?0:t<=21?1:t<=29?2:t<=36?3:4;
+
+/* ---------- ส่วนที่ 2 สไตล์การลงทุน (Behavioral Finance) ไม่นำไปรวมคะแนนความเสี่ยง ---------- */
+/* ตัวเลือก: [ข้อความ, คะแนนแนวโน้มของอคติ 0-3] g = กลุ่มสไตล์ 0-3 */
+const BI=[
+ {g:0,n:'กลัวการขาดทุน',e:'Loss Aversion',w:'ถือสินทรัพย์ที่ขาดทุนนานเกินไป เพราะไม่อยากยอมรับผลขาดทุน',t:'เขียนเหตุผลที่ซื้อและเงื่อนไขที่จะขายไว้ตั้งแต่วันแรก แล้วทบทวนตามนั้น',
+  q:'กองทุนที่ถืออยู่ขาดทุน 20% และเหตุผลที่ซื้อไว้ตอนแรกไม่เป็นจริงแล้ว คุณจะทำอย่างไร',o:[['ถือรอจนกว่าจะเท่าทุน แล้วค่อยขาย',3],['ขายบางส่วน เพราะยังตัดใจขายทั้งหมดไม่ได้',1],['ไม่เปิดดูพอร์ต จะได้ไม่เครียด',2],['ประเมินใหม่ ถ้าไม่ควรถือต่อก็ขาย',0]]},
+ {g:1,n:'ทำตามคนหมู่มาก',e:'Herding',w:'ซื้อเพราะคนอื่นซื้อ มักเข้าตอนราคาสูงและออกตอนตลาดตกใจ',t:'ก่อนซื้อทุกครั้ง ตอบให้ได้ว่าสินทรัพย์นี้ช่วยเป้าหมายไหนของเรา และเว้นเวลาคิดอย่างน้อย 3 วัน',
+  q:'เพื่อนร่วมงานและคนในโซเชียลพูดถึงกองทุนเดียวกันว่ากำไรดีมาก คุณจะทำอย่างไร',o:[['ศึกษาก่อนว่าเข้ากับแผนของตัวเองไหม',0],['ซื้อตามเล็กน้อย กลัวตกขบวน',2],['รอดูสักพัก ถ้าคนยังพูดถึงค่อยซื้อ',1],['ซื้อตามทันที คนจำนวนมากไม่น่าจะผิด',3]]},
+ {g:2,n:'เลือกรับข้อมูลที่ตรงใจ',e:'Confirmation Bias',w:'มองหาเฉพาะข้อมูลที่สนับสนุนความคิดเดิม จึงเห็นความเสี่ยงช้า',t:'ก่อนตัดสินใจ ให้หาเหตุผลที่ไม่ควรลงทุนอย่างน้อย 2 ข้อ',
+  q:'หลังตัดสินใจลงทุนแล้ว คุณเจอบทวิเคราะห์ที่มองตรงข้ามกับคุณ คุณมักทำอย่างไร',o:[['หาเหตุผลมาหักล้าง',2],['อ่านอย่างตั้งใจ แล้วทบทวนการตัดสินใจ',0],['ข้ามไป เพราะศึกษามาดีแล้ว',3],['อ่านผ่าน ๆ แต่เชื่อข้อมูลที่หามาเองมากกว่า',1]]},
+ {g:3,n:'มั่นใจเกินไป',e:'Overconfidence',w:'เชื่อฝีมือตัวเองมากเกินไป จึงซื้อขายบ่อยหรือลงทุนกระจุกตัว',t:'จดบันทึกทุกการตัดสินใจแล้วเทียบกับดัชนี และจำกัดสัดส่วนต่อสินทรัพย์หนึ่งตัว',
+  q:'ปีแรกที่ลงทุน คุณได้กำไรมากกว่าตลาด คุณคิดว่าเป็นเพราะอะไร',o:[['โชคและจังหวะตลาดมีส่วนมาก',0],['ฝีมือเป็นหลัก ปีหน้าจะเพิ่มเงินอีกมาก',3],['ยังบอกไม่ได้ แต่รู้สึกมั่นใจขึ้น',1],['ฝีมือส่วนใหญ่ มีโชคบ้าง',2]]},
+ {g:0,n:'ยึดติดกับสภาพเดิม',e:'Status Quo Bias',w:'ผัดการตัดสินใจ ปล่อยเงินหรือพอร์ตไว้แบบเดิมแม้แผนเปลี่ยนไปแล้ว',t:'ตั้งลงทุนอัตโนมัติรายเดือน และกำหนดวันทบทวนพอร์ตปีละ 1–2 ครั้ง',
+  q:'เงินก้อนหนึ่งอยู่ในบัญชีออมทรัพย์มาหลายปี ทั้งที่ตั้งใจจะนำไปลงทุน ตอนนี้คุณอยู่ตรงไหน',o:[['ตั้งใจจะทำ แต่ผัดไปเรื่อย ๆ',2],['กำหนดวันและจำนวนเงิน แล้วเริ่มตามแผน',0],['เริ่มหาข้อมูลแล้ว แต่ยังไม่ลงมือ',1],['ยังไม่ทำอะไร อยู่แบบเดิมสบายใจกว่า',3]]},
+ {g:1,n:'ให้น้ำหนักเรื่องล่าสุด',e:'Recency Bias',w:'คิดว่าสิ่งที่เพิ่งเกิดจะเกิดต่อ จึงไล่ซื้อกองที่เพิ่งขึ้นมามาก',t:'ดูผลงานหลายช่วงเวลา รวมปีที่ตลาดแย่ และทยอยลงทุนแทนการทุ่มครั้งเดียว',
+  q:'กองทุนหนึ่งให้ผลตอบแทนสูงมาก 2 ปีติดกัน คุณมองปีหน้าอย่างไร',o:[['น่าจะดีต่อเนื่อง ควรรีบซื้อ',3],['ไม่แน่ แต่ก็ชอบกองที่เพิ่งทำผลงานดี',1],['มีแนวโน้มดีต่อ เพราะผลงานล่าสุดดี',2],['2 ปีบอกอนาคตไม่ได้ ต้องดูข้อมูลระยะยาว',0]]},
+ {g:2,n:'เลือกจากสิ่งที่นึกออกง่าย',e:'Availability Bias',w:'ตัดสินใจจากชื่อที่คุ้นหรือเรื่องที่จำได้ จึงพลาดทางเลือกที่เหมาะกว่า',t:'เทียบอย่างน้อย 3 ทางเลือกด้วยเกณฑ์เดียวกัน เช่น นโยบาย ความเสี่ยง และค่าธรรมเนียม',
+  q:'เวลาเลือกกองทุนหรือหุ้น คุณเริ่มจากอะไรเป็นหลัก',o:[['ข่าวหรือเรื่องเล่าที่จำได้ขึ้นใจ',2],['ชื่อที่คุ้นเคยหรือเห็นบ่อย',3],['เปรียบเทียบหลายตัวเลือกด้วยเกณฑ์เดียวกัน',0],['ไม่กี่ตัวที่นึกออก แล้วค่อยเทียบกัน',1]]},
+ {g:3,n:'ควบคุมตัวเองได้ยาก',e:'Self-Control Bias',w:'ให้ความสุขวันนี้มาก่อนเป้าหมายระยะยาว เงินออมจึงโตช้ากว่าแผน',t:'ออมก่อนใช้ ด้วยการหักบัญชีอัตโนมัติในวันที่เงินเข้า และกันงบให้รางวัลตัวเองแยกไว้',
+  q:'คุณได้โบนัสก้อนใหญ่ และมีแผนออมเพื่อเกษียณอยู่แล้ว คุณจะทำอย่างไร',o:[['กันเงินตามแผนก่อน ที่เหลือจึงใช้',0],['แบ่งใช้และออม โดยไม่ได้กำหนดสัดส่วน',1],['ให้รางวัลตัวเองก่อน เหลือค่อยออม',3],['ออมไว้ แต่มักถอนมาใช้ทีหลัง',2]]}
+];
+const ST=[
+ {n:'ผู้พิทักษ์เงินต้น',e:'Preserver',d:'คุณให้ความสำคัญกับความมั่นคง และใช้เวลาคิดก่อนตัดสินใจเรื่องเงิน',s:'รอบคอบ ไม่เสี่ยงเกินตัว',x:'เงินอาจโตไม่ทันเป้าหมาย เพราะเริ่มช้าหรือไม่กล้าปรับพอร์ต'},
+ {n:'ผู้ลงทุนตามกระแส',e:'Follower',d:'คุณมักอาศัยความเห็นของคนรอบตัวหรือกระแสตลาดช่วยตัดสินใจ',s:'เปิดรับคำแนะนำ และเริ่มต้นได้เร็ว',x:'อาจซื้อตอนราคาสูง และถือสิ่งที่ไม่เข้ากับแผนของตัวเอง'},
+ {n:'นักลงทุนความคิดอิสระ',e:'Independent',d:'คุณชอบหาข้อมูลเอง และเชื่อมั่นในความคิดของตัวเอง',s:'ใฝ่รู้ กล้าคิดต่างจากตลาด',x:'อาจมองข้ามข้อมูลที่ไม่ตรงกับความเชื่อเดิม'},
+ {n:'นักสะสมเชิงรุก',e:'Accumulator',d:'คุณมั่นใจ ชอบลงมือทำ และอยากเห็นเงินเติบโตเร็ว',s:'กล้าตัดสินใจ คว้าโอกาสได้ไว',x:'อาจเสี่ยงหรือใช้จ่ายเกินแผนโดยไม่รู้ตัว'},
+ {n:'นักลงทุนสมดุล',e:'Balanced',d:'คำตอบของคุณไม่แสดงอคติด้านใดเด่นชัด',s:'มีวินัย และตัดสินใจตามแผน',x:'อคติมักโผล่ตอนตลาดผันผวนแรง ควรมีแผนที่เขียนไว้ล่วงหน้า'}
+];
+const BL=['น้อย','เริ่มมี','ปานกลาง','สูง'];
+const bdone=()=>S.b.every(x=>x!=null),bs=i=>BI[i].o[S.b[i]][1];
+function style(l){
+ const g=[0,0,0,0];BI.forEach((b,i)=>g[b.g]+=bs(i));
+ const mx=Math.max(...g),pos=[0,1.3,2.7,4];
+ /* คะแนนเท่ากัน: เลือกสไตล์ที่ใกล้ระดับความเสี่ยงมากกว่าเป็นสไตล์หลัก */
+ const top=[0,1,2,3].filter(k=>g[k]===mx).sort((a,b)=>Math.abs(pos[a]-l)-Math.abs(pos[b]-l));
+ const k=mx<=1?4:top[0],also=mx<=1?[]:top.slice(1);
+ const all=BI.map((b,i)=>({...b,v:bs(i)})).sort((a,b)=>b.v-a.v||(b.g===k)-(a.g===k));
+ let list=all.filter(b=>b.v>=2).slice(0,3);if(!list.length)list=all.filter(b=>b.v===1).slice(0,2);
+ let fit='';
+ if(k===0&&l>=3)fit='ผลความเสี่ยงของคุณอยู่ในระดับสูง แต่พฤติกรรมเน้นปกป้องเงินต้น ควรเริ่มจากพอร์ตที่เสี่ยงน้อยกว่าผลประเมิน แล้วค่อย ๆ เพิ่ม';
+ else if(k===3&&l<=1)fit='ผลความเสี่ยงของคุณอยู่ในระดับต่ำ แต่พฤติกรรมเป็นเชิงรุก ควรกำหนดเพดานสินทรัพย์เสี่ยงไว้ล่วงหน้า';
+ return {...ST[k],k,also:also.map(x=>ST[x].n),list,fit};
+}
+const BSRC='https://www.morningstar.com/financial-advisors/four-behavioral-investor-types';
+const bitem=b=>`<div class="bi"><b>${b.n} <small>${b.e}</small></b><p>${b.w}</p><p><strong>วิธีรับมือ</strong> ${b.t}</p></div>`;
+function styleCard(l){
+ if(!bdone())return `<div class="sec beh" id="beh"><p class="kick2">ส่วนที่ 2 ทำต่อได้เลย</p><h3>สไตล์การลงทุนของคุณเป็นแบบไหน</h3><p>รับความเสี่ยงได้เท่าไรเป็นเรื่องหนึ่ง แต่ตอนตลาดขึ้นลงจริง เรามักตัดสินใจด้วยความรู้สึก ตอบอีก 8 ข้อ ประมาณ 2 นาที เพื่อดูอคติ (Behavioral Biases) ที่ควรระวัง</p><button class="btn navy" type="button" id="bgo">${S.b.some(x=>x!=null)?'ทำต่อ':'เริ่มดูสไตล์ของฉัน'}</button></div>`;
+ const s=style(l);
+ return `<div class="sec beh" id="beh"><p class="kick2">สไตล์การลงทุนของคุณ</p><h3 class="stn">${s.n} <small>${s.e}</small></h3><p>${s.d}${s.also.length?` และมีลักษณะของ${s.also.join(' และ')}ร่วมด้วย`:''}</p><div class="kpi"><div><span>จุดแข็ง</span>${s.s}</div><div><span>จุดที่ควรระวัง</span>${s.x}</div></div>${s.fit?`<p class="fit">${s.fit}</p>`:''}
+ ${s.list.length?`<h4>${s.list[0].v>=2?'อคติที่เด่นของคุณ':'อคติที่เริ่มเห็นแนวโน้ม'}</h4>${s.list.map(bitem).join('')}`:''}
+ <p class="muted" style="margin:14px 0 0">ประเภทนักลงทุนอ้างอิง<a href="${BSRC}" target="_blank" rel="noopener">แนวคิด Behavioral Investor Types ของ Michael Pompian</a> ข้อคำถามและคำแนะนำเขียนโดย Wealth Studio เพื่อการเรียนรู้ ไม่ใช่แบบทดสอบทางจิตวิทยา</p><button class="btn ghost" type="button" id="bgo" style="margin-top:14px">ทำส่วนที่ 2 ใหม่</button></div>`;
+}
+function styleHTML(l){
+ if(!bdone())return '';
+ const s=style(l);
+ return `<div class="av"><h2>สไตล์การลงทุนของคุณ (Behavioral Finance)</h2><div class="rbox" style="grid-template-columns:1fr 1.5fr 1.5fr;margin:0 0 8px"><div class="rsv"><span>${s.e}</span><b style="font-size:16px">${s.n}</b></div><div><span>จุดแข็ง</span>${NW(s.s)}</div><div><span>จุดที่ควรระวัง</span>${NW(s.x)}</div></div><p style="margin:0 0 8px">${NW(s.d+(s.also.length?' และมีลักษณะของ'+s.also.join(' และ')+'ร่วมด้วย':'')+(s.fit?' '+s.fit:''))}</p></div>
+ ${s.list.map(b=>`<div class="av obw"><div class="ob"><b>${b.n} (${b.e})</b>${NW(b.w)}<br>${NW('วิธีรับมือ: '+b.t)}</div></div>`).join('')}
+ <div class="av"><h2>แนวโน้มอคติทั้ง 8 ด้าน</h2><table class="rc"><tr><th>อคติ</th><th>แนวโน้ม</th></tr>${BI.map((b,i)=>`<tr><td>${b.n} (${b.e})</td><td>${BL[bs(i)]}</td></tr>`).join('')}</table><p class="rrin" style="margin-top:6px;font-size:11.5px">${NW('ประเภทนักลงทุนอ้างอิงแนวคิด Behavioral Investor Types ของ Michael Pompian ข้อคำถามและคำแนะนำเขียนโดย Wealth Studio เพื่อการเรียนรู้ ไม่ใช่แบบทดสอบทางจิตวิทยา และไม่นำไปรวมกับคะแนนความเสี่ยง')}</p></div>`;
+}
+
+/* ---------- แบบสอบถาม ---------- */
+const CH=`<svg class="q7" viewBox="0 0 520 220" role="img" aria-label="กราฟผลตอบแทนสูงสุดและผลขาดทุนสูงสุดของ 4 กลุ่ม: กลุ่ม 1 กำไร 2.5% ไม่ขาดทุน, กลุ่ม 2 กำไร 7% ขาดทุน 1%, กลุ่ม 3 กำไร 15% ขาดทุน 5%, กลุ่ม 4 กำไร 25% ขาดทุน 15%">${[[2.5,0],[7,1],[15,5],[25,15]].map(([u,d],k)=>{const x=52+k*118,z=132,m=4;return `<rect x="${x}" y="${z-u*m}" width="62" height="${u*m}" rx="3" fill="#1f5fc8"/><text x="${x+31}" y="${z-u*m-7}" text-anchor="middle" fill="currentColor">+${u}%</text>${d?`<rect x="${x}" y="${z}" width="62" height="${d*m}" rx="3" fill="#c0392b"/>`:''}<text x="${x+31}" y="${z+d*m+18}" text-anchor="middle" fill="currentColor">${d?'−'+d+'%':'ไม่ขาดทุน'}</text>`}).join('')}<line x1="20" x2="500" y1="132" y2="132" stroke="currentColor" stroke-width="1.5"/></svg>`;
+function drawQ(focus){
+ const B=S.k>=0,i=B?S.k:S.i,N=B?8:12,q=B?BI[i]:Q[i],a=B?S.b[i]:S.a[i],c=$('qCard'),ok=B?a!=null:done(i);
+ c.hidden=false;$('result').hidden=true;
+ c.innerHTML=`<div class="qtop"><div><span>ข้อ ${i+1} จาก ${N}</span><small>${B?'ส่วนที่ 2 สไตล์การลงทุน':q.x?'คำถามเพิ่มเติม ไม่คิดคะแนน':'ส่วนที่ 1 ระดับความเสี่ยง'}</small></div><div class="pbar" role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${i}"><i style="width:${Math.max(3,i/N*100)}%"></i></div></div>
+ <div class="qbody ${q.multi?'multi':''}"><h2 tabindex="-1" id="qh">${q.q}</h2>${B&&!i?'<p class="qhint">เลือกข้อที่ใกล้เคียงกับสิ่งที่คุณมักทำจริง ไม่มีคำตอบถูกหรือผิด</p>':''}${q.h?`<p class="qhint">${q.h}</p>`:''}${q.chart?CH:''}
+ <div class="opts" role="group" aria-labelledby="qh">${q.o.map((o,k)=>`<button type="button" class="opt" data-k="${k}" aria-pressed="${q.multi?!!(a&&a.includes(k)):a===k}"><i aria-hidden="true">${L[k]}</i><span>${B?o[0]:o}</span></button>`).join('')}</div>
+ <div class="qnav"><button type="button" class="btn ghost" id="bk" ${i||B?'':'disabled'}>${B&&!i?'กลับไปหน้าผล':'ย้อนกลับ'}</button><button type="button" class="btn gold" id="nx" ${ok?'':'disabled'}>${i===N-1?(B?'ดูสไตล์ของฉัน':'ดูผลประเมิน'):'ถัดไป'}</button></div></div>`;
+ if(focus)$('qh').focus({preventScroll:true});
+}
+function toTop(el){const y=el.getBoundingClientRect().top;if(y<60||y>innerHeight*.5)scrollTo({top:y+scrollY-84,behavior:'instant'})}
+function goB(n){S.k=n>=0&&n<8?n:-1;save();if(S.k<0){drawR(false);const h=$('beh');scrollTo({top:h.getBoundingClientRect().top+scrollY-84,behavior:'instant'});h.tabIndex=-1;h.focus({preventScroll:true})}else{drawQ(true);toTop($('qCard'))}}
+function go(n){S.i=n;save();if(n===12)drawR(true);else{drawQ(true);toTop($('qCard'))}}
+let lock=false;
+$('qCard').addEventListener('click',e=>{
+ if(lock)return;
+ const o=e.target.closest('.opt');
+ if(o&&S.k>=0){const k=S.k;S.b[k]=+o.dataset.k;save();$('qCard').querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',b===o));lock=true;setTimeout(()=>{lock=false;goB(k+1)},220);return}
+ if(o){const k=+o.dataset.k,i=S.i,q=Q[i];
+  if(q.multi){const v=new Set(S.a[i]||[]);v.has(k)?v.delete(k):v.add(k);S.a[i]=[...v].sort();save();o.setAttribute('aria-pressed',v.has(k));$('nx').disabled=!v.size;return}
+  S.a[i]=k;save();$('qCard').querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',b===o));
+  lock=true;setTimeout(()=>{lock=false;go(i+1)},220);return}
+ if(S.k>=0){if(e.target.closest('#bk'))goB(S.k-1);else if(e.target.closest('#nx')&&S.b[S.k]!=null)goB(S.k+1);return}
+ if(e.target.closest('#bk')&&S.i>0)go(S.i-1);
+ else if(e.target.closest('#nx')&&done(S.i))go(S.i+1);
+});
+
+/* ---------- ผลประเมิน ---------- */
+/* ตำแหน่งหมุดบนแถบ 10-40 คะแนน แบ่งช่องตามเกณฑ์ 5/7/8/7/4 */
+const pin=t=>(t-10+.5)/31*100;
+const bar=v=>`<div class="stk" role="img" aria-label="${v.al.map(([a,w])=>AS[a].n+' '+w+'%').join(', ')}">${v.al.map(([a,w])=>`<i style="flex:${w};background:${AS[a].c}"></i>`).join('')}</div>`;
+const cmp=l=>LV.map((x,k)=>{const p=port(x);return `<tr class="${k===l?'me':''}"><td>${k+1}. ${x.n}${k===l?' (คุณ)':''}</td><td>${eqw(x)}%</td><td>${RT(p)}</td><td>−${Math.round(-p.bad)}%</td></tr>`}).join('');
+function drawR(focus){
+ const t=score(),l=level(t),v=LV[l],p=port(v),r=$('result');
+ $('qCard').hidden=true;r.hidden=false;
+ r.innerHTML=`<div class="rtop"><p>ผลประเมินเบื้องต้นของคุณ ระดับ ${l+1} จาก 5</p><h2>${v.n}</h2><div class="scale" role="img" aria-label="คะแนน ${t} จากคะแนนเต็ม 40">${LV.map((_,k)=>`<i class="${k===l?'on':''}"></i>`).join('')}<span class="pin" style="left:${pin(t)}%">${t} คะแนน</span></div><div class="ends"><span>เสี่ยงต่ำ (10)</span><span>เสี่ยงสูงมาก (40)</span></div><p class="desc">${v.d}</p></div>
+ ${styleCard(l)}
+ <div class="pdfbox"><h3>รับผลประเมินฉบับเต็มของคุณ (PDF) ฟรี</h3><ul><li>ข้อสังเกตเฉพาะคุณ จากคำตอบทั้ง 12 ข้อ</li><li>พอร์ตตัวอย่างพร้อมผลตอบแทนคาดหวัง เทียบครบ 5 ระดับ</li><li>สไตล์การลงทุนและแนวโน้มอคติ 8 ด้าน${bdone()?'':' (เมื่อทำส่วนที่ 2 แล้ว)'}</li><li>ระดับความเสี่ยงกองทุนที่สอดคล้องกับคุณ</li><li>สรุปคำตอบและคะแนนรายข้อ เก็บไว้ทบทวนได้</li></ul><button class="btn gold pdfbtn" type="button">รับผลประเมินฉบับเต็ม (PDF) ฟรี</button></div>
+ <div class="sec"><h3>ตัวอย่างพอร์ตสำหรับระดับนี้</h3>
+ <div class="kpi"><div><span>ผลตอบแทนคาดหวังระยะยาว</span><b>${RT(p)}</b><small>เฉลี่ยต่อปี ถือ 10 ปีขึ้นไป</small></div><div><span>ตัวอย่างปีที่ตลาดแย่มาก</span><b>${BD(p)}</b><small>เงิน 100,000 เหลือราว ${(1000*(100-Math.round(-p.bad))).toLocaleString('th-TH')} บาท</small></div></div>
+ ${bar(v)}<table class="pt"><thead><tr><th>สินทรัพย์</th><th>ตัวอย่าง</th><th>กรอบ ก.ล.ต.</th></tr></thead><tbody>${v.al.map(([a,w,x])=>`<tr><td><i style="background:${AS[a].c}"></i>${AS[a].n}</td><td>${w}%</td><td>${x}</td></tr>`).join('')}</tbody></table>
+ <p class="muted" style="margin:12px 0 0">ผลตอบแทนคาดหวังเป็นสมมติฐานของ Wealth Studio ไม่ใช่การรับประกัน ผลจริงอาจสูงหรือต่ำกว่านี้ และอาจขาดทุนได้</p></div>
+ <div class="sec"><h3>เทียบพอร์ตตัวอย่างทั้ง 5 ระดับ</h3><table class="pt cm"><thead><tr><th>ระดับ</th><th>หุ้น</th><th>คาดหวังต่อปี</th><th>ปีตลาดแย่</th></tr></thead><tbody>${cmp(l)}</tbody></table>
+ <details><summary>ตัวเลขนี้คิดมาจากอะไร</summary><p>นำสัดส่วนของแต่ละสินทรัพย์คูณกับสมมติฐานด้านล่าง แล้วรวมกัน ตัวเลขเป็นรายปี ระยะยาว ก่อนหักค่าธรรมเนียม ภาษี และเงินเฟ้อ จัดทำ ธันวาคม 2569</p><table class="pt"><thead><tr><th>สินทรัพย์</th><th>คาดหวังต่อปี</th><th>ปีตลาดแย่</th></tr></thead><tbody>${['cash','bond','eq','alt'].map(k=>`<tr><td>${AS[k].n}</td><td>${P1(AS[k].lo)} – ${P1(AS[k].hi)}%</td><td>${AS[k].bad?'−'+-AS[k].bad+'%':'0%'}</td></tr>`).join('')}</tbody></table><p>“ปีตลาดแย่” เป็นสถานการณ์สมมติ ไม่ใช่ผลขาดทุนสูงสุดที่เป็นไปได้ ช่วงผลตอบแทนเทียบเคียงกับ<a href="${SRC}" target="_blank" rel="noopener">พอร์ตตัวอย่างที่ธนาคารกรุงศรีเผยแพร่</a> ซึ่งอยู่ที่ 2.80% ถึง 5.47% ต่อปี ตามสัดส่วนหุ้น 20% ถึง 80%</p></details></div>
+ <div class="sec"><h3>เทียบกับมุมมองสถาบันระดับโลก</h3><p class="qhint">ผลตอบแทนคาดหวังเฉลี่ยต่อปี ระยะประมาณ 10 ปี (J.P. Morgan 10–15 ปี)</p><table class="pt cm gl"><thead><tr><th>สถาบัน (ข้อมูล ณ)</th><th>หุ้น</th><th>ตราสารหนี้</th></tr></thead><tbody>${glRows(1)}</tbody></table>
+ <p class="muted" style="margin:12px 0 0">ช่วงของ Wealth Studio เป็นประมาณการของเราเอง โดยดูแนวโน้มผลตอบแทนระยะยาวในรูปเงินบาท แล้วกำหนดเป็นช่วงอย่างระมัดระวัง ไม่ได้มาจากแบบจำลองสถิติ</p>
+ <p class="muted" style="margin:8px 0 0">ตัวเลขของสถาบันต่างประเทศเป็นสกุลดอลลาร์สหรัฐ จึงเทียบกับเงินบาทตรง ๆ ไม่ได้ โดยเฉพาะตราสารหนี้ เพราะดอกเบี้ยสหรัฐฯ สูงกว่าไทย เราใช้เพื่อเทียบเคียงเท่านั้น สถาบันเหล่านี้ไม่ได้มีส่วนจัดทำหรือรับรองแบบประเมินนี้</p>
+ <p class="muted" style="margin:8px 0 0">ในวิกฤตปี 2550–2552 หุ้นทั่วโลกเคยลดลงจากจุดสูงสุดเกินครึ่ง ดูผลตอบแทนและความเสี่ยงย้อนหลังได้จาก<a href="${MSCI}" target="_blank" rel="noopener">เอกสารดัชนี MSCI ACWI</a></p></div>
+ <div class="cta" style="margin-top:20px"><h3 style="margin:0;font-size:22px">อยากรู้ว่าผลนี้ควรต่อยอดเป็นแผนอย่างไร</h3><div style="color:#c9d3e8">คุยกับที่ปรึกษาการเงินที่มีใบอนุญาต ฟรี ไม่มีข้อผูกมัด</div><div class="btns"><a class="btn gold" href="https://line.me/R/ti/p/@wealthstudio" target="_blank" rel="noopener">ปรึกษาฟรีทาง LINE</a><a class="btn ghost" href="./#contact">ฝากข้อมูลให้ติดต่อกลับ</a></div></div>
+ <div class="after"><button class="btn ghost" type="button" id="edit">แก้คำตอบ</button><button class="btn ghost" type="button" id="reset">เริ่มทำใหม่</button><a class="btn ghost" href="tax-planner.html">วางแผนภาษี 2569 ฟรี</a></div>`;
+ if(focus){toTop(r);r.focus({preventScroll:true})}
+}
+$('result').addEventListener('click',e=>{
+ const p=e.target.closest('.pdfbtn');
+ if(p)return isLead()?makePdf(p):openLead();
+ if(e.target.closest('#bgo')){if(bdone())S.b.fill(null);goB(Math.max(0,S.b.indexOf(null)));return}
+ if(e.target.closest('#edit'))go(0);
+ else if(e.target.closest('#reset')){S=fresh();go(0)}
+});
+
+/* ---------- lead gate (ฟอร์มและชีตเดียวกับหน้าวางแผนภาษี) ---------- */
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfP5fOIYxp-pTibSau8PXyAHabyjSYqLo3PF6WVfELjXlUpSw/formResponse';
+const GO='รับผลประเมินฉบับเต็ม (PDF) ฟรี';
+const isLead=()=>{try{return !!localStorage.getItem(KEY+'-ok')}catch(e){return false}};
+let leadName='';try{leadName=localStorage.getItem(KEY+'-name')||''}catch(e){}
+function unlock(nm){leadName=nm;try{localStorage.setItem(KEY+'-name',nm);localStorage.setItem(KEY+'-ok','1')}catch(e){}}
+function openLead(){const d=$('leadDlg');if(d.showModal)d.showModal();else d.setAttribute('open','');setTimeout(()=>$('n').focus(),50)}
+$('dlgX').addEventListener('click',()=>$('leadDlg').close());
+$('lf').addEventListener('submit',e=>{
+ e.preventDefault();const err=$('err');err.textContent='';
+ const nm=$('n').value.trim(),tel=$('t').value.trim(),em=$('em').value.trim();
+ if(!nm||!tel){err.textContent='กรุณากรอกชื่อเล่น และเบอร์โทรหรือ LINE ID';return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='กรุณากรอกอีเมลให้ถูกต้อง';return}
+ if(!$('pd').checked){err.textContent='กรุณากดยินยอมการใช้ข้อมูล (PDPA)';return}
+ const btn=$('go');btn.disabled=true;btn.textContent='กำลังสร้างผลประเมินของคุณ...';
+ const t=score(),l=level(t),body=new URLSearchParams();
+ body.append('entry.1742163470',nm);body.append('entry.1599944557',tel);body.append('entry.1627136931',em);
+ body.append('entry.509288401',$('g').value);
+ body.append('entry.454847574',`ประเมินความเสี่ยง: ระดับ ${l+1} ${LV[l].n} (${t}/40)`+(bdone()?(z=>` | สไตล์: ${z.n} (${z.e})`+(z.list.length?` | อคติ: ${z.list.map(b=>b.e).join(', ')}`:''))(style(l)):''));
+ body.append('entry.167263824','ยินยอม');
+ fetch(FORM,{method:'POST',mode:'no-cors',body}).catch(()=>{}).finally(()=>{unlock(nm);btn.disabled=false;btn.textContent=GO;$('leadDlg').close();makePdf(document.querySelector('.pdfbtn'))});
+});
+
+/* ---------- PDF ---------- */
+function loadLib(){return window.html2pdf?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/html2pdf.bundle.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+const NW=t=>t.split(' ').map(w=>'<span style="white-space:nowrap">'+w+'</span>').join(' ');
+const NI=t=>t.split(' · ').map(w=>'<span style="white-space:nowrap">'+w+'</span>').join(' · ');
+const ans=i=>Q[i].multi?S.a[i].map(k=>Q[i].o[k]).join(', '):Q[i].o[S.a[i]];
+function notes(l){
+ const p=i=>pts(i-1),out=[],add=(t,d)=>out.push([t,d]);
+ const avg=k=>k.reduce((s,i)=>s+p(i),0)/k.length,can=avg([1,2,3,5]),want=avg([6,7,8,9,10]);
+ if(p(5)===1&&l>=1)add('เงินก้อนนี้อาจต้องใช้ภายใน 1 ปี','แม้ผลรวมรับความเสี่ยงได้มากกว่านี้ เงินที่ต้องใช้เร็วควรอยู่ในที่ที่ความผันผวนต่ำและถอนได้สะดวก');
+ if(p(2)===1)add('ภาระต่อเดือนค่อนข้างสูง','ค่าใช้จ่ายเกิน 75% ของรายได้ ควรมีเงินสำรองฉุกเฉินให้พร้อมก่อนเพิ่มเงินลงทุน');
+ if(p(3)===1)add('หนี้สินมากกว่าทรัพย์สิน','ควรวางแผนจัดการหนี้ โดยเฉพาะหนี้ดอกเบี้ยสูง ควบคู่ไปก่อนรับความเสี่ยงเพิ่ม');
+ if(want-can>=1)add('ใจรับความเสี่ยงได้มากกว่าฐานะการเงิน','คำตอบด้านทัศนคติสูงกว่าด้านอายุ ภาระ ฐานะ และระยะเวลา ควรยึดด้านฐานะการเงินเป็นหลักเวลาตัดสินใจ');
+ else if(can-want>=1)add('ฐานะการเงินรับความเสี่ยงได้มากกว่าใจ','ถ้าต้องการเพิ่มความเสี่ยง ค่อย ๆ เริ่มจากสัดส่วนเล็กที่ไม่ทำให้กังวลจนต้องขายระหว่างทาง');
+ if(Math.max(p(6),p(7))>=3&&Math.min(p(9),p(10))===1)add('คาดหวังผลตอบแทนสูง แต่รับการลดลงได้น้อย','สินทรัพย์ที่มีโอกาสได้ผลตอบแทนสูงมักลดลงแรงเป็นช่วง ๆ ควรตกลงกับตัวเองก่อนว่ารับการลดลงได้เท่าไร');
+ const bad=-port(LV[l]).bad,lim=[5,10,20,99][S.a[8]];
+ if(bad>lim)add('พอร์ตระดับนี้อาจลดลงมากกว่าที่คุณรับได้',`คุณตอบว่ารับการลดลงได้ไม่เกิน ${lim}% แต่ปีที่ตลาดแย่มาก พอร์ตตัวอย่างอาจลดลงราว ${Math.round(bad)}% พิจารณาเริ่มจากพอร์ตระดับที่ต่ำกว่าก่อนได้`);
+ if(p(4)===1)add('ยังไม่เคยลงทุนนอกจากเงินฝาก','เริ่มจากศึกษาหนังสือชี้ชวนส่วนสรุป (Fund Fact Sheet) และลงทุนด้วยเงินจำนวนน้อยก่อน');
+ if(S.a[11]===0)add('ไม่ต้องการความเสี่ยงค่าเงิน','ถ้าสนใจกองทุนต่างประเทศ ให้ตรวจนโยบายป้องกันความเสี่ยงอัตราแลกเปลี่ยนก่อนทุกครั้ง');
+ if(S.a[10]===0&&l===4)add('ไม่รับความเสี่ยงจากอนุพันธ์','แม้ผลอยู่ระดับเสี่ยงสูงมาก ควรเลี่ยงสัญญาซื้อขายล่วงหน้าและหุ้นกู้อนุพันธ์');
+ if(!out.length)add('คำตอบของคุณไปในทิศทางเดียวกัน','ฐานะการเงิน ระยะเวลา และทัศนคติสอดคล้องกัน ใช้ผลนี้เป็นจุดเริ่มต้นของการจัดพอร์ตได้');
+ return out;
+}
+function reportHTML(){
+ const t=score(),l=level(t),v=LV[l],p=port(v),now=new Date(),nx=new Date(now);nx.setFullYear(nx.getFullYear()+2);
+ const D=d=>d.toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'}),nm=leadName.replace(/[<>&]/g,'');
+ return `<div class="rp">
+ <style>.rp{width:700px;text-align:left;padding:8px 4px;font:13.5px/1.55 Sarabun,sans-serif;color:#15213a;background:#fff}.rp h1{font:700 24px Prompt,sans-serif;margin:0;color:#001f4d}.rp h2{font:600 16px Prompt,sans-serif;margin:16px 0 6px;color:#001f4d}
+ .rp .rhd{display:flex;align-items:center;gap:14px;background:#001f4d;color:#fff;border-radius:12px;padding:14px 18px;border-bottom:3px solid #d4af6a}.rp .rhd img{width:58px;height:58px;border-radius:50%}.rp .rhd h1{color:#fff;font-size:21px}.rp .rhd small{color:#ecd59f;display:block;font-size:13px}.rp .rhd .rdt{margin-left:auto;text-align:right;font-size:12.5px;color:#c9d3e8}
+ .rp table{width:100%;border-collapse:collapse}.rp th{background:#f6efe0;font:600 12.5px Prompt,sans-serif;text-align:right;padding:6px 8px}.rp th:first-child,.rp td:first-child{text-align:left}.rp td{padding:5px 8px;border-bottom:1px solid #eee5d3;text-align:right;font-variant-numeric:tabular-nums}.rp tr.up td{color:#0a3fa8;font-weight:600}.rp tr.tt td{font-weight:700;background:#eef3fc}
+ .rp .rbox{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}.rp .rbox div{border:1px solid #e6e1d4;border-radius:10px;padding:10px 12px}.rp .rbox span{display:block;font-size:12px;color:#55607a}.rp .rbox b{font:700 20px Prompt,sans-serif}.rp .rbox .rsv{background:#001f4d;color:#fff;border-color:#001f4d}.rp .rbox .rsv span{color:#c9d3e8}.rp .rbox .rsv b{color:#ecd59f}
+ .rp ul{margin:4px 0;padding-left:18px}.rp .rnote{margin-top:14px;font-size:11.5px;color:#55607a;background:#f7f8fb;border-radius:8px;padding:8px 12px}.rp .rnote b{color:#001f4d}.rp .rend{margin-top:14px;background:#fff;border:1.5px solid #d4af6a;border-top:5px solid #001f4d;border-radius:14px;overflow:hidden;color:#55607a}.rp .rcta2{padding:16px 20px 14px;background:linear-gradient(180deg,#fdf9ef,#fff)}.rp .rct2{font:700 19px Prompt,sans-serif;color:#001f4d;margin-bottom:6px;padding-left:12px;border-left:4px solid #d4af6a;line-height:1.3}.rp .rcb{color:#15213a;font-size:13.5px;line-height:1.65}.rp .rpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.rp .rpills span{background:#fff;border:1px solid #c9d3e8;color:#001f4d;border-radius:999px;padding:2px 11px 3px;font:600 12px Prompt,sans-serif}.rp .rpills i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}.rp .rbrand{display:flex;gap:14px;align-items:center;padding:12px 20px 8px;margin:0 20px 0 20px;border-top:1px solid #ecdfc0;padding-left:0;padding-right:0}.rp .rbrand img{width:52px;height:52px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #d4af6a}.rp .rfh b{color:#001f4d;font:700 15px Prompt,sans-serif}.rp .rfh span{color:#a8853a;font:600 14px Prompt,sans-serif}.rp .rcred{font-size:11.5px;line-height:1.6;color:#3d4863}.rp .rwarn{padding:0 20px 14px 86px;font-size:10.5px;line-height:1.6;color:#6b7590}.rp .rcopy{margin-top:4px;color:#001f4d;font-weight:600}.rp .rrin{font-size:12.5px;color:#3d4863;margin:0 0 6px}.rp .rrec td small{display:block;font-size:11px;color:#6b7590;font-weight:400}.rp .rrec td.rsave{color:#0f7a43;font-weight:700}.rp .av{page-break-inside:avoid}.rp .rtips{margin-top:10px;background:#f4f7fd;border:1px solid #dbe4f5;border-radius:10px;padding:9px 14px 10px}.rp .rth{font:700 13.5px Prompt,sans-serif;color:#1f5fc8;margin-bottom:5px}.rp .rtip{font:600 13.5px Prompt,sans-serif;color:#001f4d;line-height:1.5;margin:4px 0;display:flex;align-items:center;gap:9px}.rp .rtip .rn{flex:none;width:20px;height:20px;border-radius:50%;background:#d4af6a;color:#fff;font:700 11.5px/20px Prompt,sans-serif;text-align:center}
+ .rp .gs{display:flex;gap:3px;margin:34px 0 4px;position:relative}.rp .gs i{height:11px;background:#e3e8f2;border-radius:3px}.rp .gs i.on{background:#d4af6a}.rp .gp{position:absolute;top:-27px;width:80px;margin-left:-40px;text-align:center;font:700 13px/20px Prompt,sans-serif;color:#001f4d}.rp .ge{display:flex;justify-content:space-between;font-size:11.5px;color:#55607a}
+ .rp .stk{display:flex;gap:2px;margin:0 0 8px}.rp .stk i{height:16px}.rp .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}.rp .rc td{padding-top:3px;padding-bottom:3px}.rp .rc tr.me td{background:#f8efd9;font-weight:700}
+ .rp .obw{padding:3px 0 4px}.rp .obw .ob{margin:0}.rp .gt small{color:#6b7590;margin-left:7px;font-weight:400;font-size:11.5px}
+ .rp .rq td{vertical-align:top;padding-top:3px;padding-bottom:3px}.rp .endw{padding-top:12px}.rp .endw .rend{margin-top:0}.rp .rq td:nth-child(2){text-align:left}.rp .ob{border:1px solid #e6e1d4;border-left:4px solid #d4af6a;border-radius:8px;padding:7px 12px 8px;margin-bottom:7px}.rp .ob b{display:block;font:600 13.5px Prompt,sans-serif;color:#001f4d}</style>
+ <div class="rhd"><img src="logo-sm.webp" alt=""><div><h1>ผลประเมินความเสี่ยงการลงทุน</h1><small>Wealth Studio · Plan · Invest · Grow</small></div><div class="rdt">${nm?'จัดทำสำหรับ คุณ'+nm+'<br>':''}${D(now)}</div></div>
+ <div class="rbox av"><div><span>คะแนนรวม</span><b>${t} / 40</b></div><div><span>ระดับความเสี่ยง</span><b>${l+1} จาก 5</b></div><div class="rsv"><span>ประเภทนักลงทุน</span><b style="font-size:${v.n.length>12?15:20}px">${v.n}</b></div></div>
+ <div class="av"><div class="gs">${[5,7,8,7,4].map((w,k)=>`<i class="${k===l?'on':''}" style="flex:${w}"></i>`).join('')}<div class="gp" style="left:${pin(t)}%">${t} คะแนน</div></div><div class="ge"><span>เสี่ยงต่ำ</span><span>เสี่ยงสูงมาก</span></div><p style="margin:8px 0 0">${NW(v.d)}</p></div>
+ <div><h2>ข้อสังเกตเฉพาะคุณ</h2>${notes(l).map(([a,b])=>`<div class="av obw"><div class="ob"><b>${a}</b>${NW(b)}</div></div>`).join('')}</div>
+ <div class="av"><h2>ตัวอย่างพอร์ตสำหรับระดับนี้</h2><div class="rbox" style="grid-template-columns:1fr 1fr;margin:0 0 10px"><div><span>ผลตอบแทนคาดหวังระยะยาว เฉลี่ยต่อปี</span><b>${RT(p)}</b></div><div><span>ตัวอย่างปีที่ตลาดแย่มาก</span><b>${BD(p)}</b></div></div>
+ ${bar(v)}<table><tr><th>สินทรัพย์</th><th>ตัวอย่าง</th><th>กรอบ ก.ล.ต.</th></tr>${v.al.map(([a,w,x])=>`<tr><td><i class="sw" style="background:${AS[a].c}"></i>${AS[a].n}</td><td>${w}%</td><td>${x}</td></tr>`).join('')}</table></div>
+ <div class="av"><h2>เทียบพอร์ตตัวอย่างทั้ง 5 ระดับ</h2><table class="rc"><tr><th>ระดับ</th><th>หุ้น</th><th>คาดหวังต่อปี</th><th>ปีตลาดแย่</th></tr>${cmp(l)}</table><p class="rrin" style="margin-top:6px;font-size:11.5px">${NW('ผลตอบแทนคาดหวังและปีตลาดแย่ เป็นสมมติฐานของ Wealth Studio ณ ธันวาคม 2569 ก่อนหักค่าธรรมเนียม ภาษี และเงินเฟ้อ ไม่ใช่การรับประกัน ผลจริงอาจสูงหรือต่ำกว่านี้ และอาจขาดทุนมากกว่าตัวอย่างได้ สมมติฐานต่อปี:')} ${NW([['เงินฝาก','cash'],['ตราสารหนี้','bond'],['หุ้น','eq'],['ทางเลือก','alt']].map(([n,k])=>n+' '+P1(AS[k].lo)+'–'+P1(AS[k].hi)+'%').join(' ')+' การลงทุนทางเลือกรวมถึงสินค้าโภคภัณฑ์และสัญญาซื้อขายล่วงหน้า')}</p></div>
+ <div class="av"><h2>เทียบกับมุมมองสถาบันระดับโลก (ต่อปี ระยะประมาณ 10 ปี)</h2><table class="rc gt"><tr><th>สถาบัน (ข้อมูล ณ)</th><th>หุ้น</th><th>ตราสารหนี้</th></tr>${glRows(0)}</table><p class="rrin" style="margin-top:6px;font-size:11.5px">${NW('ตัวเลขสถาบันต่างประเทศเป็นสกุลดอลลาร์สหรัฐ เทียบกับเงินบาทตรง ๆ ไม่ได้ และไม่ได้นำมาคำนวณพอร์ต J.P. Morgan ใช้ระยะ 10–15 ปี สถาบันเหล่านี้ไม่ได้มีส่วนจัดทำหรือรับรองแบบประเมินนี้ ที่มา: Morningstar (ม.ค. และ พ.ย. 2569), J.P. Morgan Asset Management, Charles Schwab')}</p></div>
+ <div class="av"><h2>ระดับความเสี่ยงกองทุนที่สอดคล้องกับคุณ</h2><p style="margin:0"><b>กองทุนความเสี่ยง${v.f}</b><br>${NW(v.ft)}</p><p class="rrin" style="margin-top:4px">${NW('ดูระดับความเสี่ยงของแต่ละกองทุนได้จากหนังสือชี้ชวนส่วนสรุป (Fund Fact Sheet)')}</p></div>
+ ${styleHTML(l)}
+ <div class="av"><h2>คำตอบของคุณ</h2><table class="rq"><tr><th>ข้อ</th><th style="text-align:left">คำตอบ</th><th>คะแนน</th></tr>${Q.map((q,i)=>`<tr><td style="white-space:nowrap">${i+1}. ${q.s}</td><td>${NW(ans(i))}</td><td>${q.x?'–':pts(i)}</td></tr>`).join('')}<tr class="tt"><td>รวม</td><td></td><td>${t}</td></tr></table></div>
+ <div class="rnote av"><b>หมายเหตุ</b> ${NW('อ้างอิงแบบมาตรฐานในการประเมินความเหมาะสมในการลงทุนของ ก.ล.ต. • เป็นการประเมินเบื้องต้นเพื่อการเรียนรู้ ใช้แทนแบบประเมินทางการตอนเปิดบัญชีลงทุนไม่ได้')} • ${NW('ควรทบทวนภายใน '+D(nx)+' หรือเมื่อสถานการณ์การเงินเปลี่ยนไป')}</div>
+ <div class="av endw"><div class="rend">
+  <div class="rcta2">
+   <div class="rct2">ปรึกษาฟรี ไม่มีข้อผูกมัด</div>
+   <div class="rcb">${NW('อยากรู้ว่าระดับความเสี่ยงนี้ ควรจัดพอร์ตและเลือกกองทุนอย่างไร ให้เข้ากับเป้าหมายของคุณ')}<br>${NW('ทักมาคุยกับเราได้เลยครับ 😊')}</div>
+   <div class="rtips"><div class="rth">${NW('คุยกับเราแล้วจะได้รู้เพิ่ม')}</div>${['เทคนิคเลือกกองทุนอย่างไร ให้เสี่ยงน้อยลง','จัดสัดส่วนการลงทุนอย่างไร ให้เข้ากับเป้าหมายและเวลาของคุณ','เทคนิคการลดหย่อนภาษี ด้วยแนวคิด “เงิน 3 กระเป๋า”'].map((t,i)=>`<div class="rtip"><b class="rn">${i+1}</b><div>${NW(t)}</div></div>`).join('')}</div>
+   <div class="rpills"><span><i style="background:#06c755"></i>LINE @wealthstudio</span><span><i style="background:#1877f2"></i>Facebook: Wealth Studio</span><span><i style="background:#e1306c"></i>IG @wealthstudioth</span><span><i style="background:#d4af6a"></i>wealthstudio.in.th</span></div>
+  </div>
+  <div class="rbrand"><img src="logo.webp" alt=""><div><div class="rfh"><b>Wealth Studio</b>&nbsp; <span>Plan · Invest · Grow</span></div><div class="rcred">${NI('ธชธร เข็มพรหมมา · AFPT™ คุณวุฒิเลขที่ AFPT210072 · ผู้วางแผนการลงทุน (IP) เลขที่ 106494 (กลต.) · ตัวแทนประกันชีวิต เลขที่ 6101093546 (คปภ.) · นายหน้าประกันวินาศภัย เลขที่ 6504007093 (คปภ.)')}</div></div></div>
+  <div class="rwarn">${NW('คำเตือน: ผู้ซื้อควรทำความเข้าใจรายละเอียดความคุ้มครอง เงื่อนไข และข้อยกเว้นก่อนตัดสินใจทำประกันภัยทุกครั้ง ข้อมูลบนเว็บไซต์นี้เป็นข้อมูลทั่วไปเพื่อการศึกษา ไม่ใช่คำแนะนำเฉพาะบุคคล ผลตอบแทนจากการลงทุนในอดีตและตัวเลขประมาณการไม่ได้เป็นสิ่งยืนยันผลตอบแทนในอนาคต การลงทุนมีความเสี่ยง สิทธิประโยชน์ทางภาษีเป็นไปตามเงื่อนไขที่กรมสรรพากรกำหนด')}<div class="rcopy">© 2026 Wealth Studio</div></div>
+ </div></div>
+ </div>`;
+}
+async function makePdf(b){
+ const txt=b.textContent;b.disabled=true;b.textContent='กำลังสร้าง PDF...';
+ try{await loadLib();await document.fonts.ready;const el=document.createElement('div');el.innerHTML=reportHTML();
+  await Promise.race([new Promise((_,no)=>setTimeout(no,45000)),html2pdf().set({margin:[10,10,12,10],filename:'Wealth-Studio-Risk-Profile.pdf',image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css'],avoid:'.av'}}).from(el.firstElementChild).save()]);
+ }catch(e){alert('สร้าง PDF ไม่สำเร็จ กรุณาลองอีกครั้ง')}
+ finally{b.disabled=false;b.textContent=txt}}
+if(S.i===12&&Q.every((_,i)=>done(i)))S.k>=0?drawQ(false):drawR(false);else{S.k=-1;if(S.i>11)S.i=0;drawQ(false)}
+</script>
+</body>
+</html>
