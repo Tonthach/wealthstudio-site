@@ -127,6 +127,8 @@ footer strong{color:#fff}
 .cm td:nth-child(n+3){white-space:nowrap}
 .cm .me td{background:color-mix(in srgb,var(--gold) 20%,var(--card));font-weight:600}.cm td:first-child,.cm th:first-child{padding-left:10px}.cm td:last-child,.cm th:last-child{padding-right:10px}
 .cm:not(.gl) td small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.five td:nth-child(3){font-weight:600}
+@media(max-width:560px){.five td{font-size:14px}.five th{font-size:12.5px}.five th,.five td{padding-left:5px}.five td:first-child,.five th:first-child{padding-left:6px}.five td:last-child,.five th:last-child{padding-right:6px}.five td small{font-size:11.5px!important}}
 .gl td{line-height:1.45;white-space:nowrap}.gl td:nth-child(2){font-weight:400}.gl .me td:nth-child(2){font-weight:600}.gl a{text-underline-offset:3px}.gl small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
 @media(max-width:560px){.gl td{font-size:14px}.gl td:first-child,.gl th{white-space:normal}.gl th:first-child,.gl td:first-child{padding-left:6px}.gl th:last-child,.gl td:last-child{padding-right:6px}.gl td:nth-child(n+2),.gl th:nth-child(n+2){padding-left:6px}}
 details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
@@ -254,6 +256,8 @@ const LV=[
 ];
 const port=v=>({bad:v.al.reduce((t,[a,w])=>t+w*AS[a].bad,0)/100});
 const P1=n=>n.toFixed(2),AV=v=>P1(v.rt[1])+'%',RT=v=>P1(v.rt[0])+' – '+P1(v.rt[2])+'%',LOSS=v=>Math.round(-port(v).bad),BD=v=>'ลดลงราว '+LOSS(v)+'%';
+/* ตราสารหนี้ = พันธบัตรระยะสั้น + ตราสารหนี้ระยะยาว (ไม่รวมกองทุนตลาดเงิน) */
+const bdw=v=>v.al.reduce((t,[a,w])=>t+(a==='sg'||a==='lb'?w:0),0);
 const eqw=v=>v.al.find(a=>a[0]==='eq')[1];
 /* มุมมองสถาบันระดับโลก (สกุลดอลลาร์) ใช้เทียบเท่านั้น ไม่ได้นำไปคำนวณ อัปเดตปีละครั้ง: [สถาบัน, หุ้น, ตราสารหนี้, ข้อมูล ณ, แหล่ง] */
 const MS='https://www.morningstar.com/markets/experts-forecast-stock-bond-returns-2026-edition';
@@ -367,7 +371,7 @@ $('qCard').addEventListener('click',e=>{
 /* ตำแหน่งหมุดบนแถบ 10-40 คะแนน แบ่งช่องตามเกณฑ์ 5/7/8/7/4 */
 const pin=t=>(t-10+.5)/31*100;
 const bar=v=>`<div class="stk" role="img" aria-label="${v.al.map(([a,w])=>AS[a].n+' '+w+'%').join(', ')}">${v.al.map(([a,w])=>`<i style="flex:${w};background:${AS[a].c}"></i>`).join('')}</div>`;
-const cmp=l=>LV.map((x,k)=>`<tr class="${k===l?'me':''}"><td>${k+1}. ${x.n}${k===l?' (คุณ)':''}</td><td>${eqw(x)}%</td><td>${AV(x)}<small>${RT(x)}</small></td><td>−${LOSS(x)}%</td></tr>`).join('');
+const cmp=l=>LV.map((x,k)=>`<tr class="${k===l?'me':''}"><td>${k+1}. ${x.n}${k===l?' (คุณ)':''}</td><td>${bdw(x)}%</td><td>${eqw(x)}%</td><td>${AV(x)}<small>${RT(x)}</small></td><td>−${LOSS(x)}%</td></tr>`).join('');
 function drawR(focus){
  const t=score(),l=level(t),v=LV[l],r=$('result');
  $('qCard').hidden=true;r.hidden=false;
@@ -378,7 +382,7 @@ function drawR(focus){
  <div class="kpi"><div><span>ผลตอบแทนย้อนหลังเฉลี่ยต่อปี</span><b>${AV(v)}</b><small>ต่ำสุดถึงสูงสุด ${RT(v)} เมื่อลงทุน 10 ปี (ข้อมูลปี 2553–2562)</small></div><div><span>สถานการณ์สมมติ หากหุ้นลดลง 40%</span><b>${BD(v)}</b><small>เงิน 100,000 เหลือราว ${(1000*(100-LOSS(v))).toLocaleString('th-TH')} บาท</small></div></div>
  ${bar(v)}<table class="pt"><thead><tr><th>สินทรัพย์</th><th>ตัวอย่าง</th><th>กรอบ ก.ล.ต.</th></tr></thead><tbody>${v.al.map(([a,w,x])=>`<tr><td><i style="background:${AS[a].c}"></i>${AS[a].n}</td><td>${w}%</td><td>${x}</td></tr>`).join('')}</tbody></table>
  <p class="muted" style="margin:12px 0 0">ที่มา: <a href="${SEC+[12,18,28,33,38][l]}" target="_blank" rel="noopener">พอร์ตตัวอย่างของ ก.ล.ต. (SmartToInvest)</a> ผลตอบแทนในอดีตไม่ได้ยืนยันผลตอบแทนในอนาคต ผลจริงอาจต่ำกว่านี้ และอาจขาดทุนได้</p></div>
- <div class="sec"><h3>เทียบพอร์ตตัวอย่างทั้ง 5 ระดับ</h3><table class="pt cm"><thead><tr><th>ระดับ</th><th>หุ้น</th><th>ย้อนหลังต่อปี</th><th>หากหุ้น −40%</th></tr></thead><tbody>${cmp(l)}</tbody></table>
+ <div class="sec"><h3>เทียบพอร์ตตัวอย่างทั้ง 5 ระดับ</h3><table class="pt cm five"><thead><tr><th>ระดับ</th><th>ตราสารหนี้</th><th>หุ้น</th><th>ย้อนหลังต่อปี</th><th>หากหุ้น −40%</th></tr></thead><tbody>${cmp(l)}</tbody></table><p class="muted" style="margin:10px 0 0">สัดส่วนที่เหลือเป็นกองทุนรวมตลาดเงินและทองคำ</p>
  <details><summary>ตัวเลขนี้มาจากไหน</summary><p>สัดส่วนและผลตอบแทนมาจากพอร์ตตัวอย่างของ ก.ล.ต. ซึ่งใช้ข้อมูลการลงทุนย้อนหลังปี 2553–2562 กรณีลงทุน 10 ปีโดยไม่ปรับสัดส่วนระหว่างทาง ตัวเลขใหญ่คือค่าเฉลี่ย ตัวเลขเล็กคือค่าต่ำสุดถึงสูงสุด</p><p>ช่วงปีดังกล่าวไม่มีวิกฤตรุนแรง จึงเพิ่มคอลัมน์ “หากหุ้น −40%” ซึ่งเป็นสถานการณ์สมมติ ไม่ใช่ข้อมูลของ ก.ล.ต. คำนวณจากหุ้นลดลง 40% ทองคำลดลง 25% และตราสารหนี้ลดลง 5% พร้อมกันในปีเดียว ผลขาดทุนจริงอาจมากกว่านี้</p></details></div>
  <div class="sec"><h3>มุมมองสถาบันระดับโลก</h3><p class="qhint">ผลตอบแทนคาดหวังเฉลี่ยต่อปี ระยะประมาณ 10 ปี (J.P. Morgan 10–15 ปี)</p><table class="pt cm gl"><thead><tr><th>สถาบัน (ข้อมูล ณ)</th><th>หุ้น</th><th>ตราสารหนี้</th></tr></thead><tbody>${glRows(1)}</tbody></table>
  <p class="muted" style="margin:12px 0 0">ตัวเลขของสถาบันต่างประเทศเป็นสกุลดอลลาร์สหรัฐ จึงเทียบกับเงินบาทตรง ๆ ไม่ได้ โดยเฉพาะตราสารหนี้ เพราะดอกเบี้ยสหรัฐฯ สูงกว่าไทย แสดงไว้เพื่อเทียบเคียง ไม่ได้นำมาคำนวณพอร์ตตัวอย่าง สถาบันเหล่านี้ไม่ได้มีส่วนจัดทำหรือรับรองแบบประเมินนี้</p>
@@ -459,7 +463,7 @@ function reportHTML(){
  <div><h2>ข้อสังเกตเฉพาะคุณ</h2>${notes(l).map(([a,b])=>`<div class="av obw"><div class="ob"><b>${a}</b>${NW(b)}</div></div>`).join('')}</div>
  <div class="av"><h2>พอร์ตตัวอย่างของ ก.ล.ต. สำหรับระดับนี้</h2><div class="rbox" style="grid-template-columns:1fr 1fr;margin:0 0 10px"><div><span>ผลตอบแทนย้อนหลังเฉลี่ยต่อปี (ลงทุน 10 ปี)</span><b>${AV(v)}</b><span>ต่ำสุดถึงสูงสุด ${RT(v)}</span></div><div><span>สถานการณ์สมมติ หากหุ้นลดลง 40%</span><b>${BD(v)}</b><span>เงิน 100,000 เหลือราว ${(1000*(100-LOSS(v))).toLocaleString('th-TH')} บาท</span></div></div>
  ${bar(v)}<table><tr><th>สินทรัพย์</th><th>ตัวอย่าง</th><th>กรอบ ก.ล.ต.</th></tr>${v.al.map(([a,w,x])=>`<tr><td><i class="sw" style="background:${AS[a].c}"></i>${AS[a].n}</td><td>${w}%</td><td>${x}</td></tr>`).join('')}</table></div>
- <div class="av"><h2>เทียบพอร์ตตัวอย่างทั้ง 5 ระดับ</h2><table class="rc gt"><tr><th>ระดับ</th><th>หุ้น</th><th>ย้อนหลังเฉลี่ยต่อปี (ต่ำสุด – สูงสุด)</th><th>หากหุ้น −40%</th></tr>${cmp(l)}</table><p class="rrin" style="margin-top:6px;font-size:11.5px">${NW('ที่มาของสัดส่วนและผลตอบแทน: พอร์ตตัวอย่างของ ก.ล.ต. (smarttoinvest.com) ข้อมูลย้อนหลังปี 2553–2562 กรณีลงทุน 10 ปี ผลตอบแทนในอดีตไม่ได้ยืนยันผลตอบแทนในอนาคต ส่วน “หากหุ้น −40%” เป็นสถานการณ์สมมติ ไม่ใช่ข้อมูลของ ก.ล.ต. คิดจากหุ้น −40% ทองคำ −25% ตราสารหนี้ −5% พร้อมกัน ผลขาดทุนจริงอาจมากกว่านี้')}</p></div>
+ <div class="av"><h2>เทียบพอร์ตตัวอย่างทั้ง 5 ระดับ</h2><table class="rc gt"><tr><th>ระดับ</th><th>ตราสารหนี้</th><th>หุ้น</th><th>ย้อนหลังเฉลี่ยต่อปี (ต่ำสุด – สูงสุด)</th><th>หากหุ้น −40%</th></tr>${cmp(l)}</table><p class="rrin" style="margin-top:6px;font-size:11.5px">${NW('สัดส่วนที่เหลือเป็นกองทุนรวมตลาดเงินและทองคำ ที่มาของสัดส่วนและผลตอบแทน: พอร์ตตัวอย่างของ ก.ล.ต. (smarttoinvest.com) ข้อมูลย้อนหลังปี 2553–2562 กรณีลงทุน 10 ปี ผลตอบแทนในอดีตไม่ได้ยืนยันผลตอบแทนในอนาคต ส่วน “หากหุ้น −40%” เป็นสถานการณ์สมมติ ไม่ใช่ข้อมูลของ ก.ล.ต. คิดจากหุ้น −40% ทองคำ −25% ตราสารหนี้ −5% พร้อมกัน ผลขาดทุนจริงอาจมากกว่านี้')}</p></div>
  <div class="av"><h2>มุมมองสถาบันระดับโลก (ต่อปี ระยะประมาณ 10 ปี)</h2><table class="rc gt"><tr><th>สถาบัน (ข้อมูล ณ)</th><th>หุ้น</th><th>ตราสารหนี้</th></tr>${glRows(0)}</table><p class="rrin" style="margin-top:6px;font-size:11.5px">${NW('ตัวเลขสถาบันต่างประเทศเป็นสกุลดอลลาร์สหรัฐ เทียบกับเงินบาทตรง ๆ ไม่ได้ และไม่ได้นำมาคำนวณพอร์ต J.P. Morgan ใช้ระยะ 10–15 ปี สถาบันเหล่านี้ไม่ได้มีส่วนจัดทำหรือรับรองแบบประเมินนี้ ที่มา: Morningstar (ม.ค. และ พ.ย. 2569), J.P. Morgan Asset Management, Charles Schwab')}</p></div>
  <div class="av"><h2>ระดับความเสี่ยงกองทุนที่สอดคล้องกับคุณ</h2><p style="margin:0"><b>กองทุนความเสี่ยง${v.f}</b><br>${NW(v.ft)}</p><p class="rrin" style="margin-top:4px">${NW('ดูระดับความเสี่ยงของแต่ละกองทุนได้จากหนังสือชี้ชวนส่วนสรุป (Fund Fact Sheet)')}</p></div>
  ${styleHTML(l)}
