@@ -92,7 +92,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15.5px}
 .art .top svg{position:absolute;left:18%;right:0;bottom:0;width:82%;height:18px;overflow:visible}
 
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.stairs{aspect-ratio:16/11}}
-@media(max-width:760px){body{display:flex;flex-direction:column}body>*{order:3}body>nav{order:0}body>header.hero,body>#reviews{order:1}body>#for-you,body>#about{order:2}body>#calc,body>#tax{order:4}body>#contact,body>#freecourse{order:5}body>footer{order:6}}
+@media(max-width:760px){body{display:flex;flex-direction:column}body>*{order:3}body>nav{order:0}body>header.hero,body>#reviews{order:1}body>#for-you,body>#about{order:2}body>#calc,body>#tax,body>#risk{order:4}body>#contact,body>#freecourse{order:5}body>footer{order:6}}
 /* about */
 .about .wrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px 48px;align-items:start}
 .photo{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 6px var(--card),0 0 0 9px var(--gold),0 18px 40px rgba(0,20,60,.25)}
@@ -162,6 +162,11 @@ input,select,textarea{font:16px Sarabun,sans-serif;padding:11px 12px;border:1px 
 .taxmock img{width:100%;max-width:460px;height:auto;filter:drop-shadow(0 18px 30px rgba(0,10,40,.35))}
 .taxmock figcaption{font-size:14px;color:#c9d6f5;margin-top:6px}
 @media(max-width:760px){.taxb .wrap{grid-template-columns:1fr}.taxmock img{max-width:420px}}
+.riskb{background:var(--bg)}
+.riskb .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.riskb .taxmock img{max-width:400px;filter:drop-shadow(0 18px 30px rgba(0,20,60,.22))}
+.riskb .taxmock figcaption,.riskb .taxsmall{color:var(--mute)}
+@media(max-width:760px){.riskb .wrap{grid-template-columns:1fr}.riskb .taxmock{order:2}}
 .demo{background:var(--bg)}
 #about,#how{background:var(--card)}
 .mk{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 10px 30px rgba(0,20,60,.18)}
@@ -207,7 +212,7 @@ footer strong{color:#fff}
 <nav aria-label="เมนูหลัก">
   <div class="wrap">
     <a class="logo" href="#top"><img src="logo-sm.webp" alt="" width="72" height="72">Wealth <b>Studio</b></a>
-    <div class="links"><a href="#for-you">สำหรับคุณ</a><a href="#calc">คำนวณเกษียณ</a><a href="#tax">คำนวณภาษี 2569</a><a href="#services">บริการ</a><a class="opt" href="#sample">ตัวอย่างแผน</a><a class="opt" href="#about">เกี่ยวกับ</a><a class="opt" href="#reviews">รีวิว</a><a href="#freecourse" style="color:var(--gold2);opacity:1;font-weight:600">ฟรีคอร์ส</a><a href="#contact">ติดต่อ</a></div>
+    <div class="links"><a href="#for-you">สำหรับคุณ</a><a href="#calc">คำนวณเกษียณ</a><a href="#tax">คำนวณภาษี 2569</a><a href="#risk">ประเมินความเสี่ยง</a><a href="#services">บริการ</a><a class="opt" href="#sample">ตัวอย่างแผน</a><a class="opt" href="#about">เกี่ยวกับ</a><a class="opt" href="#reviews">รีวิว</a><a href="#freecourse" style="color:var(--gold2);opacity:1;font-weight:600">ฟรีคอร์ส</a><a href="#contact">ติดต่อ</a></div>
     <div class="social"><a href="https://line.me/R/ti/p/@wealthstudio" target="_blank" rel="noopener" aria-label="LINE OA @wealthstudio"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#06c755"/><path d="M18 8c-6 0-10.5 3.8-10.5 8.6 0 4.3 3.6 7.8 8.5 8.5l-.4 3 4-2.6c5.2-.9 8.9-4.5 8.9-8.9C28.5 11.8 24 8 18 8z" fill="#fff"/></svg></a><a href="https://www.facebook.com/wealthstudioth" target="_blank" rel="noopener" aria-label="Facebook Wealth Studio"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#1877f2"/><path d="M20 30V19.5h3.4l.5-4H20V13c0-1.1.4-1.9 2-1.9h2v-3.5c-.4 0-1.6-.2-3-.2-3 0-5 1.8-5 5.1v3H12.7v4H16V30z" fill="#fff"/></svg></a><a href="https://www.instagram.com/wealthstudioth/" target="_blank" rel="noopener" aria-label="Instagram @wealthstudioth"><svg viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="ig2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9a23c"/><stop offset=".5" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect width="36" height="36" rx="9" fill="url(#ig2)"/><rect x="9" y="9" width="18" height="18" rx="5.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="18" cy="18" r="4.3" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="23.3" cy="12.7" r="1.4" fill="#fff"/></svg></a></div>
     <a class="btn fc" href="#freecourse">ฟรีคอร์ส</a>
     <a class="btn gold" href="#contact">นัดปรึกษาฟรี</a>
@@ -219,7 +224,7 @@ footer strong{color:#fff}
     <div>
       <h1><span class="nw">เราช่วยให้</span> <span class="nw">เจ้าของธุรกิจ</span> <span class="nw">ฟรีแลนซ์</span> <span class="nw">แพทย์</span> <span class="one"><span class="nw">แม่ค้าออนไลน์</span> <span class="nw">และคนทำงานประจำ</span></span> <em class="nw goal">วางแผนการเงิน อย่างเป็นระบบ</em></h1>
       <p class="lead"><span class="nw">ประกัน</span> <span class="nw">ลงทุน</span> <span class="nw">ภาษี</span> <span class="nw">การศึกษาบุตร</span> <span class="nw">เกษียณ</span> <span class="nw">และมรดก</span> <span class="nw">ครบในแผนเดียว</span> <span class="nw">โดยที่ปรึกษา</span> <span class="nw">ที่มีใบอนุญาต</span> <span class="nw">ทั้งด้านประกัน</span> <span class="nw">และการลงทุน</span></p>
-      <div class="cta"><a class="btn gold" href="#contact">นัดปรึกษาฟรี</a><a class="btn ghost" href="#calc">ลองคำนวณเงินเกษียณ</a><a class="btn ghost" href="tax-planner.html">วางแผนภาษี 2569 ฟรี</a><a class="btn ghost" href="#contact">ฝากข้อมูลติดต่อกลับ</a></div>
+      <div class="cta"><a class="btn gold" href="#contact">นัดปรึกษาฟรี</a><a class="btn ghost" href="#calc">ลองคำนวณเงินเกษียณ</a><a class="btn ghost" href="tax-planner.html">วางแผนภาษี 2569 ฟรี</a><a class="btn ghost" href="risk-profile.html">ประเมินความเสี่ยงฟรี</a><a class="btn ghost" href="#contact">ฝากข้อมูลติดต่อกลับ</a></div>
     </div>
     <figure class="art">
     <svg class="stairs" viewBox="0 15 500 375" role="img" aria-label="บันไดหกขั้นของแผนการเงิน: ปกป้องความเสี่ยง ภาษี ลงทุน การศึกษาบุตร เกษียณ และมรดก">
@@ -300,6 +305,27 @@ footer strong{color:#fff}
       <img src="mock-taxplan.webp" alt="ตัวอย่างไฟล์ PDF แผนภาษี 2569 ที่ได้รับหลังกรอกข้อมูล แสดงภาษีเดิม 163,625 บาท ภาษีหลังวางแผน 61,175 บาท ประหยัดได้ 102,450 บาท" width="900" height="1077" loading="lazy">
       <figcaption>ตัวอย่าง PDF ที่คุณจะได้รับ (ตัวเลขสมมติ)</figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="riskb band" id="risk">
+  <div class="wrap">
+    <figure class="taxmock">
+      <img src="mock-risk.webp" alt="ตัวอย่างไฟล์ PDF ผลประเมินความเสี่ยงการลงทุน แสดงคะแนน 24 จาก 40 ระดับเสี่ยงปานกลางค่อนข้างสูง" width="900" height="1077" loading="lazy">
+      <figcaption>ตัวอย่าง PDF ที่คุณจะได้รับ (ข้อมูลสมมติ)</figcaption>
+    </figure>
+    <div>
+      <h2>ก่อนเริ่มลงทุน รู้หรือยังว่าคุณรับความเสี่ยงได้แค่ไหน</h2>
+      <p class="lead">ตอบคำถามสั้น ๆ 12 ข้อ ใช้เวลาประมาณ 3 นาที แล้วเห็นทันทีว่า<wbr><span class="nw">คุณเป็นนักลงทุนแบบไหน</span></p>
+      <ul class="taxlist">
+        <li>อ้างอิงแบบมาตรฐานในการประเมินความเหมาะสมในการลงทุนของ ก.ล.ต.</li>
+        <li>เห็นพอร์ตตัวอย่างและผลตอบแทนคาดหวังตามระดับความเสี่ยงของคุณ</li>
+        <li>รู้สไตล์การลงทุนและอคติที่ควรระวัง ตามหลัก Behavioral Finance</li>
+        <li>รับผลประเมินฉบับเต็มเป็น PDF พร้อมข้อสังเกตเฉพาะคุณ</li>
+      </ul>
+      <a class="btn gold" href="risk-profile.html">เริ่มประเมินความเสี่ยงฟรี</a>
+      <p class="taxsmall">ดูผลได้ทันทีโดยไม่ต้องลงทะเบียน กรอกข้อมูลเฉพาะตอนขอรับ PDF</p>
+    </div>
   </div>
 </section>
 
