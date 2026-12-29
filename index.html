@@ -374,6 +374,7 @@ footer strong{color:#fff}
 .arts b{display:block;font:600 18px/1.35 Prompt,sans-serif;margin-bottom:4px}
 .arts p{margin:0;font-size:15.5px;opacity:.75}
 </style>
+<script src="/ga.js" defer></script>
 </head>
 <body>
 
@@ -730,7 +731,7 @@ $('lf').addEventListener('submit',e=>{e.preventDefault();const ok=$('ok');
  const nm=$('n').value.trim();const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfP5fOIYxp-pTibSau8PXyAHabyjSYqLo3PF6WVfELjXlUpSw/formResponse';
  const body=new URLSearchParams();body.append('entry.1742163470',nm);body.append('entry.1599944557',$('t').value.trim());body.append('entry.1627136931',em);body.append('entry.509288401',$('g').value);body.append('entry.454847574',$('i').value);body.append('entry.167263824','ยินยอม');
  const btn=$('lf').querySelector('button[type=submit]');if(btn)btn.disabled=true;ok.style.display='block';ok.textContent='กำลังส่งข้อมูล...';
- fetch(FORM,{method:'POST',mode:'no-cors',body}).then(()=>{ok.textContent=`ขอบคุณครับ คุณ${nm} ทีมงานจะติดต่อกลับโดยเร็ว`;$('lf').reset()}).catch(()=>{ok.textContent='ส่งไม่สำเร็จ กรุณาลองอีกครั้ง หรือทักไลน์ @wealthstudio ได้เลยครับ'}).finally(()=>{if(btn)btn.disabled=false});});
+ fetch(FORM,{method:'POST',mode:'no-cors',body}).then(()=>{window.wsTrack&&wsTrack('generate_lead');ok.textContent=`ขอบคุณครับ คุณ${nm} ทีมงานจะติดต่อกลับโดยเร็ว`;$('lf').reset()}).catch(()=>{ok.textContent='ส่งไม่สำเร็จ กรุณาลองอีกครั้ง หรือทักไลน์ @wealthstudio ได้เลยครับ'}).finally(()=>{if(btn)btn.disabled=false});});
 }
 </script>
 </body>

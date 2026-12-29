@@ -126,6 +126,7 @@ footer strong{color:#fff}
 .tool{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px;align-items:flex-start}
 @media(max-width:560px){.navbtns .hb{display:none}}
 </style>
+<script src="/ga.js" defer></script>
 </head>
 <body>
 <nav aria-label="เมนูหลัก">
@@ -266,7 +267,7 @@ $('lf').addEventListener('submit',e=>{
   const body=new URLSearchParams();
   body.append('entry.1742163470',nm);body.append('entry.1599944557',tel);body.append('entry.1627136931',em);
   body.append('entry.509288401',$('g').value);body.append('entry.454847574','วางแผนภาษี');body.append('entry.167263824','ยินยอม');
-  fetch(FORM,{method:'POST',mode:'no-cors',body}).catch(()=>{}).finally(()=>{unlock(nm);btn.disabled=false;btn.textContent='รับแผนลดภาษีฉบับเต็มของคุณ (PDF) ฟรี';$('leadDlg').close();makePdf(pendingBtn||document.querySelector('.pdfbtn'))});
+  fetch(FORM,{method:'POST',mode:'no-cors',body}).then(()=>{window.wsTrack&&wsTrack('generate_lead')}).catch(()=>{}).finally(()=>{unlock(nm);btn.disabled=false;btn.textContent='รับแผนลดภาษีฉบับเต็มของคุณ (PDF) ฟรี';$('leadDlg').close();makePdf(pendingBtn||document.querySelector('.pdfbtn'))});
 });
 /* ---------- model ---------- */
 const INC=[

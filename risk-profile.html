@@ -161,6 +161,7 @@ details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600;mi
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:560px){.navbtns .hb{display:none}}
 </style>
+<script src="/ga.js" defer></script>
 </head>
 <body>
 <nav aria-label="เมนูหลัก">
@@ -445,7 +446,7 @@ $('lf').addEventListener('submit',e=>{
  body.append('entry.509288401',$('g').value);
  body.append('entry.454847574',`ประเมินความเสี่ยง: ระดับ ${l+1} ${LV[l].n} (${t}/40)`+(bdone()?(z=>` | สไตล์: ${z.n} (${z.e})`+(z.list.length?` | อคติ: ${z.list.map(b=>b.e).join(', ')}`:''))(style(l)):''));
  body.append('entry.167263824','ยินยอม');
- fetch(FORM,{method:'POST',mode:'no-cors',body}).catch(()=>{}).finally(()=>{unlock(nm);btn.disabled=false;btn.textContent=GO;$('leadDlg').close();makePdf(pdfFrom&&pdfFrom.isConnected?pdfFrom:document.querySelector('.pdfbtn'))});
+ fetch(FORM,{method:'POST',mode:'no-cors',body}).then(()=>{window.wsTrack&&wsTrack('generate_lead')}).catch(()=>{}).finally(()=>{unlock(nm);btn.disabled=false;btn.textContent=GO;$('leadDlg').close();makePdf(pdfFrom&&pdfFrom.isConnected?pdfFrom:document.querySelector('.pdfbtn'))});
 });
 
 /* ---------- PDF ---------- */
