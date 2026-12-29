@@ -22,7 +22,8 @@
   /* ส่งเฉพาะชื่อเหตุการณ์ ไม่ส่งข้อมูลที่กรอก */
   window.wsTrack=function(name){if(on)gtag('event',name)};
   document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href*="line.me"]');if(a)window.wsTrack('line_click')},true);
+    var a=e.target.closest&&e.target.closest('a[href*="line.me"]');if(a)window.wsTrack('line_click');
+    var b=e.target.closest&&e.target.closest('a[href="/booking.html"]');if(b)window.wsTrack('booking_click')},true);
   function banner(){
     if(document.getElementById('ws-ck'))return;
     var d=document.createElement('div');d.id='ws-ck';d.setAttribute('role','region');d.setAttribute('aria-label','การใช้คุกกี้สถิติ');
