@@ -85,17 +85,20 @@ footer strong{color:#fff}
   <p class="muted" style="margin:0 0 6px"><a href="./">หน้าหลัก</a> › จองเวลาคุย</p>
   <h1>จองเวลาคุย 30 นาที ฟรี</h1>
   <p class="lead" id="ld">คุยเรื่องเป้าหมายและปัญหาการเงินของคุณเบื้องต้นผ่าน Google Meet ขอข้อมูลสั้น ๆ ก่อน เพื่อเตรียมตัวให้ตรงเรื่อง แล้วเลือกวันเวลาที่สะดวกได้เลย</p>
+  <p class="muted" id="ds">คุยฟรี ไม่มีข้อผูกมัดให้ซื้อ ที่ปรึกษาเป็นตัวแทนประกันชีวิต นายหน้าประกันวินาศภัย และผู้วางแผนการลงทุน (IP) อาจแนะนำผลิตภัณฑ์ที่เกี่ยวข้อง</p>
   <ol class="stp"><li class="on" id="s1" aria-current="step"><i>1</i>กรอกข้อมูล</li><li id="s2"><i>2</i>เลือกวันเวลา</li></ol>
 
   <form class="lead-form" id="bf" novalidate>
     <label for="n">ชื่อเล่น / ชื่อ *<input id="n" required autocomplete="name"></label>
     <label for="t">เบอร์โทร หรือ LINE ID *<input id="t" required></label>
-    <label for="em">อีเมล *<input id="em" type="email" required inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
-    <label for="g">อาชีพ<select id="g"><option>เจ้าของธุรกิจ</option><option>ฟรีแลนซ์</option><option value="แม่ค้าออนไลน์">แม่ค้าออนไลน์ / Affiliate / อินฟลูเอนเซอร์ / ครีเอเตอร์</option><option>แพทย์ / บุคลากรการแพทย์</option><option>พนักงานบริษัทเอกชน</option><option>ข้าราชการ</option></select></label>
-    <label for="i">อยากคุยเรื่อง<select id="i"><option>วางแผนการเงินแบบองค์รวม</option><option>วางแผนการประกันภัย</option><option>วางแผนการลงทุน</option><option>วางแผนภาษี</option><option>วางแผนการศึกษาบุตร</option><option>วางแผนเกษียณ</option><option>วางแผนมรดก</option><option>ประกันต่างๆ</option><option>กองทุนรวม</option><option>กองทุนรวมลดหย่อนภาษี</option><option>ยังไม่แน่ใจ อยากให้ช่วยดูภาพรวม</option></select></label>
-    <label class="chk" for="pd"><input type="checkbox" id="pd" required><span>ยินยอมให้ Wealth Studio ใช้ข้อมูลนี้เพื่อนัดหมายและติดต่อกลับเรื่องการวางแผนการเงิน ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA) (<a href="/privacy.html" target="_blank" rel="noopener">อ่านประกาศความเป็นส่วนตัว</a>)</span></label>
+    <label for="em">อีเมล (ไม่บังคับ)<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
+    <label for="g">อาชีพ<select id="g"><option value="">เลือก (ไม่บังคับ)</option><option>เจ้าของธุรกิจ</option><option>ฟรีแลนซ์</option><option value="แม่ค้าออนไลน์">แม่ค้าออนไลน์ / Affiliate / อินฟลูเอนเซอร์ / ครีเอเตอร์</option><option>แพทย์ / บุคลากรการแพทย์</option><option>พนักงานบริษัทเอกชน</option><option>ข้าราชการ</option><option>อื่น ๆ</option></select></label>
+    <label for="i">อยากคุยเรื่อง<select id="i"><option value="">เลือก (ไม่บังคับ)</option><option>วางแผนการเงินแบบองค์รวม</option><option>วางแผนการประกันภัย</option><option>วางแผนการลงทุน</option><option>วางแผนภาษี</option><option>วางแผนการศึกษาบุตร</option><option>วางแผนเกษียณ</option><option>วางแผนมรดก</option><option>ประกันต่างๆ</option><option>กองทุนรวม</option><option>กองทุนรวมลดหย่อนภาษี</option><option>ยังไม่แน่ใจ อยากให้ช่วยดูภาพรวม</option></select></label>
+    <p class="muted" style="margin:0">เราใช้ข้อมูลนี้เพื่อนัดหมายและเตรียมการคุยตามที่คุณขอ <a href="/privacy.html" target="_blank" rel="noopener">อ่านประกาศความเป็นส่วนตัว</a></p>
+    <label class="chk" for="mk"><input type="checkbox" id="mk"><span>ยินยอมรับข่าวสารและข้อเสนอเรื่องประกันและการลงทุน (ไม่บังคับ ไม่ยินยอมก็จองได้ ถอนได้ทุกเมื่อทาง LINE หรืออีเมล)</span></label>
     <div class="err" id="er" role="alert"></div>
     <button class="btn gold" type="submit">ถัดไป: เลือกวันเวลา</button>
+    <p class="muted" style="margin:0">เมื่อกดถัดไป เราจะได้รับข้อมูลนี้ แม้คุณยังไม่เลือกเวลา</p>
     <p class="muted" style="margin:0">กรุณาอย่าส่งเลขบัตร เลขบัญชี หรือข้อมูลสุขภาพ ยังไม่พร้อมเลือกเวลา <a href="./#contact">ฝากข้อมูลให้ติดต่อกลับ</a></p>
   </form>
   <noscript><p>หน้านี้ต้องเปิดใช้ JavaScript หรือนัดทาง <a href="https://line.me/R/ti/p/@wealthstudio">LINE @wealthstudio</a> ได้เลยครับ</p></noscript>
@@ -112,7 +115,7 @@ footer strong{color:#fff}
 <footer class="band">
   <div class="wrap">
     <img class="flogo" src="logo.webp" alt="โลโก้ Wealth Studio" width="88" height="88">
-    <div><strong>Wealth Studio</strong> <span style="color:#d4af6a">Plan · Invest · Grow</span><br>ธชธร เข็มพรหมมา · ที่ปรึกษาการเงิน AFPT™ คุณวุฒิเลขที่ AFPT210072 · ผู้วางแผนการลงทุน (IP) เลขที่ 106494 (กลต.) · ตัวแทนประกันชีวิต เลขที่ 6101093546 (คปภ.) · นายหน้าประกันวินาศภัย เลขที่ 6504007093 (คปภ.)<br><a href="https://line.me/R/ti/p/@wealthstudio" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">LINE OA @wealthstudio</a> · <a href="https://www.facebook.com/wealthstudioth" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Facebook: Wealth Studio</a> · <a href="https://www.instagram.com/wealthstudioth/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">IG @wealthstudioth</a></div>
+    <div><strong>Wealth Studio</strong> <span style="color:#d4af6a">Plan · Invest · Grow</span><br>ธชธร เข็มพรหมมา · ที่ปรึกษาการเงิน AFPT™ คุณวุฒิเลขที่ AFPT210072 · ผู้วางแผนการลงทุน (IP) เลขที่ 106494 (ก.ล.ต.) · ตัวแทนประกันชีวิต เลขที่ 6101093546 (คปภ.) · นายหน้าประกันวินาศภัย เลขที่ 6504007093 (คปภ.)<br><a href="https://line.me/R/ti/p/@wealthstudio" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">LINE OA @wealthstudio</a> · <a href="https://www.facebook.com/wealthstudioth" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Facebook: Wealth Studio</a> · <a href="https://www.instagram.com/wealthstudioth/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">IG @wealthstudioth</a></div>
     <div>คำเตือน: ผู้ซื้อควรทำความเข้าใจรายละเอียดความคุ้มครอง เงื่อนไข และข้อยกเว้นก่อนตัดสินใจทำประกันภัยทุกครั้ง ข้อมูลบนเว็บไซต์นี้เป็นข้อมูลทั่วไปเพื่อการศึกษา ไม่ใช่คำแนะนำเฉพาะบุคคล ผลตอบแทนจากการลงทุนในอดีตและตัวเลขประมาณการไม่ได้เป็นสิ่งยืนยันผลตอบแทนในอนาคต การลงทุนมีความเสี่ยง สิทธิประโยชน์ทางภาษีเป็นไปตามเงื่อนไขที่กรมสรรพากรกำหนด</div>
     <div>© 2026 Wealth Studio สงวนลิขสิทธิ์ ห้ามคัดลอกหรือดัดแปลงโดยไม่ได้รับอนุญาต · <a href="/privacy.html" style="color:#e3c58c;text-decoration:underline">ประกาศความเป็นส่วนตัว</a></div>
   </div>
@@ -134,11 +137,10 @@ $('bf').addEventListener('submit',e=>{e.preventDefault();const er=$('er'),v=id=>
  const bad=(id,m)=>{er.textContent=m;$(id).focus()};
  if(!v('n'))return bad('n','กรุณากรอกชื่อ');
  if(!v('t'))return bad('t','กรุณากรอกเบอร์โทรหรือ LINE ID');
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('em')))return bad('em','กรุณากรอกอีเมลให้ถูกต้อง');
- if(!$('pd').checked)return bad('pd','กรุณากดยินยอมก่อนไปขั้นถัดไป');
+ if(v('em')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('em')))return bad('em','กรุณากรอกอีเมลให้ถูกต้อง');
  const b=new URLSearchParams();
  b.append('entry.1742163470',v('n'));b.append('entry.1599944557',v('t'));b.append('entry.1627136931',v('em'));
- b.append('entry.509288401',$('g').value);b.append('entry.454847574','จองนัด: '+$('i').value);b.append('entry.167263824','ยินยอม');
+ b.append('entry.509288401',$('g').value||'ไม่ระบุ');b.append('entry.454847574','จองนัด: '+($('i').value||'ไม่ระบุ'));b.append('entry.167263824',$('mk').checked?'ยินยอมรับข่าวสารและข้อเสนอ':'ไม่ยินยอมรับข้อเสนอ ใช้เพื่อนัดหมายเท่านั้น');
  const btn=$('bf').querySelector('button[type=submit]'),tx=btn.textContent;btn.disabled=true;btn.textContent='กำลังส่งข้อมูล...';
  fetch(FORM,{method:'POST',mode:'no-cors',body:b}).then(()=>{
   if(window.wsTrack){wsTrack('generate_lead');wsTrack('booking_form_done')}
