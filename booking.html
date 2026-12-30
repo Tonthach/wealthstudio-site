@@ -49,6 +49,7 @@ label{display:grid;gap:6px;font-weight:600;font-size:15px}
 input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:8px 12px;width:100%}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px}
 .chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px}
+.cq{border:0;padding:0;margin:0;min-width:0;display:grid;gap:10px}.cq legend{font-weight:600;font-size:15px;padding:0;margin-bottom:10px}
 .err{color:#c0392b;font-size:14px;min-height:1em}
 .muted{color:var(--mute);font-size:14px}
 footer{background:#001539;color:#a9b7d4;font-size:14px}
@@ -92,10 +93,14 @@ footer strong{color:#fff}
     <label for="n">ชื่อเล่น / ชื่อ *<input id="n" required autocomplete="name"></label>
     <label for="t">เบอร์โทร หรือ LINE ID *<input id="t" required></label>
     <label for="em">อีเมล (ไม่บังคับ)<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
-    <label for="g">อาชีพ<select id="g"><option value="">เลือก (ไม่บังคับ)</option><option>เจ้าของธุรกิจ</option><option>ฟรีแลนซ์</option><option value="แม่ค้าออนไลน์">แม่ค้าออนไลน์ / Affiliate / อินฟลูเอนเซอร์ / ครีเอเตอร์</option><option>แพทย์ / บุคลากรการแพทย์</option><option>พนักงานบริษัทเอกชน</option><option>ข้าราชการ</option><option>อื่น ๆ</option></select></label>
-    <label for="i">อยากคุยเรื่อง<select id="i"><option value="">เลือก (ไม่บังคับ)</option><option>วางแผนการเงินแบบองค์รวม</option><option>วางแผนการประกันภัย</option><option>วางแผนการลงทุน</option><option>วางแผนภาษี</option><option>วางแผนการศึกษาบุตร</option><option>วางแผนเกษียณ</option><option>วางแผนมรดก</option><option>ประกันต่างๆ</option><option>กองทุนรวม</option><option>กองทุนรวมลดหย่อนภาษี</option><option>ยังไม่แน่ใจ อยากให้ช่วยดูภาพรวม</option></select></label>
+    <label for="g">อาชีพ *<select id="g" required><option value="">เลือกอาชีพ</option><option>เจ้าของธุรกิจ</option><option>ฟรีแลนซ์</option><option value="แม่ค้าออนไลน์">แม่ค้าออนไลน์ / Affiliate / อินฟลูเอนเซอร์ / ครีเอเตอร์</option><option>แพทย์ / บุคลากรการแพทย์</option><option>พนักงานบริษัทเอกชน</option><option>ข้าราชการ</option><option>อื่น ๆ</option></select></label>
+    <label for="i">อยากคุยเรื่อง *<select id="i" required><option value="">เลือกเรื่องที่อยากคุย</option><option>วางแผนการเงินแบบองค์รวม</option><option>วางแผนการประกันภัย</option><option>วางแผนการลงทุน</option><option>วางแผนภาษี</option><option>วางแผนการศึกษาบุตร</option><option>วางแผนเกษียณ</option><option>วางแผนมรดก</option><option>ประกันต่างๆ</option><option>กองทุนรวม</option><option>กองทุนรวมลดหย่อนภาษี</option><option>ยังไม่แน่ใจ อยากให้ช่วยดูภาพรวม</option></select></label>
     <p class="muted" style="margin:0">เราใช้ข้อมูลนี้เพื่อนัดหมายและเตรียมการคุยตามที่คุณขอ <a href="/privacy.html" target="_blank" rel="noopener">อ่านประกาศความเป็นส่วนตัว</a></p>
-    <label class="chk" for="mk"><input type="checkbox" id="mk"><span>ยินยอมให้ Wealth Studio ส่งความรู้ และแนะนำบริการวางแผนการเงินที่เหมาะกับฉัน (ไม่บังคับ ไม่ยินยอมก็จองได้ ถอนได้ทุกเมื่อ)</span></label>
+    <fieldset class="cq"><legend>หลังคุยแล้ว ให้ Wealth Studio ส่งความรู้ และแนะนำบริการวางแผนการเงินที่เหมาะกับคุณไหม *</legend>
+      <label class="chk" for="mk"><input type="radio" name="mk" id="mk" value="y" required><span>ยินยอม (ถอนได้ทุกเมื่อ)</span></label>
+      <label class="chk" for="mk0"><input type="radio" name="mk" id="mk0" value="n"><span>ไม่ยินยอม ใช้ข้อมูลเพื่อนัดหมายเท่านั้น</span></label>
+      <p class="muted" style="margin:0">เลือกข้อไหนก็จองได้ตามปกติ</p>
+    </fieldset>
     <div class="err" id="er" role="alert"></div>
     <button class="btn gold" type="submit">ถัดไป: เลือกวันเวลา</button>
     <p class="muted" style="margin:0">เมื่อกดถัดไป เราจะได้รับข้อมูลนี้ แม้คุณยังไม่เลือกเวลา</p>
@@ -138,9 +143,12 @@ $('bf').addEventListener('submit',e=>{e.preventDefault();const er=$('er'),v=id=>
  if(!v('n'))return bad('n','กรุณากรอกชื่อ');
  if(!v('t'))return bad('t','กรุณากรอกเบอร์โทรหรือ LINE ID');
  if(v('em')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('em')))return bad('em','กรุณากรอกอีเมลให้ถูกต้อง');
+ if(!v('g'))return bad('g','กรุณาเลือกอาชีพ');
+ if(!v('i'))return bad('i','กรุณาเลือกเรื่องที่อยากคุย');
+ if(!$('mk').checked&&!$('mk0').checked)return bad('mk','กรุณาเลือกยินยอมหรือไม่ยินยอม เลือกข้อไหนก็จองได้');
  const b=new URLSearchParams();
  b.append('entry.1742163470',v('n'));b.append('entry.1599944557',v('t'));b.append('entry.1627136931',v('em'));
- b.append('entry.509288401',$('g').value||'ไม่ระบุ');b.append('entry.454847574','จองนัด: '+($('i').value||'ไม่ระบุ'));b.append('entry.167263824',$('mk').checked?'ยินยอมรับความรู้และแนะนำบริการ':'ไม่ยินยอมรับการแนะนำบริการ ใช้เพื่อนัดหมายเท่านั้น');
+ b.append('entry.509288401',$('g').value);b.append('entry.454847574','จองนัด: '+$('i').value);b.append('entry.167263824',$('mk').checked?'ยินยอมรับความรู้และแนะนำบริการ':'ไม่ยินยอมรับการแนะนำบริการ ใช้เพื่อนัดหมายเท่านั้น');
  const btn=$('bf').querySelector('button[type=submit]'),tx=btn.textContent;btn.disabled=true;btn.textContent='กำลังส่งข้อมูล...';
  fetch(FORM,{method:'POST',mode:'no-cors',body:b}).then(()=>{
   if(window.wsTrack){wsTrack('generate_lead');wsTrack('booking_form_done')}
