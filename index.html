@@ -630,10 +630,11 @@ footer strong{color:#fff}
       <h3 style="margin:0">ฝากข้อมูลให้ติดต่อกลับ</h3>
       <label for="n">ชื่อเล่น / ชื่อ *<input id="n" required autocomplete="name"></label>
       <label for="t">เบอร์โทร หรือ LINE ID *<input id="t" required></label>
-      <label for="em">อีเมล *<input id="em" type="email" required inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
-      <label for="g">อาชีพ<select id="g"><option>เจ้าของธุรกิจ</option><option>ฟรีแลนซ์</option><option value="แม่ค้าออนไลน์">แม่ค้าออนไลน์ / Affiliate / อินฟลูเอนเซอร์ / ครีเอเตอร์</option><option>แพทย์ / บุคลากรการแพทย์</option><option>พนักงานบริษัทเอกชน</option><option>ข้าราชการ</option></select></label>
-      <label for="i">สนใจเรื่อง<select id="i"><option>วางแผนการเงินแบบองค์รวม</option><option>วางแผนการประกันภัย</option><option>วางแผนการลงทุน</option><option>วางแผนภาษี</option><option>วางแผนการศึกษาบุตร</option><option>วางแผนเกษียณ</option><option>วางแผนมรดก</option><option>ประกันต่างๆ</option><option>กองทุนรวม</option><option>กองทุนรวมลดหย่อนภาษี</option><option>ยังไม่แน่ใจ อยากให้ช่วยดูภาพรวม</option></select></label>
-      <label class="chk" for="pd"><input type="checkbox" id="pd" required><span>ยินยอมให้ Wealth Studio ใช้ข้อมูลนี้เพื่อติดต่อกลับเรื่องการวางแผนการเงิน ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA) (<a href="/privacy.html" target="_blank" rel="noopener" style="text-decoration:underline">อ่านประกาศความเป็นส่วนตัว</a>)</span></label>
+      <label for="em">อีเมล (ไม่บังคับ)<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
+      <label for="g">อาชีพ<select id="g"><option value="">เลือก (ไม่บังคับ)</option><option>เจ้าของธุรกิจ</option><option>ฟรีแลนซ์</option><option value="แม่ค้าออนไลน์">แม่ค้าออนไลน์ / Affiliate / อินฟลูเอนเซอร์ / ครีเอเตอร์</option><option>แพทย์ / บุคลากรการแพทย์</option><option>พนักงานบริษัทเอกชน</option><option>ข้าราชการ</option><option>อื่น ๆ</option></select></label>
+      <label for="i">สนใจเรื่อง<select id="i"><option value="">เลือก (ไม่บังคับ)</option><option>วางแผนการเงินแบบองค์รวม</option><option>วางแผนการประกันภัย</option><option>วางแผนการลงทุน</option><option>วางแผนภาษี</option><option>วางแผนการศึกษาบุตร</option><option>วางแผนเกษียณ</option><option>วางแผนมรดก</option><option>ประกันต่างๆ</option><option>กองทุนรวม</option><option>กองทุนรวมลดหย่อนภาษี</option><option>ยังไม่แน่ใจ อยากให้ช่วยดูภาพรวม</option></select></label>
+      <p style="margin:0;font-size:.9em">เราใช้ข้อมูลนี้เพื่อติดต่อกลับตามที่คุณขอ ปรึกษาฟรี ไม่มีข้อผูกมัดให้ซื้อ ที่ปรึกษาเป็นตัวแทนประกันชีวิต นายหน้าประกันวินาศภัย และผู้วางแผนการลงทุน (IP) อาจแนะนำผลิตภัณฑ์ที่เกี่ยวข้อง <a href="/privacy.html" target="_blank" rel="noopener" style="text-decoration:underline">อ่านประกาศความเป็นส่วนตัว</a></p>
+      <label class="chk" for="mk"><input type="checkbox" id="mk"><span>ยินยอมให้ Wealth Studio ส่งความรู้ และแนะนำบริการวางแผนการเงินที่เหมาะกับฉัน (ไม่บังคับ ไม่ยินยอมก็ขอให้ติดต่อกลับได้ ถอนได้ทุกเมื่อ)</span></label>
       <button class="btn gold" type="submit">ส่งข้อมูล ขอนัดปรึกษาฟรี</button>
       <div class="ok" id="ok" role="status"></div>
     </form>
@@ -728,10 +729,10 @@ $('cf').addEventListener('input',calc);calc();
 
 /* lead form */
 $('lf').addEventListener('submit',e=>{e.preventDefault();const ok=$('ok');
- const em=$('em').value.trim();if(!em||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ok.style.display='block';ok.textContent='กรุณากรอกอีเมลให้ถูกต้อง';return}
- if(!$('n').value.trim()||!$('t').value.trim()||!$('pd').checked){ok.style.display='block';ok.textContent='กรุณากรอกข้อมูลให้ครบทุกช่อง และกดยินยอม PDPA ก่อนส่ง';return}
+ const em=$('em').value.trim();if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ok.style.display='block';ok.textContent='กรุณากรอกอีเมลให้ถูกต้อง';return}
+ if(!$('n').value.trim()||!$('t').value.trim()){ok.style.display='block';ok.textContent='กรุณากรอกชื่อ และเบอร์โทรหรือ LINE ID';return}
  const nm=$('n').value.trim();const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfP5fOIYxp-pTibSau8PXyAHabyjSYqLo3PF6WVfELjXlUpSw/formResponse';
- const body=new URLSearchParams();body.append('entry.1742163470',nm);body.append('entry.1599944557',$('t').value.trim());body.append('entry.1627136931',em);body.append('entry.509288401',$('g').value);body.append('entry.454847574',$('i').value);body.append('entry.167263824','ยินยอม');
+ const body=new URLSearchParams();body.append('entry.1742163470',nm);body.append('entry.1599944557',$('t').value.trim());if(em)body.append('entry.1627136931',em);body.append('entry.509288401',$('g').value||'ไม่ระบุ');body.append('entry.454847574',$('i').value||'ไม่ระบุ');body.append('entry.167263824',$('mk').checked?'ยินยอมรับความรู้และแนะนำบริการ':'ไม่ยินยอมรับการแนะนำบริการ ใช้เพื่อติดต่อกลับตามคำขอเท่านั้น');
  const btn=$('lf').querySelector('button[type=submit]');if(btn)btn.disabled=true;ok.style.display='block';ok.textContent='กำลังส่งข้อมูล...';
  fetch(FORM,{method:'POST',mode:'no-cors',body}).then(()=>{window.wsTrack&&wsTrack('generate_lead');ok.textContent=`ขอบคุณครับ คุณ${nm} ทีมงานจะติดต่อกลับโดยเร็ว`;$('lf').reset()}).catch(()=>{ok.textContent='ส่งไม่สำเร็จ กรุณาลองอีกครั้ง หรือทักไลน์ @wealthstudio ได้เลยครับ'}).finally(()=>{if(btn)btn.disabled=false});});
 }

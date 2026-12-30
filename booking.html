@@ -95,7 +95,7 @@ footer strong{color:#fff}
     <label for="g">อาชีพ<select id="g"><option value="">เลือก (ไม่บังคับ)</option><option>เจ้าของธุรกิจ</option><option>ฟรีแลนซ์</option><option value="แม่ค้าออนไลน์">แม่ค้าออนไลน์ / Affiliate / อินฟลูเอนเซอร์ / ครีเอเตอร์</option><option>แพทย์ / บุคลากรการแพทย์</option><option>พนักงานบริษัทเอกชน</option><option>ข้าราชการ</option><option>อื่น ๆ</option></select></label>
     <label for="i">อยากคุยเรื่อง<select id="i"><option value="">เลือก (ไม่บังคับ)</option><option>วางแผนการเงินแบบองค์รวม</option><option>วางแผนการประกันภัย</option><option>วางแผนการลงทุน</option><option>วางแผนภาษี</option><option>วางแผนการศึกษาบุตร</option><option>วางแผนเกษียณ</option><option>วางแผนมรดก</option><option>ประกันต่างๆ</option><option>กองทุนรวม</option><option>กองทุนรวมลดหย่อนภาษี</option><option>ยังไม่แน่ใจ อยากให้ช่วยดูภาพรวม</option></select></label>
     <p class="muted" style="margin:0">เราใช้ข้อมูลนี้เพื่อนัดหมายและเตรียมการคุยตามที่คุณขอ <a href="/privacy.html" target="_blank" rel="noopener">อ่านประกาศความเป็นส่วนตัว</a></p>
-    <label class="chk" for="mk"><input type="checkbox" id="mk"><span>ยินยอมรับข่าวสารและข้อเสนอเรื่องประกันและการลงทุน (ไม่บังคับ ไม่ยินยอมก็จองได้ ถอนได้ทุกเมื่อทาง LINE หรืออีเมล)</span></label>
+    <label class="chk" for="mk"><input type="checkbox" id="mk"><span>ยินยอมให้ Wealth Studio ส่งความรู้ และแนะนำบริการวางแผนการเงินที่เหมาะกับฉัน (ไม่บังคับ ไม่ยินยอมก็จองได้ ถอนได้ทุกเมื่อ)</span></label>
     <div class="err" id="er" role="alert"></div>
     <button class="btn gold" type="submit">ถัดไป: เลือกวันเวลา</button>
     <p class="muted" style="margin:0">เมื่อกดถัดไป เราจะได้รับข้อมูลนี้ แม้คุณยังไม่เลือกเวลา</p>
@@ -140,7 +140,7 @@ $('bf').addEventListener('submit',e=>{e.preventDefault();const er=$('er'),v=id=>
  if(v('em')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('em')))return bad('em','กรุณากรอกอีเมลให้ถูกต้อง');
  const b=new URLSearchParams();
  b.append('entry.1742163470',v('n'));b.append('entry.1599944557',v('t'));b.append('entry.1627136931',v('em'));
- b.append('entry.509288401',$('g').value||'ไม่ระบุ');b.append('entry.454847574','จองนัด: '+($('i').value||'ไม่ระบุ'));b.append('entry.167263824',$('mk').checked?'ยินยอมรับข่าวสารและข้อเสนอ':'ไม่ยินยอมรับข้อเสนอ ใช้เพื่อนัดหมายเท่านั้น');
+ b.append('entry.509288401',$('g').value||'ไม่ระบุ');b.append('entry.454847574','จองนัด: '+($('i').value||'ไม่ระบุ'));b.append('entry.167263824',$('mk').checked?'ยินยอมรับความรู้และแนะนำบริการ':'ไม่ยินยอมรับการแนะนำบริการ ใช้เพื่อนัดหมายเท่านั้น');
  const btn=$('bf').querySelector('button[type=submit]'),tx=btn.textContent;btn.disabled=true;btn.textContent='กำลังส่งข้อมูล...';
  fetch(FORM,{method:'POST',mode:'no-cors',body:b}).then(()=>{
   if(window.wsTrack){wsTrack('generate_lead');wsTrack('booking_form_done')}
